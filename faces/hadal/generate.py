@@ -10,6 +10,17 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 FRAMES = 32
+SECTIONS = ((120, 180, .18), (60, 120, .31), (0, 60, .45))
+
+
+def pose_name(frame, section):
+    return f'hadal_pose_{frame:02}' + ('', '_middle', '_tip')[section]
+
+
+def save_sections(image, frame):
+    for section, (top, bottom, _) in enumerate(SECTIONS):
+        strip = image.crop((0, top, image.width, min(image.height, bottom + 1)))
+        strip.save(ASSETS / f'{pose_name(frame, section)}.png')
 
 
 def dial():
@@ -123,23 +134,39 @@ def scene():
     ambient(active,0)
     picture(active,'hadal_dial',0,0,450,450)
     hands = [
-        ('hour', '[HOUR_0_11] * 30', '([MINUTE] * 60 + [SECOND_MILLISECOND])', 30, 1.05, 134, 46, 4, 3),
-        ('minute', '[MINUTE] * 6', '[SECOND_MILLISECOND]', 6, .66, 182, 40, 5, 15),
-        ('second', '[SECOND] * 6', '([MILLISECOND] / 1000.0)', 6, .38, 200, 20, 3, 24),
+        ('hour', '[HOUR_0_11] * 30', '([MINUTE] * 60 + [SECOND_MILLISECOND])', 30, 2.8, 134, 46, 4, 3),
+        ('minute', '[MINUTE] * 6', '[SECOND_MILLISECOND]', 6, 1.65, 182, 40, 5, 15),
+        ('second', '[SECOND] * 6', '([MILLISECOND] / 1000.0)', 6, .96, 200, 20, 3, 24),
     ]
     for name,angle,age,step,settle,length,width,cycle,offset in hands:
         hand = group(active,name)
         node(hand,'Transform',target='angle',value=angle)
         picture(hand,'hadal_void',225-width//2,225-length,width,length)
-        tissue = group(hand,name+'_tissue')
-        node(tissue,'Transform',target='angle',value=f'-{step} * pow(clamp(1 - {age} / {settle}, 0, 1), 3)')
-        condition = node(tissue,'Condition')
-        expressions = node(condition,'Expressions')
-        for i in range(FRAMES):
-            expr = node(expressions,'Expression',name=f'pose_{i}')
-            expr.text = f'floor(([SECOND_MILLISECOND] % {cycle}) * {FRAMES} / {cycle}) == {i}'
-            choice = node(condition,'Compare',expression=f'pose_{i}')
-            picture(choice,f'hadal_pose_{(i+offset)%FRAMES:02}',225-width//2,225-length,width,length)
+        # The root pulls first. Each successive joint keeps the old
+        # direction longer, then straightens into the new hand axis.
+        parent = hand
+        previous_lag = None
+        for section, (top, bottom, onset) in enumerate(SECTIONS):
+            tissue = group(parent, f'{name}_joint_{section}')
+            joint_y = 225 - round(length * (180 - bottom) / 180)
+            tissue.set('pivotY', str(joint_y / 450))
+            progress = f'clamp(({age} / {settle} - {onset}) / 0.55, 0, 1)'
+            lag = f'({step} * (cos(3.14159265 * {progress}) + 1) / 2)'
+            relative = f'{previous_lag} - {lag}' if previous_lag else f'0 - {lag}'
+            node(tissue, 'Transform', target='angle', value=relative)
+            condition = node(tissue, 'Condition')
+            expressions = node(condition, 'Expressions')
+            # A one-pixel overlap keeps the cuticles joined during flexion.
+            y = 225 - round(length * (180 - top) / 180)
+            edge = 225 - round(length * (180 - min(180, bottom + 1)) / 180)
+            for i in range(FRAMES):
+                expr = node(expressions, 'Expression', name=f'pose_{i}')
+                expr.text = f'floor(([SECOND_MILLISECOND] % {cycle}) * {FRAMES} / {cycle}) == {i}'
+                choice = node(condition, 'Compare', expression=f'pose_{i}')
+                picture(choice, pose_name((i + offset) % FRAMES, section),
+                        225 - width // 2, y, width, edge - y)
+            parent = tissue
+            previous_lag = lag
     picture(active,'hadal_nucleus',214,214,22,22)
     quiet = group(scene,'ambient_hours_and_minutes')
     quiet.set('alpha','0')
@@ -175,5 +202,5 @@ if __name__ == '__main__':
     dial()
     static_sprites()
     for frame in range(FRAMES):
-        organism(frame).save(ASSETS / f'hadal_pose_{frame:02}.png')
+        save_sections(organism(frame), frame)
     scene()

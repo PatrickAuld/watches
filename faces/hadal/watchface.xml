@@ -13,8 +13,8 @@
         <PartImage x="202" y="91" width="46" height="134">
           <Image resource="hadal_void" />
         </PartImage>
-        <Group name="hour_tissue" x="0" y="0" width="450" height="450">
-          <Transform target="angle" value="-30 * pow(clamp(1 - ([MINUTE] * 60 + [SECOND_MILLISECOND]) / 1.05, 0, 1), 3)" />
+        <Group name="hour_joint_0" x="0" y="0" width="450" height="450" pivotY="0.5">
+          <Transform target="angle" value="0 - (30 * (cos(3.14159265 * clamp((([MINUTE] * 60 + [SECOND_MILLISECOND]) / 2.8 - 0.18) / 0.55, 0, 1)) + 1) / 2)" />
           <Condition>
             <Expressions>
               <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 0</Expression>
@@ -51,166 +51,564 @@
               <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 31</Expression>
             </Expressions>
             <Compare expression="pose_0">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_03" />
               </PartImage>
             </Compare>
             <Compare expression="pose_1">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_04" />
               </PartImage>
             </Compare>
             <Compare expression="pose_2">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_05" />
               </PartImage>
             </Compare>
             <Compare expression="pose_3">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_06" />
               </PartImage>
             </Compare>
             <Compare expression="pose_4">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_07" />
               </PartImage>
             </Compare>
             <Compare expression="pose_5">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_08" />
               </PartImage>
             </Compare>
             <Compare expression="pose_6">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_09" />
               </PartImage>
             </Compare>
             <Compare expression="pose_7">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_10" />
               </PartImage>
             </Compare>
             <Compare expression="pose_8">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_11" />
               </PartImage>
             </Compare>
             <Compare expression="pose_9">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_12" />
               </PartImage>
             </Compare>
             <Compare expression="pose_10">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_13" />
               </PartImage>
             </Compare>
             <Compare expression="pose_11">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_14" />
               </PartImage>
             </Compare>
             <Compare expression="pose_12">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_15" />
               </PartImage>
             </Compare>
             <Compare expression="pose_13">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_16" />
               </PartImage>
             </Compare>
             <Compare expression="pose_14">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_17" />
               </PartImage>
             </Compare>
             <Compare expression="pose_15">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_18" />
               </PartImage>
             </Compare>
             <Compare expression="pose_16">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_19" />
               </PartImage>
             </Compare>
             <Compare expression="pose_17">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_20" />
               </PartImage>
             </Compare>
             <Compare expression="pose_18">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_21" />
               </PartImage>
             </Compare>
             <Compare expression="pose_19">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_22" />
               </PartImage>
             </Compare>
             <Compare expression="pose_20">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_23" />
               </PartImage>
             </Compare>
             <Compare expression="pose_21">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_24" />
               </PartImage>
             </Compare>
             <Compare expression="pose_22">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_25" />
               </PartImage>
             </Compare>
             <Compare expression="pose_23">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_26" />
               </PartImage>
             </Compare>
             <Compare expression="pose_24">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_27" />
               </PartImage>
             </Compare>
             <Compare expression="pose_25">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_28" />
               </PartImage>
             </Compare>
             <Compare expression="pose_26">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_29" />
               </PartImage>
             </Compare>
             <Compare expression="pose_27">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_30" />
               </PartImage>
             </Compare>
             <Compare expression="pose_28">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_31" />
               </PartImage>
             </Compare>
             <Compare expression="pose_29">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_00" />
               </PartImage>
             </Compare>
             <Compare expression="pose_30">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_01" />
               </PartImage>
             </Compare>
             <Compare expression="pose_31">
-              <PartImage x="202" y="91" width="46" height="134">
+              <PartImage x="202" y="180" width="46" height="45">
                 <Image resource="hadal_pose_02" />
               </PartImage>
             </Compare>
           </Condition>
+          <Group name="hour_joint_1" x="0" y="0" width="450" height="450" pivotY="0.4">
+            <Transform target="angle" value="(30 * (cos(3.14159265 * clamp((([MINUTE] * 60 + [SECOND_MILLISECOND]) / 2.8 - 0.18) / 0.55, 0, 1)) + 1) / 2) - (30 * (cos(3.14159265 * clamp((([MINUTE] * 60 + [SECOND_MILLISECOND]) / 2.8 - 0.31) / 0.55, 0, 1)) + 1) / 2)" />
+            <Condition>
+              <Expressions>
+                <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 0</Expression>
+                <Expression name="pose_1">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 1</Expression>
+                <Expression name="pose_2">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 2</Expression>
+                <Expression name="pose_3">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 3</Expression>
+                <Expression name="pose_4">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 4</Expression>
+                <Expression name="pose_5">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 5</Expression>
+                <Expression name="pose_6">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 6</Expression>
+                <Expression name="pose_7">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 7</Expression>
+                <Expression name="pose_8">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 8</Expression>
+                <Expression name="pose_9">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 9</Expression>
+                <Expression name="pose_10">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 10</Expression>
+                <Expression name="pose_11">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 11</Expression>
+                <Expression name="pose_12">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 12</Expression>
+                <Expression name="pose_13">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 13</Expression>
+                <Expression name="pose_14">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 14</Expression>
+                <Expression name="pose_15">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 15</Expression>
+                <Expression name="pose_16">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 16</Expression>
+                <Expression name="pose_17">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 17</Expression>
+                <Expression name="pose_18">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 18</Expression>
+                <Expression name="pose_19">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 19</Expression>
+                <Expression name="pose_20">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 20</Expression>
+                <Expression name="pose_21">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 21</Expression>
+                <Expression name="pose_22">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 22</Expression>
+                <Expression name="pose_23">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 23</Expression>
+                <Expression name="pose_24">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 24</Expression>
+                <Expression name="pose_25">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 25</Expression>
+                <Expression name="pose_26">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 26</Expression>
+                <Expression name="pose_27">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 27</Expression>
+                <Expression name="pose_28">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 28</Expression>
+                <Expression name="pose_29">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 29</Expression>
+                <Expression name="pose_30">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 30</Expression>
+                <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 31</Expression>
+              </Expressions>
+              <Compare expression="pose_0">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_03_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_1">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_04_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_2">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_05_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_3">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_06_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_4">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_07_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_5">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_08_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_6">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_09_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_7">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_10_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_8">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_11_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_9">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_12_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_10">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_13_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_11">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_14_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_12">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_15_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_13">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_16_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_14">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_17_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_15">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_18_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_16">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_19_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_17">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_20_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_18">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_21_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_19">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_22_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_20">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_23_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_21">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_24_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_22">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_25_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_23">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_26_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_24">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_27_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_25">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_28_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_26">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_29_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_27">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_30_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_28">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_31_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_29">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_00_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_30">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_01_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_31">
+                <PartImage x="202" y="136" width="46" height="45">
+                  <Image resource="hadal_pose_02_middle" />
+                </PartImage>
+              </Compare>
+            </Condition>
+            <Group name="hour_joint_2" x="0" y="0" width="450" height="450" pivotY="0.3022222222222222">
+              <Transform target="angle" value="(30 * (cos(3.14159265 * clamp((([MINUTE] * 60 + [SECOND_MILLISECOND]) / 2.8 - 0.31) / 0.55, 0, 1)) + 1) / 2) - (30 * (cos(3.14159265 * clamp((([MINUTE] * 60 + [SECOND_MILLISECOND]) / 2.8 - 0.45) / 0.55, 0, 1)) + 1) / 2)" />
+              <Condition>
+                <Expressions>
+                  <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 0</Expression>
+                  <Expression name="pose_1">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 1</Expression>
+                  <Expression name="pose_2">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 2</Expression>
+                  <Expression name="pose_3">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 3</Expression>
+                  <Expression name="pose_4">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 4</Expression>
+                  <Expression name="pose_5">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 5</Expression>
+                  <Expression name="pose_6">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 6</Expression>
+                  <Expression name="pose_7">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 7</Expression>
+                  <Expression name="pose_8">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 8</Expression>
+                  <Expression name="pose_9">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 9</Expression>
+                  <Expression name="pose_10">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 10</Expression>
+                  <Expression name="pose_11">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 11</Expression>
+                  <Expression name="pose_12">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 12</Expression>
+                  <Expression name="pose_13">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 13</Expression>
+                  <Expression name="pose_14">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 14</Expression>
+                  <Expression name="pose_15">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 15</Expression>
+                  <Expression name="pose_16">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 16</Expression>
+                  <Expression name="pose_17">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 17</Expression>
+                  <Expression name="pose_18">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 18</Expression>
+                  <Expression name="pose_19">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 19</Expression>
+                  <Expression name="pose_20">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 20</Expression>
+                  <Expression name="pose_21">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 21</Expression>
+                  <Expression name="pose_22">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 22</Expression>
+                  <Expression name="pose_23">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 23</Expression>
+                  <Expression name="pose_24">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 24</Expression>
+                  <Expression name="pose_25">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 25</Expression>
+                  <Expression name="pose_26">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 26</Expression>
+                  <Expression name="pose_27">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 27</Expression>
+                  <Expression name="pose_28">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 28</Expression>
+                  <Expression name="pose_29">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 29</Expression>
+                  <Expression name="pose_30">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 30</Expression>
+                  <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 4) * 32 / 4) == 31</Expression>
+                </Expressions>
+                <Compare expression="pose_0">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_03_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_1">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_04_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_2">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_05_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_3">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_06_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_4">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_07_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_5">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_08_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_6">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_09_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_7">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_10_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_8">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_11_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_9">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_12_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_10">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_13_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_11">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_14_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_12">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_15_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_13">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_16_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_14">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_17_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_15">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_18_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_16">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_19_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_17">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_20_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_18">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_21_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_19">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_22_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_20">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_23_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_21">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_24_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_22">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_25_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_23">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_26_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_24">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_27_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_25">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_28_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_26">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_29_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_27">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_30_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_28">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_31_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_29">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_00_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_30">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_01_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_31">
+                  <PartImage x="202" y="91" width="46" height="45">
+                    <Image resource="hadal_pose_02_tip" />
+                  </PartImage>
+                </Compare>
+              </Condition>
+            </Group>
+          </Group>
         </Group>
       </Group>
       <Group name="minute" x="0" y="0" width="450" height="450">
@@ -218,8 +616,8 @@
         <PartImage x="205" y="43" width="40" height="182">
           <Image resource="hadal_void" />
         </PartImage>
-        <Group name="minute_tissue" x="0" y="0" width="450" height="450">
-          <Transform target="angle" value="-6 * pow(clamp(1 - [SECOND_MILLISECOND] / 0.66, 0, 1), 3)" />
+        <Group name="minute_joint_0" x="0" y="0" width="450" height="450" pivotY="0.5">
+          <Transform target="angle" value="0 - (6 * (cos(3.14159265 * clamp(([SECOND_MILLISECOND] / 1.65 - 0.18) / 0.55, 0, 1)) + 1) / 2)" />
           <Condition>
             <Expressions>
               <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 0</Expression>
@@ -256,166 +654,564 @@
               <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 31</Expression>
             </Expressions>
             <Compare expression="pose_0">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_15" />
               </PartImage>
             </Compare>
             <Compare expression="pose_1">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_16" />
               </PartImage>
             </Compare>
             <Compare expression="pose_2">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_17" />
               </PartImage>
             </Compare>
             <Compare expression="pose_3">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_18" />
               </PartImage>
             </Compare>
             <Compare expression="pose_4">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_19" />
               </PartImage>
             </Compare>
             <Compare expression="pose_5">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_20" />
               </PartImage>
             </Compare>
             <Compare expression="pose_6">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_21" />
               </PartImage>
             </Compare>
             <Compare expression="pose_7">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_22" />
               </PartImage>
             </Compare>
             <Compare expression="pose_8">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_23" />
               </PartImage>
             </Compare>
             <Compare expression="pose_9">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_24" />
               </PartImage>
             </Compare>
             <Compare expression="pose_10">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_25" />
               </PartImage>
             </Compare>
             <Compare expression="pose_11">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_26" />
               </PartImage>
             </Compare>
             <Compare expression="pose_12">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_27" />
               </PartImage>
             </Compare>
             <Compare expression="pose_13">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_28" />
               </PartImage>
             </Compare>
             <Compare expression="pose_14">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_29" />
               </PartImage>
             </Compare>
             <Compare expression="pose_15">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_30" />
               </PartImage>
             </Compare>
             <Compare expression="pose_16">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_31" />
               </PartImage>
             </Compare>
             <Compare expression="pose_17">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_00" />
               </PartImage>
             </Compare>
             <Compare expression="pose_18">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_01" />
               </PartImage>
             </Compare>
             <Compare expression="pose_19">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_02" />
               </PartImage>
             </Compare>
             <Compare expression="pose_20">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_03" />
               </PartImage>
             </Compare>
             <Compare expression="pose_21">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_04" />
               </PartImage>
             </Compare>
             <Compare expression="pose_22">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_05" />
               </PartImage>
             </Compare>
             <Compare expression="pose_23">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_06" />
               </PartImage>
             </Compare>
             <Compare expression="pose_24">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_07" />
               </PartImage>
             </Compare>
             <Compare expression="pose_25">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_08" />
               </PartImage>
             </Compare>
             <Compare expression="pose_26">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_09" />
               </PartImage>
             </Compare>
             <Compare expression="pose_27">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_10" />
               </PartImage>
             </Compare>
             <Compare expression="pose_28">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_11" />
               </PartImage>
             </Compare>
             <Compare expression="pose_29">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_12" />
               </PartImage>
             </Compare>
             <Compare expression="pose_30">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_13" />
               </PartImage>
             </Compare>
             <Compare expression="pose_31">
-              <PartImage x="205" y="43" width="40" height="182">
+              <PartImage x="205" y="164" width="40" height="61">
                 <Image resource="hadal_pose_14" />
               </PartImage>
             </Compare>
           </Condition>
+          <Group name="minute_joint_1" x="0" y="0" width="450" height="450" pivotY="0.36444444444444446">
+            <Transform target="angle" value="(6 * (cos(3.14159265 * clamp(([SECOND_MILLISECOND] / 1.65 - 0.18) / 0.55, 0, 1)) + 1) / 2) - (6 * (cos(3.14159265 * clamp(([SECOND_MILLISECOND] / 1.65 - 0.31) / 0.55, 0, 1)) + 1) / 2)" />
+            <Condition>
+              <Expressions>
+                <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 0</Expression>
+                <Expression name="pose_1">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 1</Expression>
+                <Expression name="pose_2">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 2</Expression>
+                <Expression name="pose_3">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 3</Expression>
+                <Expression name="pose_4">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 4</Expression>
+                <Expression name="pose_5">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 5</Expression>
+                <Expression name="pose_6">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 6</Expression>
+                <Expression name="pose_7">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 7</Expression>
+                <Expression name="pose_8">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 8</Expression>
+                <Expression name="pose_9">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 9</Expression>
+                <Expression name="pose_10">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 10</Expression>
+                <Expression name="pose_11">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 11</Expression>
+                <Expression name="pose_12">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 12</Expression>
+                <Expression name="pose_13">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 13</Expression>
+                <Expression name="pose_14">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 14</Expression>
+                <Expression name="pose_15">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 15</Expression>
+                <Expression name="pose_16">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 16</Expression>
+                <Expression name="pose_17">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 17</Expression>
+                <Expression name="pose_18">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 18</Expression>
+                <Expression name="pose_19">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 19</Expression>
+                <Expression name="pose_20">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 20</Expression>
+                <Expression name="pose_21">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 21</Expression>
+                <Expression name="pose_22">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 22</Expression>
+                <Expression name="pose_23">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 23</Expression>
+                <Expression name="pose_24">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 24</Expression>
+                <Expression name="pose_25">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 25</Expression>
+                <Expression name="pose_26">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 26</Expression>
+                <Expression name="pose_27">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 27</Expression>
+                <Expression name="pose_28">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 28</Expression>
+                <Expression name="pose_29">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 29</Expression>
+                <Expression name="pose_30">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 30</Expression>
+                <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 31</Expression>
+              </Expressions>
+              <Compare expression="pose_0">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_15_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_1">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_16_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_2">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_17_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_3">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_18_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_4">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_19_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_5">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_20_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_6">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_21_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_7">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_22_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_8">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_23_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_9">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_24_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_10">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_25_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_11">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_26_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_12">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_27_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_13">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_28_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_14">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_29_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_15">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_30_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_16">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_31_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_17">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_00_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_18">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_01_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_19">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_02_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_20">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_03_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_21">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_04_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_22">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_05_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_23">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_06_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_24">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_07_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_25">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_08_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_26">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_09_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_27">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_10_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_28">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_11_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_29">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_12_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_30">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_13_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_31">
+                <PartImage x="205" y="104" width="40" height="61">
+                  <Image resource="hadal_pose_14_middle" />
+                </PartImage>
+              </Compare>
+            </Condition>
+            <Group name="minute_joint_2" x="0" y="0" width="450" height="450" pivotY="0.2311111111111111">
+              <Transform target="angle" value="(6 * (cos(3.14159265 * clamp(([SECOND_MILLISECOND] / 1.65 - 0.31) / 0.55, 0, 1)) + 1) / 2) - (6 * (cos(3.14159265 * clamp(([SECOND_MILLISECOND] / 1.65 - 0.45) / 0.55, 0, 1)) + 1) / 2)" />
+              <Condition>
+                <Expressions>
+                  <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 0</Expression>
+                  <Expression name="pose_1">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 1</Expression>
+                  <Expression name="pose_2">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 2</Expression>
+                  <Expression name="pose_3">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 3</Expression>
+                  <Expression name="pose_4">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 4</Expression>
+                  <Expression name="pose_5">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 5</Expression>
+                  <Expression name="pose_6">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 6</Expression>
+                  <Expression name="pose_7">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 7</Expression>
+                  <Expression name="pose_8">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 8</Expression>
+                  <Expression name="pose_9">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 9</Expression>
+                  <Expression name="pose_10">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 10</Expression>
+                  <Expression name="pose_11">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 11</Expression>
+                  <Expression name="pose_12">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 12</Expression>
+                  <Expression name="pose_13">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 13</Expression>
+                  <Expression name="pose_14">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 14</Expression>
+                  <Expression name="pose_15">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 15</Expression>
+                  <Expression name="pose_16">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 16</Expression>
+                  <Expression name="pose_17">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 17</Expression>
+                  <Expression name="pose_18">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 18</Expression>
+                  <Expression name="pose_19">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 19</Expression>
+                  <Expression name="pose_20">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 20</Expression>
+                  <Expression name="pose_21">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 21</Expression>
+                  <Expression name="pose_22">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 22</Expression>
+                  <Expression name="pose_23">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 23</Expression>
+                  <Expression name="pose_24">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 24</Expression>
+                  <Expression name="pose_25">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 25</Expression>
+                  <Expression name="pose_26">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 26</Expression>
+                  <Expression name="pose_27">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 27</Expression>
+                  <Expression name="pose_28">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 28</Expression>
+                  <Expression name="pose_29">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 29</Expression>
+                  <Expression name="pose_30">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 30</Expression>
+                  <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 5) * 32 / 5) == 31</Expression>
+                </Expressions>
+                <Compare expression="pose_0">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_15_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_1">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_16_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_2">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_17_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_3">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_18_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_4">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_19_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_5">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_20_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_6">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_21_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_7">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_22_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_8">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_23_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_9">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_24_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_10">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_25_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_11">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_26_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_12">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_27_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_13">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_28_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_14">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_29_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_15">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_30_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_16">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_31_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_17">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_00_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_18">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_01_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_19">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_02_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_20">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_03_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_21">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_04_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_22">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_05_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_23">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_06_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_24">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_07_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_25">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_08_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_26">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_09_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_27">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_10_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_28">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_11_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_29">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_12_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_30">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_13_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_31">
+                  <PartImage x="205" y="43" width="40" height="62">
+                    <Image resource="hadal_pose_14_tip" />
+                  </PartImage>
+                </Compare>
+              </Condition>
+            </Group>
+          </Group>
         </Group>
       </Group>
       <Group name="second" x="0" y="0" width="450" height="450">
@@ -423,8 +1219,8 @@
         <PartImage x="215" y="25" width="20" height="200">
           <Image resource="hadal_void" />
         </PartImage>
-        <Group name="second_tissue" x="0" y="0" width="450" height="450">
-          <Transform target="angle" value="-6 * pow(clamp(1 - ([MILLISECOND] / 1000.0) / 0.38, 0, 1), 3)" />
+        <Group name="second_joint_0" x="0" y="0" width="450" height="450" pivotY="0.5">
+          <Transform target="angle" value="0 - (6 * (cos(3.14159265 * clamp((([MILLISECOND] / 1000.0) / 0.96 - 0.18) / 0.55, 0, 1)) + 1) / 2)" />
           <Condition>
             <Expressions>
               <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 0</Expression>
@@ -461,166 +1257,564 @@
               <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 31</Expression>
             </Expressions>
             <Compare expression="pose_0">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_24" />
               </PartImage>
             </Compare>
             <Compare expression="pose_1">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_25" />
               </PartImage>
             </Compare>
             <Compare expression="pose_2">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_26" />
               </PartImage>
             </Compare>
             <Compare expression="pose_3">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_27" />
               </PartImage>
             </Compare>
             <Compare expression="pose_4">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_28" />
               </PartImage>
             </Compare>
             <Compare expression="pose_5">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_29" />
               </PartImage>
             </Compare>
             <Compare expression="pose_6">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_30" />
               </PartImage>
             </Compare>
             <Compare expression="pose_7">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_31" />
               </PartImage>
             </Compare>
             <Compare expression="pose_8">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_00" />
               </PartImage>
             </Compare>
             <Compare expression="pose_9">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_01" />
               </PartImage>
             </Compare>
             <Compare expression="pose_10">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_02" />
               </PartImage>
             </Compare>
             <Compare expression="pose_11">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_03" />
               </PartImage>
             </Compare>
             <Compare expression="pose_12">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_04" />
               </PartImage>
             </Compare>
             <Compare expression="pose_13">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_05" />
               </PartImage>
             </Compare>
             <Compare expression="pose_14">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_06" />
               </PartImage>
             </Compare>
             <Compare expression="pose_15">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_07" />
               </PartImage>
             </Compare>
             <Compare expression="pose_16">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_08" />
               </PartImage>
             </Compare>
             <Compare expression="pose_17">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_09" />
               </PartImage>
             </Compare>
             <Compare expression="pose_18">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_10" />
               </PartImage>
             </Compare>
             <Compare expression="pose_19">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_11" />
               </PartImage>
             </Compare>
             <Compare expression="pose_20">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_12" />
               </PartImage>
             </Compare>
             <Compare expression="pose_21">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_13" />
               </PartImage>
             </Compare>
             <Compare expression="pose_22">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_14" />
               </PartImage>
             </Compare>
             <Compare expression="pose_23">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_15" />
               </PartImage>
             </Compare>
             <Compare expression="pose_24">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_16" />
               </PartImage>
             </Compare>
             <Compare expression="pose_25">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_17" />
               </PartImage>
             </Compare>
             <Compare expression="pose_26">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_18" />
               </PartImage>
             </Compare>
             <Compare expression="pose_27">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_19" />
               </PartImage>
             </Compare>
             <Compare expression="pose_28">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_20" />
               </PartImage>
             </Compare>
             <Compare expression="pose_29">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_21" />
               </PartImage>
             </Compare>
             <Compare expression="pose_30">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_22" />
               </PartImage>
             </Compare>
             <Compare expression="pose_31">
-              <PartImage x="215" y="25" width="20" height="200">
+              <PartImage x="215" y="158" width="20" height="67">
                 <Image resource="hadal_pose_23" />
               </PartImage>
             </Compare>
           </Condition>
+          <Group name="second_joint_1" x="0" y="0" width="450" height="450" pivotY="0.3511111111111111">
+            <Transform target="angle" value="(6 * (cos(3.14159265 * clamp((([MILLISECOND] / 1000.0) / 0.96 - 0.18) / 0.55, 0, 1)) + 1) / 2) - (6 * (cos(3.14159265 * clamp((([MILLISECOND] / 1000.0) / 0.96 - 0.31) / 0.55, 0, 1)) + 1) / 2)" />
+            <Condition>
+              <Expressions>
+                <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 0</Expression>
+                <Expression name="pose_1">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 1</Expression>
+                <Expression name="pose_2">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 2</Expression>
+                <Expression name="pose_3">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 3</Expression>
+                <Expression name="pose_4">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 4</Expression>
+                <Expression name="pose_5">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 5</Expression>
+                <Expression name="pose_6">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 6</Expression>
+                <Expression name="pose_7">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 7</Expression>
+                <Expression name="pose_8">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 8</Expression>
+                <Expression name="pose_9">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 9</Expression>
+                <Expression name="pose_10">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 10</Expression>
+                <Expression name="pose_11">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 11</Expression>
+                <Expression name="pose_12">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 12</Expression>
+                <Expression name="pose_13">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 13</Expression>
+                <Expression name="pose_14">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 14</Expression>
+                <Expression name="pose_15">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 15</Expression>
+                <Expression name="pose_16">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 16</Expression>
+                <Expression name="pose_17">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 17</Expression>
+                <Expression name="pose_18">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 18</Expression>
+                <Expression name="pose_19">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 19</Expression>
+                <Expression name="pose_20">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 20</Expression>
+                <Expression name="pose_21">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 21</Expression>
+                <Expression name="pose_22">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 22</Expression>
+                <Expression name="pose_23">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 23</Expression>
+                <Expression name="pose_24">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 24</Expression>
+                <Expression name="pose_25">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 25</Expression>
+                <Expression name="pose_26">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 26</Expression>
+                <Expression name="pose_27">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 27</Expression>
+                <Expression name="pose_28">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 28</Expression>
+                <Expression name="pose_29">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 29</Expression>
+                <Expression name="pose_30">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 30</Expression>
+                <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 31</Expression>
+              </Expressions>
+              <Compare expression="pose_0">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_24_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_1">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_25_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_2">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_26_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_3">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_27_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_4">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_28_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_5">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_29_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_6">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_30_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_7">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_31_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_8">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_00_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_9">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_01_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_10">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_02_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_11">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_03_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_12">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_04_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_13">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_05_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_14">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_06_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_15">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_07_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_16">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_08_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_17">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_09_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_18">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_10_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_19">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_11_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_20">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_12_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_21">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_13_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_22">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_14_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_23">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_15_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_24">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_16_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_25">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_17_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_26">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_18_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_27">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_19_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_28">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_20_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_29">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_21_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_30">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_22_middle" />
+                </PartImage>
+              </Compare>
+              <Compare expression="pose_31">
+                <PartImage x="215" y="92" width="20" height="67">
+                  <Image resource="hadal_pose_23_middle" />
+                </PartImage>
+              </Compare>
+            </Condition>
+            <Group name="second_joint_2" x="0" y="0" width="450" height="450" pivotY="0.20444444444444446">
+              <Transform target="angle" value="(6 * (cos(3.14159265 * clamp((([MILLISECOND] / 1000.0) / 0.96 - 0.31) / 0.55, 0, 1)) + 1) / 2) - (6 * (cos(3.14159265 * clamp((([MILLISECOND] / 1000.0) / 0.96 - 0.45) / 0.55, 0, 1)) + 1) / 2)" />
+              <Condition>
+                <Expressions>
+                  <Expression name="pose_0">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 0</Expression>
+                  <Expression name="pose_1">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 1</Expression>
+                  <Expression name="pose_2">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 2</Expression>
+                  <Expression name="pose_3">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 3</Expression>
+                  <Expression name="pose_4">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 4</Expression>
+                  <Expression name="pose_5">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 5</Expression>
+                  <Expression name="pose_6">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 6</Expression>
+                  <Expression name="pose_7">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 7</Expression>
+                  <Expression name="pose_8">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 8</Expression>
+                  <Expression name="pose_9">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 9</Expression>
+                  <Expression name="pose_10">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 10</Expression>
+                  <Expression name="pose_11">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 11</Expression>
+                  <Expression name="pose_12">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 12</Expression>
+                  <Expression name="pose_13">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 13</Expression>
+                  <Expression name="pose_14">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 14</Expression>
+                  <Expression name="pose_15">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 15</Expression>
+                  <Expression name="pose_16">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 16</Expression>
+                  <Expression name="pose_17">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 17</Expression>
+                  <Expression name="pose_18">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 18</Expression>
+                  <Expression name="pose_19">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 19</Expression>
+                  <Expression name="pose_20">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 20</Expression>
+                  <Expression name="pose_21">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 21</Expression>
+                  <Expression name="pose_22">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 22</Expression>
+                  <Expression name="pose_23">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 23</Expression>
+                  <Expression name="pose_24">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 24</Expression>
+                  <Expression name="pose_25">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 25</Expression>
+                  <Expression name="pose_26">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 26</Expression>
+                  <Expression name="pose_27">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 27</Expression>
+                  <Expression name="pose_28">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 28</Expression>
+                  <Expression name="pose_29">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 29</Expression>
+                  <Expression name="pose_30">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 30</Expression>
+                  <Expression name="pose_31">floor(([SECOND_MILLISECOND] % 3) * 32 / 3) == 31</Expression>
+                </Expressions>
+                <Compare expression="pose_0">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_24_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_1">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_25_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_2">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_26_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_3">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_27_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_4">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_28_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_5">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_29_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_6">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_30_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_7">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_31_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_8">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_00_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_9">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_01_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_10">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_02_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_11">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_03_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_12">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_04_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_13">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_05_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_14">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_06_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_15">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_07_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_16">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_08_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_17">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_09_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_18">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_10_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_19">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_11_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_20">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_12_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_21">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_13_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_22">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_14_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_23">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_15_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_24">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_16_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_25">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_17_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_26">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_18_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_27">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_19_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_28">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_20_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_29">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_21_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_30">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_22_tip" />
+                  </PartImage>
+                </Compare>
+                <Compare expression="pose_31">
+                  <PartImage x="215" y="25" width="20" height="68">
+                    <Image resource="hadal_pose_23_tip" />
+                  </PartImage>
+                </Compare>
+              </Condition>
+            </Group>
+          </Group>
         </Group>
       </Group>
       <PartImage x="214" y="214" width="22" height="22">
