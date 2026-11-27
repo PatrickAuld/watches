@@ -41,11 +41,14 @@ implementationNotes: >
   parked one orbit radius (80) above centre. WFF v4 has no gradient fill,
   so each disc is 110 nested ellipses whose per-layer alphas are solved so
   the composite runs 82% at the rim to 98% at the core -- a defined,
-  luminous disc, deep at the edge and bright in the middle -- plus a hot
-  rim stroke and a faint halo stroke for the lit edge. The lens glow is
-  two layered discs (a 100-unit hot gold core, a 195-unit faint halo) on
-  a third group at the bisector angle, parked at a fixed offset of 66;
-  its alpha is mostly constant (185) with a closeness bonus,
-  185 + pow(clamp((1 + cos(delta)) / 2, 0, 1), 1.6) * 65, because the
+  luminous disc, deep at the edge and bright in the middle. Layer centres
+  and radii carry a whisper of deterministic jitter so the steps melt
+  into grain instead of ringing, and two slightly larger hot ellipses
+  behind each disc peek out as its glowing rim. The lens glow is two
+  layered discs (a 100-unit hot gold core whose colour rushes to
+  near-white, a 195-unit faint halo) on a third group at the bisector
+  angle, parked at a fixed offset of 66; its alpha is mostly constant
+  (205) with a closeness bonus,
+  205 + pow(clamp((1 + cos(delta)) / 2, 0, 1), 1.6) * 50, because the
   lens burns bright even at wide separations. Ambient
   hides the discs and shows only their outlines as faint bone rings.
