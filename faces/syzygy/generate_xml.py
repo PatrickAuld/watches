@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Authoring helper for faces/syzygy/watchface.xml.
+
+Syzygy is two translucent discs orbiting the dial centre: the amber disc's
+centre sits at the hour position, the teal disc's centre at the minute
+position. Each disc rides in a full-dial Group whose angle transform is its
+hand angle, with the disc parked one orbit radius above centre, so the
+group's rotation carries the disc centre around the dial exactly like a
+hand, except the hand is a disc.
+
+WFF v4 has no gradient fill, so each disc is built from 32 nested ellipses
+of increasing alpha (baked into #AARRGGBB fills), deep-coloured and faint
+at the rim, bright and near-opaque at the core: a radial gradient built
+the way Thread Portrait builds a portrait, one simple shape at a time.
+The face is asset-free; this XML is all of it.
+
+The lens glow is 20 more nested ellipses riding a third group rotated to
+the bisector of the two hand angles. Its centre should sit at the
+midpoint of the two disc centres, 64 * cos(delta/2) above centre; it is
+parked at a fixed 56, which is exact at delta = 0 and at most ~11 units
+short at delta = 90 degrees, where the glow is already faint and 300
+units wide, so the error is invisible. Its alpha is the honest part:
+closeness = (1 + cos(delta)) / 2, which is cos^2(delta/2) -- 1 when the
+discs coincide, 0 when they are opposite -- shaped by a power curve.
+
+    python3 faces/syzygy/generate_xml.py
+"""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+OUT = Path(__file__).with_name("watchface.xml")
+
+BG = "#07080a"
+BONE = "#e8e2d4"
+
+CENTRE = 225
+ORBIT = 64
+DISC_R = 130                       # disc radius; diameter 260
+LAYERS = 32
+LAYER_ALPHA = 20                   # per-layer alpha byte; core composes to ~0.93
+
+GLOW_R = 150
+GLOW_LAYERS = 20
+GLOW_LAYER_ALPHA = 26
+GLOW_PARK = 56                     # bisector offset, see docstring
+
+HOUR_ANGLE = "(([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)"
+MINUTE_ANGLE = "([MINUTE_SECOND] * 6)"
+BISECTOR = f"(({HOUR_ANGLE} + {MINUTE_ANGLE}) / 2)"
+DELTA_RAD = f"(({MINUTE_ANGLE} - {HOUR_ANGLE}) * 0.0174532925)"
+CLOSENESS = f"((1 + cos({DELTA_RAD})) / 2)"
+GLOW_ALPHA = f"pow(clamp({CLOSENESS}, 0, 1), 2.2) * 235"
+
+
+def f(v: float) -> str:
+    return f"{v:.2f}".rstrip("0").rstrip(".")
+
+
+def argb(alpha: int, rgb: tuple[int, int, int]) -> str:
+    return f"#{alpha:02X}{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}"
+
+
+def lerp3(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[int, int, int]:
+    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def gradient_disc(cx: float, cy: float, radius: float, layers: int,
+                  layer_alpha: int, deep: tuple[int, int, int],
+                  bright: tuple[int, int, int]) -> list[str]:
+    """Nested ellipses, largest and faintest first: a radial gradient."""
+    out = []
+    for i in range(layers):
+        frac = 1 - i / layers                    # 1.0 rim -> ~0 core
+        r = radius * frac
+        color = argb(layer_alpha, lerp3(deep, bright, (1 - frac) ** 1.2))
+        out.append(
+            f'          <Ellipse x="{f(cx - r)}" y="{f(cy - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
+            f'<Fill color="{color}" /></Ellipse>')
+    return out
+
+
+def disc_group(angle: str, name: str, deep, bright) -> str:
+    cy = CENTRE - ORBIT
+    return "\n".join([
+        f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
+        f'        <Transform target="angle" value="{angle}" />',
+        '        <PartDraw x="0" y="0" width="450" height="450">',
+        *gradient_disc(CENTRE, cy, DISC_R, LAYERS, LAYER_ALPHA, deep, bright),
+        '        </PartDraw>',
+        '      </Group>'])
+
+
+def glow_group() -> str:
+    cy = CENTRE - GLOW_PARK
+    return "\n".join([
+        '      <Group x="0" y="0" width="450" height="450" name="lens-glow">',
+        f'        <Transform target="angle" value="{BISECTOR}" />',
+        '        <PartDraw x="0" y="0" width="450" height="450">',
+        f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
+        *gradient_disc(CENTRE, cy, GLOW_R, GLOW_LAYERS, GLOW_LAYER_ALPHA,
+                       (255, 217, 160), (255, 243, 208)),
+        '        </PartDraw>',
+        '      </Group>'])
+
+
+def ring_group(angle: str, name: str) -> str:
+    cy = CENTRE - ORBIT
+    return "\n".join([
+        f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
+        f'        <Transform target="angle" value="{angle}" />',
+        '        <PartDraw x="0" y="0" width="450" height="450">',
+        f'          <Ellipse x="{CENTRE - DISC_R}" y="{cy - DISC_R}" width="{2 * DISC_R}" height="{2 * DISC_R}">',
+        f'            <Stroke color="{BONE}" thickness="2" />',
+        '          </Ellipse>',
+        '        </PartDraw>',
+        '      </Group>'])
+
+
+def build() -> str:
+    parts = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<!-- Generated by faces/syzygy/generate_xml.py. Edit the generator, then regenerate. -->',
+        '<WatchFace width="450" height="450" clipShape="CIRCLE">',
+        '  <Metadata key="CLOCK_TYPE" value="ANALOG" />',
+        '  <Metadata key="PREVIEW_TIME" value="10:22:00" />',
+        f'  <Scene backgroundColor="{BG}">',
+        '    <!-- The two discs and their lens; all of it hides in ambient -->',
+        '    <Group x="0" y="0" width="450" height="450" name="discs">',
+        '      <Variant mode="AMBIENT" target="alpha" value="0" />',
+        disc_group(MINUTE_ANGLE, "minute-disc", (40, 148, 134), (146, 224, 210)),
+        disc_group(HOUR_ANGLE, "hour-disc", (238, 132, 44), (255, 196, 102)),
+        glow_group(),
+        '    </Group>',
+        '    <!-- Ambient: only the two disc outlines, as faint bone rings -->',
+        '    <Group x="0" y="0" width="450" height="450" name="ambient-rings" alpha="0">',
+        '      <Variant mode="AMBIENT" target="alpha" value="150" />',
+        ring_group(MINUTE_ANGLE, "minute-ring"),
+        ring_group(HOUR_ANGLE, "hour-ring"),
+        '    </Group>',
+        '  </Scene>',
+        '</WatchFace>',
+    ]
+    return "\n".join(parts) + "\n"
+
+
+if __name__ == "__main__":
+    OUT.write_text(build())
+    print(f"wrote {OUT}")
