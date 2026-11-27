@@ -10,12 +10,10 @@ not where each one points but where they meet?
 
 - **The discs.** An amber disc is centred on the hour position and a teal
   disc on the minute position, each centre riding the same circle a hand
-  tip would, 64 units from the middle. The discs are 260 units across, so
-  they always overlap: the face is one connected figure at every time of
-  day, never two separate dots. Each disc is a radial gradient built from 56 nested ellipses of
-  increasing alpha, solid at its core and dissolving at the rim, so laid
-  over each other they blend like coloured light gels rather than
-  printed shapes.
+  tip would, 80 units from the middle. The discs are 232 units across:
+  near-opaque spheres of coloured light with defined edges and glowing
+  rims, brightest at their cores. At wide separations they nearly part;
+  the lens glow is what keeps the figure connected then.
 - **The lens.** Where the discs overlap, a soft white-gold glow rides the
   bisector of the two positions. Its brightness is earned by the geometry:
   alpha follows cos^2 of half the angle between hour and minute, so it is

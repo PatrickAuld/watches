@@ -1,33 +1,33 @@
 #!/usr/bin/env python3
 """Authoring helper for faces/syzygy/watchface.xml.
 
-Syzygy is two translucent discs orbiting the dial centre: the amber disc's
+Syzygy is two luminous discs orbiting the dial centre: the amber disc's
 centre sits at the hour position, the teal disc's centre at the minute
-position. Each disc rides in a full-dial Group whose angle transform is its
-hand angle, with the disc parked one orbit radius above centre, so the
-group's rotation carries the disc centre around the dial exactly like a
-hand, except the hand is a disc.
+position. Each disc rides in a full-dial Group whose angle transform is
+its hand angle, with the disc parked one orbit radius above centre, so
+the group's rotation carries the disc centre around the dial exactly
+like a hand, except the hand is a disc.
 
-WFF v4 has no gradient fill, so each disc is built from 56 nested ellipses
-of increasing alpha (baked into #AARRGGBB fills), deep-coloured and faint
-at the rim, bright and near-opaque at the core: a radial gradient built
-the way Thread Portrait builds a portrait, one simple shape at a time.
-The face is asset-free; this XML is all of it.
+WFF v4 has no gradient fill, so each disc is built from nested ellipses
+whose per-layer alphas are solved so the composite follows a target
+profile: nearly opaque with a defined edge (82% at the rim, 98% at the
+core), deep-coloured at the rim and bright at the core -- a lit sphere,
+not a feathered ghost. Two stroked ellipses per disc add the glowing rim
+the concept image has. The face is asset-free; this XML is all of it.
 
-The lens glow is 32 more nested ellipses riding a third group rotated to
-the bisector of the two hand angles. Its centre should sit at the
-midpoint of the two disc centres, 64 * cos(delta/2) above centre; it is
-parked at a fixed 56, which is exact at delta = 0 and at most ~11 units
-short at delta = 90 degrees, where the glow is already faint and 300
-units wide, so the error is invisible. Its alpha is the honest part:
+The lens glow rides a third group rotated to the bisector of the two
+hand angles, parked at a fixed offset of 66 (the true midpoint offset is
+80 * cos(delta/2); the glow is 120 units in radius and hot only near the
+middle, so the offset error never shows). Its alpha is the honest part:
 closeness = (1 + cos(delta)) / 2, which is cos^2(delta/2) -- 1 when the
-discs coincide, 0 when they are opposite -- shaped by a power curve.
+discs coincide, 0 when they are opposite -- shaped by a power curve. A
+second, wider and fainter gold halo in the same group gives the light
+spill around the lens.
 
     python3 faces/syzygy/generate_xml.py
 """
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
 OUT = Path(__file__).with_name("watchface.xml")
@@ -36,22 +36,22 @@ BG = "#07080a"
 BONE = "#e8e2d4"
 
 CENTRE = 225
-ORBIT = 64
-DISC_R = 130                       # disc radius; diameter 260
-LAYERS = 56
-LAYER_ALPHA = 12                   # per-layer alpha byte; core composes to ~0.93
+ORBIT = 80
+DISC_R = 116
+LAYERS = 40
 
-GLOW_R = 150
+GLOW_R = 120
 GLOW_LAYERS = 32
-GLOW_LAYER_ALPHA = 17
-GLOW_PARK = 56                     # bisector offset, see docstring
+GLOW_PARK = 66
+HALO_R = 195
+HALO_LAYERS = 16
 
 HOUR_ANGLE = "(([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)"
 MINUTE_ANGLE = "([MINUTE_SECOND] * 6)"
 BISECTOR = f"(({HOUR_ANGLE} + {MINUTE_ANGLE}) / 2)"
 DELTA_RAD = f"(({MINUTE_ANGLE} - {HOUR_ANGLE}) * 0.0174532925)"
 CLOSENESS = f"((1 + cos({DELTA_RAD})) / 2)"
-GLOW_ALPHA = f"pow(clamp({CLOSENESS}, 0, 1), 2.2) * 235"
+GLOW_ALPHA = f"pow(clamp({CLOSENESS}, 0, 1), 1.6) * 250"
 
 
 def f(v: float) -> str:
@@ -66,28 +66,54 @@ def lerp3(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[i
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def gradient_disc(cx: float, cy: float, radius: float, layers: int,
-                  layer_alpha: int, deep: tuple[int, int, int],
-                  bright: tuple[int, int, int]) -> list[str]:
-    """Nested ellipses, largest and faintest first: a radial gradient."""
+def layered_disc(cx: float, cy: float, radius: float, layers: int,
+                 profile, deep: tuple[int, int, int],
+                 bright: tuple[int, int, int]) -> list[str]:
+    """Nested ellipses, largest first, with per-layer alphas solved so the
+    composite alpha at each layer's edge matches profile(radius fraction)."""
     out = []
+    transparency = 1.0
     for i in range(layers):
         frac = 1 - i / layers                    # 1.0 rim -> ~0 core
+        target = profile(frac)
+        a = 1 - (1 - target) / transparency if transparency > 0 else 1.0
+        a = min(max(a, 0.004), 1.0)
+        transparency *= (1 - a)
         r = radius * frac
-        color = argb(layer_alpha, lerp3(deep, bright, (1 - frac) ** 1.2))
+        color = argb(round(a * 255), lerp3(deep, bright, (1 - frac) ** 1.2))
         out.append(
             f'          <Ellipse x="{f(cx - r)}" y="{f(cy - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
             f'<Fill color="{color}" /></Ellipse>')
     return out
 
 
-def disc_group(angle: str, name: str, deep, bright) -> str:
+def disc_profile(t: float) -> float:
+    return 0.82 + 0.16 * (1 - t) ** 1.5
+
+
+def glow_profile(t: float) -> float:
+    return 0.10 + 0.88 * (1 - t) ** 2.0
+
+
+def halo_profile(t: float) -> float:
+    return 0.32 * (1 - t) ** 2
+
+
+def disc_group(angle: str, name: str, deep, bright, rim, halo) -> str:
     cy = CENTRE - ORBIT
     return "\n".join([
         f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
         f'        <Transform target="angle" value="{angle}" />',
         '        <PartDraw x="0" y="0" width="450" height="450">',
-        *gradient_disc(CENTRE, cy, DISC_R, LAYERS, LAYER_ALPHA, deep, bright),
+        *layered_disc(CENTRE, cy, DISC_R, LAYERS, disc_profile, deep, bright),
+        '        </PartDraw>',
+        '        <PartDraw x="0" y="0" width="450" height="450">',
+        f'          <Ellipse x="{f(CENTRE - DISC_R - 3)}" y="{f(cy - DISC_R - 3)}" width="{f(2 * (DISC_R + 3))}" height="{f(2 * (DISC_R + 3))}">',
+        f'            <Stroke color="{halo}" thickness="9" />',
+        '          </Ellipse>',
+        f'          <Ellipse x="{f(CENTRE - DISC_R + 1)}" y="{f(cy - DISC_R + 1)}" width="{f(2 * (DISC_R - 1))}" height="{f(2 * (DISC_R - 1))}">',
+        f'            <Stroke color="{rim}" thickness="3" />',
+        '          </Ellipse>',
         '        </PartDraw>',
         '      </Group>'])
 
@@ -99,8 +125,13 @@ def glow_group() -> str:
         f'        <Transform target="angle" value="{BISECTOR}" />',
         '        <PartDraw x="0" y="0" width="450" height="450">',
         f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
-        *gradient_disc(CENTRE, cy, GLOW_R, GLOW_LAYERS, GLOW_LAYER_ALPHA,
-                       (255, 217, 160), (255, 243, 208)),
+        *layered_disc(CENTRE, cy, HALO_R, HALO_LAYERS, halo_profile,
+                      (255, 170, 60), (255, 190, 96)),
+        '        </PartDraw>',
+        '        <PartDraw x="0" y="0" width="450" height="450">',
+        f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
+        *layered_disc(CENTRE, cy, GLOW_R, GLOW_LAYERS, glow_profile,
+                      (255, 166, 48), (255, 232, 176)),
         '        </PartDraw>',
         '      </Group>'])
 
@@ -129,8 +160,10 @@ def build() -> str:
         '    <!-- The two discs and their lens; all of it hides in ambient -->',
         '    <Group x="0" y="0" width="450" height="450" name="discs">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
-        disc_group(MINUTE_ANGLE, "minute-disc", (40, 148, 134), (146, 224, 210)),
-        disc_group(HOUR_ANGLE, "hour-disc", (238, 132, 44), (255, 196, 102)),
+        disc_group(MINUTE_ANGLE, "minute-disc", (26, 138, 122), (128, 232, 208),
+                   "#D1F7EC", "#3857C9B4"),
+        disc_group(HOUR_ANGLE, "hour-disc", (222, 106, 28), (255, 182, 84),
+                   "#FFE3B0", "#38FFB35C"),
         glow_group(),
         '    </Group>',
         '    <!-- Ambient: only the two disc outlines, as faint bone rings -->',
