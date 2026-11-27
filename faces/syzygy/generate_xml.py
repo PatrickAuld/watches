@@ -12,8 +12,8 @@ WFF v4 has no gradient fill, so each disc is built from nested ellipses
 whose per-layer alphas are solved so the composite follows a target
 profile: nearly opaque with a defined edge (82% at the rim, 98% at the
 core), deep-coloured at the rim and bright at the core -- a lit sphere,
-not a feathered ghost. Two stroked ellipses per disc add the glowing rim
-the concept image has. The face is asset-free; this XML is all of it.
+not a feathered ghost. Two slightly larger hot ellipses behind
+each disc peek out as its glowing rim. The face is asset-free; this XML is all of it.
 
 The lens glow rides a third group rotated to the bisector of the two
 hand angles, parked at a fixed offset of 66 (the true midpoint offset is
@@ -53,7 +53,7 @@ MINUTE_ANGLE = "([MINUTE_SECOND] * 6)"
 BISECTOR = f"(({HOUR_ANGLE} + {MINUTE_ANGLE}) / 2)"
 DELTA_RAD = f"(({MINUTE_ANGLE} - {HOUR_ANGLE}) * 0.0174532925)"
 CLOSENESS = f"((1 + cos({DELTA_RAD})) / 2)"
-GLOW_ALPHA = f"185 + pow(clamp({CLOSENESS}, 0, 1), 1.6) * 65"
+GLOW_ALPHA = f"205 + pow(clamp({CLOSENESS}, 0, 1), 1.6) * 50"
 
 
 def f(v: float) -> str:
@@ -70,9 +70,13 @@ def lerp3(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[i
 
 def layered_disc(cx: float, cy: float, radius: float, layers: int,
                  profile, deep: tuple[int, int, int],
-                 bright: tuple[int, int, int]) -> list[str]:
+                 bright: tuple[int, int, int], color_exp: float = 1.0) -> list[str]:
     """Nested ellipses, largest first, with per-layer alphas solved so the
-    composite alpha at each layer's edge matches profile(radius fraction)."""
+    composite alpha at each layer's edge matches profile(radius fraction).
+    From layer 1 on, centres and radii carry a whisper of deterministic
+    jitter: perfectly concentric steps ring visibly (moiré), jittered ones
+    melt into grain, the way the concept image is grained."""
+    import math
     out = []
     transparency = 1.0
     for i in range(layers):
@@ -82,9 +86,14 @@ def layered_disc(cx: float, cy: float, radius: float, layers: int,
         a = min(max(a, 0.004), 1.0)
         transparency *= (1 - a)
         r = radius * frac
-        color = argb(round(a * 255), lerp3(deep, bright, 1 - frac))
+        jx = jy = 0.0
+        if i > 0:
+            r *= 1 + 0.005 * math.sin(i * 78.233)
+            jx = 1.1 * math.sin(i * 12.9898)
+            jy = 1.1 * math.cos(i * 78.233)
+        color = argb(round(a * 255), lerp3(deep, bright, (1 - frac) ** color_exp))
         out.append(
-            f'          <Ellipse x="{f(cx - r)}" y="{f(cy - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
+            f'          <Ellipse x="{f(cx + jx - r)}" y="{f(cy + jy - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
             f'<Fill color="{color}" /></Ellipse>')
     return out
 
@@ -94,7 +103,7 @@ def disc_profile(t: float) -> float:
 
 
 def glow_profile(t: float) -> float:
-    return 0.25 + 0.73 * (1 - t) ** 1.6
+    return 0.18 + 0.80 * (1 - t) ** 1.6
 
 
 def halo_profile(t: float) -> float:
@@ -107,15 +116,11 @@ def disc_group(angle: str, name: str, deep, bright, rim, halo) -> str:
         f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
         f'        <Transform target="angle" value="{angle}" />',
         '        <PartDraw x="0" y="0" width="450" height="450">',
+        f'          <Ellipse x="{f(CENTRE - DISC_R - 13)}" y="{f(cy - DISC_R - 13)}" width="{f(2 * (DISC_R + 13))}" height="{f(2 * (DISC_R + 13))}">'
+        f'<Fill color="{halo}" /></Ellipse>',
+        f'          <Ellipse x="{f(CENTRE - DISC_R - 5)}" y="{f(cy - DISC_R - 5)}" width="{f(2 * (DISC_R + 5))}" height="{f(2 * (DISC_R + 5))}">'
+        f'<Fill color="{rim}" /></Ellipse>',
         *layered_disc(CENTRE, cy, DISC_R, LAYERS, disc_profile, deep, bright),
-        '        </PartDraw>',
-        '        <PartDraw x="0" y="0" width="450" height="450">',
-        f'          <Ellipse x="{f(CENTRE - DISC_R - 3)}" y="{f(cy - DISC_R - 3)}" width="{f(2 * (DISC_R + 3))}" height="{f(2 * (DISC_R + 3))}">',
-        f'            <Stroke color="{halo}" thickness="12" />',
-        '          </Ellipse>',
-        f'          <Ellipse x="{f(CENTRE - DISC_R + 1)}" y="{f(cy - DISC_R + 1)}" width="{f(2 * (DISC_R - 1))}" height="{f(2 * (DISC_R - 1))}">',
-        f'            <Stroke color="{rim}" thickness="5" />',
-        '          </Ellipse>',
         '        </PartDraw>',
         '      </Group>'])
 
@@ -133,7 +138,7 @@ def glow_group() -> str:
         '        <PartDraw x="0" y="0" width="450" height="450">',
         f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
         *layered_disc(CENTRE, cy, GLOW_R, GLOW_LAYERS, glow_profile,
-                      (255, 170, 54), (255, 246, 220)),
+                      (255, 170, 54), (255, 246, 220), color_exp=0.5),
         '        </PartDraw>',
         '      </Group>'])
 
@@ -163,9 +168,9 @@ def build() -> str:
         '    <Group x="0" y="0" width="450" height="450" name="discs">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
         disc_group(MINUTE_ANGLE, "minute-disc", (26, 138, 122), (128, 232, 208),
-                   "#D1F7EC", "#5957C9B4"),
+                   "#7DBEF3E3", "#285ADEC3"),
         disc_group(HOUR_ANGLE, "hour-disc", (222, 106, 28), (255, 182, 84),
-                   "#FFE3B0", "#59FFB35C"),
+                   "#7DFFD68C", "#28FFAA50"),
         glow_group(),
         '    </Group>',
         '    <!-- Ambient: only the two disc outlines, as faint bone rings -->',
