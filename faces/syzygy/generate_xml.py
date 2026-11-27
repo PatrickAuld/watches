@@ -44,13 +44,17 @@ LAYERS = 110
 
 GLOW_R = 100
 GLOW_LAYERS = 48
-GLOW_PARK = 66
+GLOW_PARK = 40
 HALO_R = 195
 HALO_LAYERS = 16
 
 HOUR_ANGLE = "(([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)"
 MINUTE_ANGLE = "([MINUTE_SECOND] * 6)"
-BISECTOR = f"(({HOUR_ANGLE} + {MINUTE_ANGLE}) / 2)"
+# Bisector via the signed smallest difference: (h + m) / 2 points the
+# wrong way whenever the two angles straddle 0 degrees (e.g. 10:10,
+# hour 305, minute 60: the naive mean is 182.5, the true bisector 2.5).
+SIGNED_DELTA = f"((({MINUTE_ANGLE} - {HOUR_ANGLE}) + 540) % 360 - 180)"
+BISECTOR = f"({HOUR_ANGLE} + {SIGNED_DELTA} / 2)"
 DELTA_RAD = f"(({MINUTE_ANGLE} - {HOUR_ANGLE}) * 0.0174532925)"
 CLOSENESS = f"((1 + cos({DELTA_RAD})) / 2)"
 GLOW_ALPHA = f"205 + pow(clamp({CLOSENESS}, 0, 1), 1.6) * 50"
@@ -99,42 +103,41 @@ def layered_disc(cx: float, cy: float, radius: float, layers: int,
 
 
 def disc_profile(t: float) -> float:
-    return 0.82 + 0.16 * (1 - t) ** 1.5
+    return 0.62 + 0.35 * (1 - t) ** 1.4
 
 
 def glow_profile(t: float) -> float:
-    return 0.18 + 0.80 * (1 - t) ** 1.6
+    return 0.07 + 0.91 * (1 - t) ** 2.2
 
 
 def halo_profile(t: float) -> float:
     return 0.26 * (1 - t) ** 2
 
 
-def disc_group(angle: str, name: str, deep, bright, rim, halo) -> str:
+def disc_group(angle: str, name: str, deep, bright) -> str:
     cy = CENTRE - ORBIT
     return "\n".join([
         f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
         f'        <Transform target="angle" value="{angle}" />',
         '        <PartDraw x="0" y="0" width="450" height="450">',
-        f'          <Ellipse x="{f(CENTRE - DISC_R - 13)}" y="{f(cy - DISC_R - 13)}" width="{f(2 * (DISC_R + 13))}" height="{f(2 * (DISC_R + 13))}">'
-        f'<Fill color="{halo}" /></Ellipse>',
-        f'          <Ellipse x="{f(CENTRE - DISC_R - 5)}" y="{f(cy - DISC_R - 5)}" width="{f(2 * (DISC_R + 5))}" height="{f(2 * (DISC_R + 5))}">'
-        f'<Fill color="{rim}" /></Ellipse>',
-        *layered_disc(CENTRE, cy, DISC_R, LAYERS, disc_profile, deep, bright),
+        *layered_disc(CENTRE, cy, DISC_R, LAYERS, disc_profile, deep, bright, color_exp=0.75),
         '        </PartDraw>',
         '      </Group>'])
 
 
 def glow_group() -> str:
+    # Bisector group, glow parked at a fixed offset of 40. The true
+    # midpoint offset is 80 * cos(delta/2): 80 at convergence (where the
+    # hot core, radius ~55 of 105, still covers the disc centre from 40
+    # short), 57 at a 90-degree split (17 off), 0 at opposition (40 past
+    # centre, but the lens straddles the centre and stays inside the hot
+    # core). x/y attribute expressions would give the exact midpoint,
+    # but wff-web does not evaluate them (probed 2026-11-27: the part
+    # lands at 0,0), so the park is the honest approximation.
     cy = CENTRE - GLOW_PARK
     return "\n".join([
         '      <Group x="0" y="0" width="450" height="450" name="lens-glow">',
         f'        <Transform target="angle" value="{BISECTOR}" />',
-        '        <PartDraw x="0" y="0" width="450" height="450">',
-        f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
-        *layered_disc(CENTRE, cy, HALO_R, HALO_LAYERS, halo_profile,
-                      (255, 170, 60), (255, 190, 96)),
-        '        </PartDraw>',
         '        <PartDraw x="0" y="0" width="450" height="450">',
         f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
         *layered_disc(CENTRE, cy, GLOW_R, GLOW_LAYERS, glow_profile,
@@ -167,10 +170,8 @@ def build() -> str:
         '    <!-- The two discs and their lens; all of it hides in ambient -->',
         '    <Group x="0" y="0" width="450" height="450" name="discs">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
-        disc_group(MINUTE_ANGLE, "minute-disc", (26, 138, 122), (128, 232, 208),
-                   "#7DBEF3E3", "#285ADEC3"),
-        disc_group(HOUR_ANGLE, "hour-disc", (222, 106, 28), (255, 182, 84),
-                   "#7DFFD68C", "#28FFAA50"),
+        disc_group(MINUTE_ANGLE, "minute-disc", (32, 150, 132), (128, 232, 208)),
+        disc_group(HOUR_ANGLE, "hour-disc", (232, 118, 36), (255, 186, 88)),
         glow_group(),
         '    </Group>',
         '    <!-- Ambient: only the two disc outlines, as faint bone rings -->',
