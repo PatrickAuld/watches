@@ -1,4 +1,4 @@
-"""Rebuild Hadal's dial, translucent annelid poses, and WFF scene."""
+"""Rebuild Hadal's dial, swimming larvae, and WFF scene."""
 from pathlib import Path
 from math import cos, sin, tau
 import xml.etree.ElementTree as ET
@@ -9,20 +9,6 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
-FRAMES = 32
-SECTIONS = ((120, 180, .18), (60, 120, .31), (0, 60, .45))
-
-
-def pose_name(frame, section):
-    return f'hadal_pose_{frame:02}' + ('', '_middle', '_tip')[section]
-
-
-def save_sections(image, frame):
-    for section, (top, bottom, _) in enumerate(SECTIONS):
-        strip = image.crop((0, top, image.width, min(image.height, bottom + 1)))
-        strip.save(ASSETS / f'{pose_name(frame, section)}.png')
-
-
 def dial():
     rng = np.random.default_rng(117)
     y, x = np.mgrid[:900, :900] / 2
@@ -60,55 +46,6 @@ def dial():
     im.resize((450, 450), Image.Resampling.LANCZOS).save(ASSETS / 'hadal_dial.webp', lossless=True)
 
 
-def organism(frame):
-    # The tapered tubes share a longitudinal coordinate. The surface normal
-    # shades the cylindrical cut, and a moving annular fold catches side light.
-    scale = 3
-    y, x = np.mgrid[:180*scale, :48*scale] / scale
-    u = np.clip((177 - y) / 173, 0, 1)
-    envelope = np.sin(np.pi * u) ** .73
-    phase = tau * frame / FRAMES
-    wave = tau * (2.1 * u) - phase
-    axis = 24 + envelope * (2.6 * np.sin(wave) + 1.5 * np.sin(9*u + phase))
-    width = 10.5 * envelope + .65
-    canvas = np.zeros((*x.shape, 4))
-
-    def layer(color, alpha):
-        # Keep premultiplied color until all translucent tissue is composed.
-        opacity = np.clip(alpha, 0, 1)[..., None]
-        canvas[..., :3] = np.asarray(color) * opacity + canvas[..., :3] * (1-opacity)
-        canvas[..., 3:] = opacity + canvas[..., 3:] * (1-opacity)
-
-    inside = (y >= 4) & (y <= 177)
-    for side in (-1, 1):
-        braid = np.sin(wave * 1.0 + side * 1.3)
-        center = axis + side * width * (.78 + .37 * braid)
-        r = (.38 + 4.3 * envelope) * (.9 + .15 * np.cos(wave + side))
-        ridge = tau * (30*u + .26*np.sin(9*u) - frame/FRAMES)
-        r *= 1 + .075 * np.cos(ridge)
-        normal = (x - center) / r
-        z = np.sqrt(np.maximum(0, 1-normal**2))
-        mask = np.clip((1 - abs(normal))*r*scale, 0, 1)*inside
-        light = .29 + .7*np.clip(.76*z - .43*normal, 0, 1)
-        band = np.exp(-((np.sin((ridge + 1.7*z)/2))/.27)**2)
-        glint = np.exp(-((normal + .49)/.16)**2)
-        # A periodic photophore chain stays on the animal across the loop seam.
-        cells = np.exp(-((normal+.23)/.27)**2 - (np.sin(10*np.pi*u + .4*np.sin(phase))/.19)**2)
-        color = np.stack((9 + 17*light + 64*band + 47*glint + 90*cells,
-                          46 + 79*light + 33*band + 44*glint + 112*cells,
-                          49 + 78*light + 27*band + 38*glint + 112*cells), -1)
-        layer([58, 186, 177], gaussian_filter(mask*cells, 5)*.68)
-        layer(color, mask*(.75+.21*z))
-        # Hair-thin palps root at the outer flank and rejoin further up.
-        for strand in range(2):
-            feeler = center + side*(r + envelope*(1+strand+2.8*np.sin(14*u+phase+strand)**2))
-            layer([69, 148, 149], np.exp(-((x-feeler)/.31)**2)*envelope*.66*inside)
-    alpha = canvas[..., 3:]
-    canvas[..., :3] /= np.maximum(alpha, 1e-8)
-    canvas[..., 3:] *= 255
-    return Image.fromarray(canvas.clip(0,255).astype('uint8')).resize((48,180), Image.Resampling.LANCZOS)
-
-
 def node(parent, tag, **attrs):
     return ET.SubElement(parent, tag, {k: str(v) for k,v in attrs.items()})
 
@@ -125,71 +62,147 @@ def ambient(parent, value):
     node(parent, 'Variant', mode='AMBIENT', target='alpha', value=value)
 
 
+def swimmer(variant):
+    """Draw one glass larva pointing outward, with a curled tail and paired eyes."""
+    scale = 5
+    y, x = np.mgrid[:32*scale, :16*scale] / scale
+    t = np.clip((y-3)/27, 0, 1)
+    axis = 8 + (1 - np.cos(t*np.pi)) * (1.9+variant*.2) * np.sin(7*t + variant*1.9)
+    radius = .16 + (3.4 + variant*.28) * np.sin(np.pi*t)**.64 * (1-t)**1.55
+    normal = (x-axis)/radius
+    body = np.sqrt(np.maximum(0, 1-normal**2))
+    mask = np.clip((1-abs(normal))*radius*scale, 0, 1) * (y>=3) * (y<=30)
+    glint = np.exp(-((normal+.43)/.21)**2)
+    bands = (.5+.5*np.cos(61*t+body))**7
+    eye = np.exp(-((abs(x-axis)-1.33)/.5)**2 - ((y-8.3)/.72)**2)
+    core = np.exp(-((x-axis)/.57)**2 - ((y-12)/4)**2)
+    color = np.stack([20 + 58*body + 86*glint + 130*eye + 50*core,
+                      78 + 75*body + 52*glint + 91*eye + 55*core + 25*bands,
+                      85 + 77*body + 50*glint + 77*eye + 38*core + 21*bands], -1)
+    aura = gaussian_filter(mask, 3.8)*.42
+    alpha = mask + (1-mask)*aura
+    rgb = (color*mask[...,None] + (aura*(1-mask))[...,None]*[25,147,151])/np.maximum(alpha[...,None],1e-8)
+    image = np.dstack((rgb,alpha*255)).clip(0,255).astype('uint8')
+    Image.fromarray(image).resize((32,64),Image.Resampling.LANCZOS).save(ASSETS/f'hadal_larva_{variant}.png')
+
+
+def flight(slots, step, rng):
+    """Simulate a startle response with finite-radius separation, alignment and cohesion."""
+    angle = np.radians(-step)
+    rotation = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+    start = slots @ rotation.T
+    n = len(slots)
+    pos, vel = start.copy(), np.zeros_like(start)
+    delay = rng.uniform(.09, .34, n)
+    burst = np.column_stack((rng.choice([-1,1], n)*rng.uniform(22,50,n),
+                             rng.uniform(-19,22,n)))
+    history = [pos.copy()]
+    dt = 1/120
+    for k in range(1,121):
+        t = k*dt
+        delta = pos[None,:,:] - pos[:,None,:]
+        dist = np.linalg.norm(delta,axis=2)
+        near = (dist>0) & (dist<34)
+        weights = near / np.maximum(near.sum(axis=1,keepdims=True),1)
+        crowd = np.maximum(0, 15-dist)*near
+        separation = -(delta * (crowd/np.maximum(dist,.01))[:,:,None]).sum(axis=1)
+        alignment = weights @ vel - vel * near.any(axis=1)[:,None]
+        cohesion = (weights[:,:,None]*delta).sum(axis=1)
+        p = np.clip((t-delay)/.28,0,1)[:,None]
+        goal = slots + burst*np.sin(np.pi*p)
+        force = 235*(goal-pos) - 20*vel + 17*separation + 1.5*alignment + 3*cohesion
+        vel += dt*force
+        pos += dt*vel*(t>=delay)[:,None]
+        vel[t<delay] = 0
+        # Return exactly to the formation before the clock advances again.
+        home = np.clip((t-.78)/.22,0,1)
+        history.append(pos*(1-home**2*(3-2*home)) + slots*home**2*(3-2*home))
+    return np.asarray(history)
+
+
+def coordinate_curve(samples, phase):
+    # A sine series with fixed endpoints compresses the offline trajectory
+    # to an expression the watch can evaluate at any refresh rate.
+    t = np.linspace(0,1,len(samples))
+    start, end = samples[0], samples[-1]
+    baseline = start + (end-start)*t
+    harmonics = np.arange(1,7)
+    basis = np.sin(np.outer(t, np.pi*harmonics))
+    coefficients = np.linalg.lstsq(basis,samples-baseline,rcond=None)[0]
+    terms = [f'{start:.3f}', f'({end-start:.3f} * {phase})']
+    terms.extend(f'({c:.3f} * sin({np.pi*k:.6f} * {phase}))'
+                 for c,k in zip(coefficients,harmonics) if abs(c)>.08)
+    return ' + '.join(terms)
+
+
+def school(active, name, angle, step, age, duration, length, count, spread, seed):
+    rng = np.random.default_rng(seed)
+    hand = group(active,name)
+    node(hand,'Transform',target='angle',value=angle)
+    # A small black pore supplies an exact tick target even in full scatter.
+    size = {'hour':12,'minute':9,'second':7}[name]
+    picture(hand,'hadal_nucleus',225-size//2,225-length-size//2,size,size)
+    lanes = np.where(np.arange(count)%2, 1, -1)
+    distance = np.linspace(20,length-10,count)
+    lateral = lanes * (2 + spread*np.sin(np.pi*distance/length)) + rng.uniform(-1.8,1.8,count)
+    slots = np.column_stack((lateral,-distance))
+    paths = flight(slots,step,rng)
+    phase = f'clamp({age} / {duration}, 0, 1)'
+    # Shared time advances continuously through minute and hour rollover.
+    for i in range(count):
+        h = int(rng.integers(*{'hour':(20,27),'minute':(17,24),'second':(14,19)}[name]))
+        w = round(h*.74)
+        fish = node(hand,'Group',name=f'{name}_swimmer_{i}',x=0,y=0,width=w,height=h)
+        beat = f'([SECOND_MILLISECOND] * {tau / int(rng.choice([2,3,4,5,6])):.8f} + {rng.uniform(0,tau):.4f})'
+        parity = f'cos(({angle}) / {step} * 3.14159265 + {i})'
+        excursion = f'sin(3.14159265 * {phase})'
+        for axis,origin,idle in [(0,225-w/2,1.6),(1,225-h/2,.9)]:
+            path = coordinate_curve(paths[:,i,axis]+origin,phase)
+            variation = f' + 5 * {parity} * {excursion}' if axis==0 else ''
+            node(fish,'Transform',target=('x','y')[axis],value=f'{path} + {idle} * sin({beat}){variation}')
+        velocity = np.gradient(paths[:,i,:],1/120,axis=0)
+        yaw = np.degrees(np.arctan2(velocity[:,0], 60+abs(velocity[:,1])*.35))
+        yaw[[0,-1]]=0
+        node(fish,'Transform',target='angle',value=coordinate_curve(yaw,phase)+f' + 13 * sin({beat})')
+        picture(fish,f'hadal_larva_{i%3}',0,0,w,h)
+
+
 def scene():
-    root = ET.Element('WatchFace', width='450', height='450')
+    root = ET.Element('WatchFace',width='450',height='450')
     node(root,'Metadata',key='CLOCK_TYPE',value='ANALOG')
     node(root,'Metadata',key='PREVIEW_TIME',value='10:10:30')
-    scene = node(root,'Scene',backgroundColor='#000000')
-    active = group(scene,'bathypelagic_dial')
+    s = node(root,'Scene',backgroundColor='#000000')
+    active = group(s,'deep_water')
     ambient(active,0)
     picture(active,'hadal_dial',0,0,450,450)
     hands = [
-        ('hour', '[HOUR_0_11] * 30', '([MINUTE] * 60 + [SECOND_MILLISECOND])', 30, 2.8, 134, 46, 4, 3),
-        ('minute', '[MINUTE] * 6', '[SECOND_MILLISECOND]', 6, 1.65, 182, 40, 5, 15),
-        ('second', '[SECOND] * 6', '([MILLISECOND] / 1000.0)', 6, .96, 200, 20, 3, 24),
+        ('hour','[HOUR_0_11] * 30',30,'([MINUTE] * 60 + [SECOND_MILLISECOND])',2.8,134,13,11,304),
+        ('minute','[MINUTE] * 6',6,'[SECOND_MILLISECOND]',1.65,182,16,8,47),
+        ('second','[SECOND] * 6',6,'([MILLISECOND] / 1000.0)',.96,200,14,4,121),
     ]
-    for name,angle,age,step,settle,length,width,cycle,offset in hands:
-        hand = group(active,name)
-        node(hand,'Transform',target='angle',value=angle)
-        picture(hand,'hadal_void',225-width//2,225-length,width,length)
-        # The root pulls first. Each successive joint keeps the old
-        # direction longer, then straightens into the new hand axis.
-        parent = hand
-        previous_lag = None
-        for section, (top, bottom, onset) in enumerate(SECTIONS):
-            tissue = group(parent, f'{name}_joint_{section}')
-            joint_y = 225 - round(length * (180 - bottom) / 180)
-            tissue.set('pivotY', str(joint_y / 450))
-            progress = f'clamp(({age} / {settle} - {onset}) / 0.55, 0, 1)'
-            lag = f'({step} * (cos(3.14159265 * {progress}) + 1) / 2)'
-            relative = f'{previous_lag} - {lag}' if previous_lag else f'0 - {lag}'
-            node(tissue, 'Transform', target='angle', value=relative)
-            condition = node(tissue, 'Condition')
-            expressions = node(condition, 'Expressions')
-            # A one-pixel overlap keeps the cuticles joined during flexion.
-            y = 225 - round(length * (180 - top) / 180)
-            edge = 225 - round(length * (180 - min(180, bottom + 1)) / 180)
-            for i in range(FRAMES):
-                expr = node(expressions, 'Expression', name=f'pose_{i}')
-                expr.text = f'floor(([SECOND_MILLISECOND] % {cycle}) * {FRAMES} / {cycle}) == {i}'
-                choice = node(condition, 'Compare', expression=f'pose_{i}')
-                picture(choice, pose_name((i + offset) % FRAMES, section),
-                        225 - width // 2, y, width, edge - y)
-            parent = tissue
-            previous_lag = lag
+    for hand in hands:
+        school(active,*hand)
     picture(active,'hadal_nucleus',214,214,22,22)
-    quiet = group(scene,'ambient_hours_and_minutes')
+    quiet = group(s,'ambient_hours_and_minutes')
     quiet.set('alpha','0')
     ambient(quiet,255)
-    for name,angle,_,_,_,length,width,_,_ in hands[:2]:
+    for name,angle,_,_,_,length,*_ in hands[:2]:
         hand = group(quiet,'quiet_'+name)
         node(hand,'Transform',target='angle',value=angle)
+        width = 46 if name=='hour' else 40
         picture(hand,'hadal_outline',225-width//2,225-length,width,length)
     ET.indent(root,space='  ')
     ET.ElementTree(root).write(ROOT/'watchface.xml',encoding='utf-8',xml_declaration=True)
 
 
 def static_sprites():
-    for name in ['void','outline']:
+    for name in ['outline']:
         im = Image.new('RGBA',(144,540))
         d = ImageDraw.Draw(im)
         half = lambda t: 1 + 8.8 * max(0,sin(np.pi*t))**.78
         edge = [(int(72 + side*3*half(t)),int(3*(177-173*t)))
                 for side in (-1,1) for t in (np.linspace(0,1,140) if side==-1 else np.linspace(1,0,140))]
-        if name=='void':
-            d.polygon(edge,fill=(0,3,5,255))
-        else:
-            d.line(edge+[edge[0]],fill=(77,137,134,255),width=5)
+        d.line(edge+[edge[0]],fill=(77,137,134,255),width=5)
         im.resize((48,180),Image.Resampling.LANCZOS).save(ASSETS/f'hadal_{name}.png')
     y,x = np.mgrid[-11:11:.25,-11:11:.25]
     r = np.hypot(x,y)
@@ -201,6 +214,6 @@ def static_sprites():
 if __name__ == '__main__':
     dial()
     static_sprites()
-    for frame in range(FRAMES):
-        save_sections(organism(frame), frame)
+    for variant in range(3):
+        swimmer(variant)
     scene()

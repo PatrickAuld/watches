@@ -1,7 +1,7 @@
 # Hadal
 
-The teal study set the palette. Translucent annelids, a scalloped cuticle and a lateral chain of luminous organs give the black fissures a living edge. A dim field of folded membranes keeps the voids visible.
+Three schools of glass larvae occupy the hour, minute and second bearings. Each larva has its own position, heading, reaction time and swimming rhythm. A small dark pore jumps to the new bearing at the instant of the tick.
 
-The hour jumps on the hour, the minute on the minute and the second on the second. The void jumps instantly. The creatures hesitate on the old bearing, then a bend travels from the hub to the tip. The last joint settles after 960 ms on seconds, 1.65 s on minutes and 2.8 s on hours. Each pair keeps its own crawl phase through the jump. Ambient shows two fine outlines on black.
+A startled school breaks into independent paths. Nearby larvae align, avoid collisions and pull toward the group while each swimmer recovers its place around the new pore. The generator simulates these forces offline, then fits each path and turn to trigonometric expressions. The watch evaluates the motion directly from the current time, including after sleep. The ambient dial uses two sparse outlines.
 
-Run `python generate.py` with NumPy, SciPy and Pillow to regenerate the assets and canonical WFF.
+Run `python generate.py` with NumPy, SciPy and Pillow to rebuild the canonical scene and its artwork.
