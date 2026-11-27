@@ -8,13 +8,13 @@ hand angle, with the disc parked one orbit radius above centre, so the
 group's rotation carries the disc centre around the dial exactly like a
 hand, except the hand is a disc.
 
-WFF v4 has no gradient fill, so each disc is built from 32 nested ellipses
+WFF v4 has no gradient fill, so each disc is built from 56 nested ellipses
 of increasing alpha (baked into #AARRGGBB fills), deep-coloured and faint
 at the rim, bright and near-opaque at the core: a radial gradient built
 the way Thread Portrait builds a portrait, one simple shape at a time.
 The face is asset-free; this XML is all of it.
 
-The lens glow is 20 more nested ellipses riding a third group rotated to
+The lens glow is 32 more nested ellipses riding a third group rotated to
 the bisector of the two hand angles. Its centre should sit at the
 midpoint of the two disc centres, 64 * cos(delta/2) above centre; it is
 parked at a fixed 56, which is exact at delta = 0 and at most ~11 units
@@ -38,12 +38,12 @@ BONE = "#e8e2d4"
 CENTRE = 225
 ORBIT = 64
 DISC_R = 130                       # disc radius; diameter 260
-LAYERS = 32
-LAYER_ALPHA = 20                   # per-layer alpha byte; core composes to ~0.93
+LAYERS = 56
+LAYER_ALPHA = 12                   # per-layer alpha byte; core composes to ~0.93
 
 GLOW_R = 150
-GLOW_LAYERS = 20
-GLOW_LAYER_ALPHA = 26
+GLOW_LAYERS = 32
+GLOW_LAYER_ALPHA = 17
 GLOW_PARK = 56                     # bisector offset, see docstring
 
 HOUR_ANGLE = "(([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)"

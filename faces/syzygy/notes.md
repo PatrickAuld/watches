@@ -12,7 +12,7 @@ not where each one points but where they meet?
   disc on the minute position, each centre riding the same circle a hand
   tip would, 64 units from the middle. The discs are 260 units across, so
   they always overlap: the face is one connected figure at every time of
-  day, never two separate dots. Each disc is a radial gradient built from 32 nested ellipses of
+  day, never two separate dots. Each disc is a radial gradient built from 56 nested ellipses of
   increasing alpha, solid at its core and dissolving at the rim, so laid
   over each other they blend like coloured light gels rather than
   printed shapes.
