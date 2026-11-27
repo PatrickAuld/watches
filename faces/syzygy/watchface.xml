@@ -11,52 +11,122 @@
         <Transform target="angle" value="([MINUTE_SECOND] * 6)" />
         <PartDraw x="0" y="0" width="450" height="450">
           <Ellipse x="109" y="29" width="232" height="232"><Fill color="#D11A8A7A" /></Ellipse>
-          <Ellipse x="111.9" y="31.9" width="226.2" height="226.2"><Fill color="#011B8B7B" /></Ellipse>
-          <Ellipse x="114.8" y="34.8" width="220.4" height="220.4"><Fill color="#021D8D7C" /></Ellipse>
-          <Ellipse x="117.7" y="37.7" width="214.6" height="214.6"><Fill color="#021F8E7E" /></Ellipse>
-          <Ellipse x="120.6" y="40.6" width="208.8" height="208.8"><Fill color="#0320907F" /></Ellipse>
-          <Ellipse x="123.5" y="43.5" width="203" height="203"><Fill color="#03229281" /></Ellipse>
-          <Ellipse x="126.4" y="46.4" width="197.2" height="197.2"><Fill color="#03249483" /></Ellipse>
-          <Ellipse x="129.3" y="49.3" width="191.4" height="191.4"><Fill color="#04279685" /></Ellipse>
-          <Ellipse x="132.2" y="52.2" width="185.6" height="185.6"><Fill color="#04299886" /></Ellipse>
-          <Ellipse x="135.1" y="55.1" width="179.8" height="179.8"><Fill color="#042B9A88" /></Ellipse>
-          <Ellipse x="138" y="58" width="174" height="174"><Fill color="#052D9C8A" /></Ellipse>
-          <Ellipse x="140.9" y="60.9" width="168.2" height="168.2"><Fill color="#05309E8C" /></Ellipse>
-          <Ellipse x="143.8" y="63.8" width="162.4" height="162.4"><Fill color="#0532A08E" /></Ellipse>
-          <Ellipse x="146.7" y="66.7" width="156.6" height="156.6"><Fill color="#0634A290" /></Ellipse>
-          <Ellipse x="149.6" y="69.6" width="150.8" height="150.8"><Fill color="#0637A592" /></Ellipse>
-          <Ellipse x="152.5" y="72.5" width="145" height="145"><Fill color="#0639A795" /></Ellipse>
-          <Ellipse x="155.4" y="75.4" width="139.2" height="139.2"><Fill color="#073CA997" /></Ellipse>
-          <Ellipse x="158.3" y="78.3" width="133.4" height="133.4"><Fill color="#073FAC99" /></Ellipse>
-          <Ellipse x="161.2" y="81.2" width="127.6" height="127.6"><Fill color="#0741AE9B" /></Ellipse>
-          <Ellipse x="164.1" y="84.1" width="121.8" height="121.8"><Fill color="#0844B09D" /></Ellipse>
-          <Ellipse x="167" y="87" width="116" height="116"><Fill color="#0846B39F" /></Ellipse>
-          <Ellipse x="169.9" y="89.9" width="110.2" height="110.2"><Fill color="#0949B5A2" /></Ellipse>
-          <Ellipse x="172.8" y="92.8" width="104.4" height="104.4"><Fill color="#094CB8A4" /></Ellipse>
-          <Ellipse x="175.7" y="95.7" width="98.6" height="98.6"><Fill color="#0A4FBAA6" /></Ellipse>
-          <Ellipse x="178.6" y="98.6" width="92.8" height="92.8"><Fill color="#0B51BDA9" /></Ellipse>
-          <Ellipse x="181.5" y="101.5" width="87" height="87"><Fill color="#0B54BFAB" /></Ellipse>
-          <Ellipse x="184.4" y="104.4" width="81.2" height="81.2"><Fill color="#0C57C2AD" /></Ellipse>
-          <Ellipse x="187.3" y="107.3" width="75.4" height="75.4"><Fill color="#0D5AC5B0" /></Ellipse>
-          <Ellipse x="190.2" y="110.2" width="69.6" height="69.6"><Fill color="#0E5CC7B2" /></Ellipse>
-          <Ellipse x="193.1" y="113.1" width="63.8" height="63.8"><Fill color="#0F5FCAB4" /></Ellipse>
-          <Ellipse x="196" y="116" width="58" height="58"><Fill color="#1062CDB7" /></Ellipse>
-          <Ellipse x="198.9" y="118.9" width="52.2" height="52.2"><Fill color="#1265CFB9" /></Ellipse>
-          <Ellipse x="201.8" y="121.8" width="46.4" height="46.4"><Fill color="#1368D2BC" /></Ellipse>
-          <Ellipse x="204.7" y="124.7" width="40.6" height="40.6"><Fill color="#156BD5BE" /></Ellipse>
-          <Ellipse x="207.6" y="127.6" width="34.8" height="34.8"><Fill color="#176ED7C1" /></Ellipse>
-          <Ellipse x="210.5" y="130.5" width="29" height="29"><Fill color="#1A71DAC3" /></Ellipse>
-          <Ellipse x="213.4" y="133.4" width="23.2" height="23.2"><Fill color="#1D74DDC6" /></Ellipse>
-          <Ellipse x="216.3" y="136.3" width="17.4" height="17.4"><Fill color="#2277E0C8" /></Ellipse>
-          <Ellipse x="219.2" y="139.2" width="11.6" height="11.6"><Fill color="#277AE2CB" /></Ellipse>
-          <Ellipse x="222.1" y="142.1" width="5.8" height="5.8"><Fill color="#2F7DE5CD" /></Ellipse>
+          <Ellipse x="110.05" y="30.05" width="229.89" height="229.89"><Fill color="#011B8B7B" /></Ellipse>
+          <Ellipse x="111.11" y="31.11" width="227.78" height="227.78"><Fill color="#011C8C7C" /></Ellipse>
+          <Ellipse x="112.16" y="32.16" width="225.67" height="225.67"><Fill color="#011D8D7C" /></Ellipse>
+          <Ellipse x="113.22" y="33.22" width="223.56" height="223.56"><Fill color="#011E8D7D" /></Ellipse>
+          <Ellipse x="114.27" y="34.27" width="221.45" height="221.45"><Fill color="#011F8E7E" /></Ellipse>
+          <Ellipse x="115.33" y="35.33" width="219.35" height="219.35"><Fill color="#01208F7F" /></Ellipse>
+          <Ellipse x="116.38" y="36.38" width="217.24" height="217.24"><Fill color="#0120907F" /></Ellipse>
+          <Ellipse x="117.44" y="37.44" width="215.13" height="215.13"><Fill color="#01219180" /></Ellipse>
+          <Ellipse x="118.49" y="38.49" width="213.02" height="213.02"><Fill color="#01229281" /></Ellipse>
+          <Ellipse x="119.55" y="39.55" width="210.91" height="210.91"><Fill color="#01239382" /></Ellipse>
+          <Ellipse x="120.6" y="40.6" width="208.8" height="208.8"><Fill color="#01249383" /></Ellipse>
+          <Ellipse x="121.65" y="41.65" width="206.69" height="206.69"><Fill color="#01259483" /></Ellipse>
+          <Ellipse x="122.71" y="42.71" width="204.58" height="204.58"><Fill color="#01269584" /></Ellipse>
+          <Ellipse x="123.76" y="43.76" width="202.47" height="202.47"><Fill color="#01279685" /></Ellipse>
+          <Ellipse x="124.82" y="44.82" width="200.36" height="200.36"><Fill color="#01289786" /></Ellipse>
+          <Ellipse x="125.87" y="45.87" width="198.25" height="198.25"><Fill color="#01299887" /></Ellipse>
+          <Ellipse x="126.93" y="46.93" width="196.15" height="196.15"><Fill color="#012A9987" /></Ellipse>
+          <Ellipse x="127.98" y="47.98" width="194.04" height="194.04"><Fill color="#012B9988" /></Ellipse>
+          <Ellipse x="129.04" y="49.04" width="191.93" height="191.93"><Fill color="#012C9A89" /></Ellipse>
+          <Ellipse x="130.09" y="50.09" width="189.82" height="189.82"><Fill color="#012D9B8A" /></Ellipse>
+          <Ellipse x="131.15" y="51.15" width="187.71" height="187.71"><Fill color="#012D9C8A" /></Ellipse>
+          <Ellipse x="132.2" y="52.2" width="185.6" height="185.6"><Fill color="#012E9D8B" /></Ellipse>
+          <Ellipse x="133.25" y="53.25" width="183.49" height="183.49"><Fill color="#012F9E8C" /></Ellipse>
+          <Ellipse x="134.31" y="54.31" width="181.38" height="181.38"><Fill color="#01309F8D" /></Ellipse>
+          <Ellipse x="135.36" y="55.36" width="179.27" height="179.27"><Fill color="#01319F8E" /></Ellipse>
+          <Ellipse x="136.42" y="56.42" width="177.16" height="177.16"><Fill color="#0232A08E" /></Ellipse>
+          <Ellipse x="137.47" y="57.47" width="175.05" height="175.05"><Fill color="#0233A18F" /></Ellipse>
+          <Ellipse x="138.53" y="58.53" width="172.95" height="172.95"><Fill color="#0234A290" /></Ellipse>
+          <Ellipse x="139.58" y="59.58" width="170.84" height="170.84"><Fill color="#0235A391" /></Ellipse>
+          <Ellipse x="140.64" y="60.64" width="168.73" height="168.73"><Fill color="#0236A491" /></Ellipse>
+          <Ellipse x="141.69" y="61.69" width="166.62" height="166.62"><Fill color="#0237A492" /></Ellipse>
+          <Ellipse x="142.75" y="62.75" width="164.51" height="164.51"><Fill color="#0238A593" /></Ellipse>
+          <Ellipse x="143.8" y="63.8" width="162.4" height="162.4"><Fill color="#0239A694" /></Ellipse>
+          <Ellipse x="144.85" y="64.85" width="160.29" height="160.29"><Fill color="#023AA795" /></Ellipse>
+          <Ellipse x="145.91" y="65.91" width="158.18" height="158.18"><Fill color="#023AA895" /></Ellipse>
+          <Ellipse x="146.96" y="66.96" width="156.07" height="156.07"><Fill color="#023BA996" /></Ellipse>
+          <Ellipse x="148.02" y="68.02" width="153.96" height="153.96"><Fill color="#023CAA97" /></Ellipse>
+          <Ellipse x="149.07" y="69.07" width="151.85" height="151.85"><Fill color="#023DAA98" /></Ellipse>
+          <Ellipse x="150.13" y="70.13" width="149.75" height="149.75"><Fill color="#023EAB98" /></Ellipse>
+          <Ellipse x="151.18" y="71.18" width="147.64" height="147.64"><Fill color="#023FAC99" /></Ellipse>
+          <Ellipse x="152.24" y="72.24" width="145.53" height="145.53"><Fill color="#0240AD9A" /></Ellipse>
+          <Ellipse x="153.29" y="73.29" width="143.42" height="143.42"><Fill color="#0241AE9B" /></Ellipse>
+          <Ellipse x="154.35" y="74.35" width="141.31" height="141.31"><Fill color="#0242AF9C" /></Ellipse>
+          <Ellipse x="155.4" y="75.4" width="139.2" height="139.2"><Fill color="#0243B09C" /></Ellipse>
+          <Ellipse x="156.45" y="76.45" width="137.09" height="137.09"><Fill color="#0344B09D" /></Ellipse>
+          <Ellipse x="157.51" y="77.51" width="134.98" height="134.98"><Fill color="#0345B19E" /></Ellipse>
+          <Ellipse x="158.56" y="78.56" width="132.87" height="132.87"><Fill color="#0346B29F" /></Ellipse>
+          <Ellipse x="159.62" y="79.62" width="130.76" height="130.76"><Fill color="#0347B3A0" /></Ellipse>
+          <Ellipse x="160.67" y="80.67" width="128.65" height="128.65"><Fill color="#0347B4A0" /></Ellipse>
+          <Ellipse x="161.73" y="81.73" width="126.55" height="126.55"><Fill color="#0348B5A1" /></Ellipse>
+          <Ellipse x="162.78" y="82.78" width="124.44" height="124.44"><Fill color="#0349B6A2" /></Ellipse>
+          <Ellipse x="163.84" y="83.84" width="122.33" height="122.33"><Fill color="#034AB6A3" /></Ellipse>
+          <Ellipse x="164.89" y="84.89" width="120.22" height="120.22"><Fill color="#034BB7A3" /></Ellipse>
+          <Ellipse x="165.95" y="85.95" width="118.11" height="118.11"><Fill color="#034CB8A4" /></Ellipse>
+          <Ellipse x="167" y="87" width="116" height="116"><Fill color="#034DB9A5" /></Ellipse>
+          <Ellipse x="168.05" y="88.05" width="113.89" height="113.89"><Fill color="#034EBAA6" /></Ellipse>
+          <Ellipse x="169.11" y="89.11" width="111.78" height="111.78"><Fill color="#034FBBA7" /></Ellipse>
+          <Ellipse x="170.16" y="90.16" width="109.67" height="109.67"><Fill color="#0350BCA7" /></Ellipse>
+          <Ellipse x="171.22" y="91.22" width="107.56" height="107.56"><Fill color="#0351BCA8" /></Ellipse>
+          <Ellipse x="172.27" y="92.27" width="105.45" height="105.45"><Fill color="#0352BDA9" /></Ellipse>
+          <Ellipse x="173.33" y="93.33" width="103.35" height="103.35"><Fill color="#0453BEAA" /></Ellipse>
+          <Ellipse x="174.38" y="94.38" width="101.24" height="101.24"><Fill color="#0453BFAA" /></Ellipse>
+          <Ellipse x="175.44" y="95.44" width="99.13" height="99.13"><Fill color="#0454C0AB" /></Ellipse>
+          <Ellipse x="176.49" y="96.49" width="97.02" height="97.02"><Fill color="#0455C1AC" /></Ellipse>
+          <Ellipse x="177.55" y="97.55" width="94.91" height="94.91"><Fill color="#0456C2AD" /></Ellipse>
+          <Ellipse x="178.6" y="98.6" width="92.8" height="92.8"><Fill color="#0457C2AE" /></Ellipse>
+          <Ellipse x="179.65" y="99.65" width="90.69" height="90.69"><Fill color="#0458C3AE" /></Ellipse>
+          <Ellipse x="180.71" y="100.71" width="88.58" height="88.58"><Fill color="#0459C4AF" /></Ellipse>
+          <Ellipse x="181.76" y="101.76" width="86.47" height="86.47"><Fill color="#045AC5B0" /></Ellipse>
+          <Ellipse x="182.82" y="102.82" width="84.36" height="84.36"><Fill color="#045BC6B1" /></Ellipse>
+          <Ellipse x="183.87" y="103.87" width="82.25" height="82.25"><Fill color="#055CC7B2" /></Ellipse>
+          <Ellipse x="184.93" y="104.93" width="80.15" height="80.15"><Fill color="#055DC8B2" /></Ellipse>
+          <Ellipse x="185.98" y="105.98" width="78.04" height="78.04"><Fill color="#055EC8B3" /></Ellipse>
+          <Ellipse x="187.04" y="107.04" width="75.93" height="75.93"><Fill color="#055FC9B4" /></Ellipse>
+          <Ellipse x="188.09" y="108.09" width="73.82" height="73.82"><Fill color="#0560CAB5" /></Ellipse>
+          <Ellipse x="189.15" y="109.15" width="71.71" height="71.71"><Fill color="#0560CBB5" /></Ellipse>
+          <Ellipse x="190.2" y="110.2" width="69.6" height="69.6"><Fill color="#0561CCB6" /></Ellipse>
+          <Ellipse x="191.25" y="111.25" width="67.49" height="67.49"><Fill color="#0562CDB7" /></Ellipse>
+          <Ellipse x="192.31" y="112.31" width="65.38" height="65.38"><Fill color="#0663CEB8" /></Ellipse>
+          <Ellipse x="193.36" y="113.36" width="63.27" height="63.27"><Fill color="#0664CEB9" /></Ellipse>
+          <Ellipse x="194.42" y="114.42" width="61.16" height="61.16"><Fill color="#0665CFB9" /></Ellipse>
+          <Ellipse x="195.47" y="115.47" width="59.05" height="59.05"><Fill color="#0666D0BA" /></Ellipse>
+          <Ellipse x="196.53" y="116.53" width="56.95" height="56.95"><Fill color="#0667D1BB" /></Ellipse>
+          <Ellipse x="197.58" y="117.58" width="54.84" height="54.84"><Fill color="#0668D2BC" /></Ellipse>
+          <Ellipse x="198.64" y="118.64" width="52.73" height="52.73"><Fill color="#0769D3BC" /></Ellipse>
+          <Ellipse x="199.69" y="119.69" width="50.62" height="50.62"><Fill color="#076AD3BD" /></Ellipse>
+          <Ellipse x="200.75" y="120.75" width="48.51" height="48.51"><Fill color="#076BD4BE" /></Ellipse>
+          <Ellipse x="201.8" y="121.8" width="46.4" height="46.4"><Fill color="#076CD5BF" /></Ellipse>
+          <Ellipse x="202.85" y="122.85" width="44.29" height="44.29"><Fill color="#086DD6C0" /></Ellipse>
+          <Ellipse x="203.91" y="123.91" width="42.18" height="42.18"><Fill color="#086DD7C0" /></Ellipse>
+          <Ellipse x="204.96" y="124.96" width="40.07" height="40.07"><Fill color="#086ED8C1" /></Ellipse>
+          <Ellipse x="206.02" y="126.02" width="37.96" height="37.96"><Fill color="#096FD9C2" /></Ellipse>
+          <Ellipse x="207.07" y="127.07" width="35.85" height="35.85"><Fill color="#0970D9C3" /></Ellipse>
+          <Ellipse x="208.13" y="128.13" width="33.75" height="33.75"><Fill color="#0971DAC3" /></Ellipse>
+          <Ellipse x="209.18" y="129.18" width="31.64" height="31.64"><Fill color="#0A72DBC4" /></Ellipse>
+          <Ellipse x="210.24" y="130.24" width="29.53" height="29.53"><Fill color="#0A73DCC5" /></Ellipse>
+          <Ellipse x="211.29" y="131.29" width="27.42" height="27.42"><Fill color="#0B74DDC6" /></Ellipse>
+          <Ellipse x="212.35" y="132.35" width="25.31" height="25.31"><Fill color="#0B75DEC7" /></Ellipse>
+          <Ellipse x="213.4" y="133.4" width="23.2" height="23.2"><Fill color="#0C76DFC7" /></Ellipse>
+          <Ellipse x="214.45" y="134.45" width="21.09" height="21.09"><Fill color="#0C77DFC8" /></Ellipse>
+          <Ellipse x="215.51" y="135.51" width="18.98" height="18.98"><Fill color="#0D78E0C9" /></Ellipse>
+          <Ellipse x="216.56" y="136.56" width="16.87" height="16.87"><Fill color="#0E79E1CA" /></Ellipse>
+          <Ellipse x="217.62" y="137.62" width="14.76" height="14.76"><Fill color="#0E7AE2CB" /></Ellipse>
+          <Ellipse x="218.67" y="138.67" width="12.65" height="12.65"><Fill color="#0F7AE3CB" /></Ellipse>
+          <Ellipse x="219.73" y="139.73" width="10.55" height="10.55"><Fill color="#107BE4CC" /></Ellipse>
+          <Ellipse x="220.78" y="140.78" width="8.44" height="8.44"><Fill color="#127CE5CD" /></Ellipse>
+          <Ellipse x="221.84" y="141.84" width="6.33" height="6.33"><Fill color="#137DE5CE" /></Ellipse>
+          <Ellipse x="222.89" y="142.89" width="4.22" height="4.22"><Fill color="#157EE6CE" /></Ellipse>
+          <Ellipse x="223.95" y="143.95" width="2.11" height="2.11"><Fill color="#177FE7CF" /></Ellipse>
         </PartDraw>
         <PartDraw x="0" y="0" width="450" height="450">
           <Ellipse x="106" y="26" width="238" height="238">
-            <Stroke color="#3857C9B4" thickness="9" />
+            <Stroke color="#5957C9B4" thickness="12" />
           </Ellipse>
           <Ellipse x="110" y="30" width="230" height="230">
-            <Stroke color="#D1F7EC" thickness="3" />
+            <Stroke color="#D1F7EC" thickness="5" />
           </Ellipse>
         </PartDraw>
       </Group>
@@ -64,110 +134,196 @@
         <Transform target="angle" value="(([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)" />
         <PartDraw x="0" y="0" width="450" height="450">
           <Ellipse x="109" y="29" width="232" height="232"><Fill color="#D1DE6A1C" /></Ellipse>
-          <Ellipse x="111.9" y="31.9" width="226.2" height="226.2"><Fill color="#01DE6B1D" /></Ellipse>
-          <Ellipse x="114.8" y="34.8" width="220.4" height="220.4"><Fill color="#02DF6C1E" /></Ellipse>
-          <Ellipse x="117.7" y="37.7" width="214.6" height="214.6"><Fill color="#02DF6D1F" /></Ellipse>
-          <Ellipse x="120.6" y="40.6" width="208.8" height="208.8"><Fill color="#03E06F20" /></Ellipse>
-          <Ellipse x="123.5" y="43.5" width="203" height="203"><Fill color="#03E17021" /></Ellipse>
-          <Ellipse x="126.4" y="46.4" width="197.2" height="197.2"><Fill color="#03E17222" /></Ellipse>
-          <Ellipse x="129.3" y="49.3" width="191.4" height="191.4"><Fill color="#04E27323" /></Ellipse>
-          <Ellipse x="132.2" y="52.2" width="185.6" height="185.6"><Fill color="#04E37524" /></Ellipse>
-          <Ellipse x="135.1" y="55.1" width="179.8" height="179.8"><Fill color="#04E47725" /></Ellipse>
-          <Ellipse x="138" y="58" width="174" height="174"><Fill color="#05E47827" /></Ellipse>
-          <Ellipse x="140.9" y="60.9" width="168.2" height="168.2"><Fill color="#05E57A28" /></Ellipse>
-          <Ellipse x="143.8" y="63.8" width="162.4" height="162.4"><Fill color="#05E67C29" /></Ellipse>
-          <Ellipse x="146.7" y="66.7" width="156.6" height="156.6"><Fill color="#06E77E2B" /></Ellipse>
-          <Ellipse x="149.6" y="69.6" width="150.8" height="150.8"><Fill color="#06E7802C" /></Ellipse>
-          <Ellipse x="152.5" y="72.5" width="145" height="145"><Fill color="#06E8812D" /></Ellipse>
-          <Ellipse x="155.4" y="75.4" width="139.2" height="139.2"><Fill color="#07E9832F" /></Ellipse>
-          <Ellipse x="158.3" y="78.3" width="133.4" height="133.4"><Fill color="#07EA8530" /></Ellipse>
-          <Ellipse x="161.2" y="81.2" width="127.6" height="127.6"><Fill color="#07EB8731" /></Ellipse>
-          <Ellipse x="164.1" y="84.1" width="121.8" height="121.8"><Fill color="#08EC8933" /></Ellipse>
-          <Ellipse x="167" y="87" width="116" height="116"><Fill color="#08EC8B34" /></Ellipse>
-          <Ellipse x="169.9" y="89.9" width="110.2" height="110.2"><Fill color="#09ED8D36" /></Ellipse>
-          <Ellipse x="172.8" y="92.8" width="104.4" height="104.4"><Fill color="#09EE8F37" /></Ellipse>
-          <Ellipse x="175.7" y="95.7" width="98.6" height="98.6"><Fill color="#0AEF9139" /></Ellipse>
-          <Ellipse x="178.6" y="98.6" width="92.8" height="92.8"><Fill color="#0BF0933A" /></Ellipse>
-          <Ellipse x="181.5" y="101.5" width="87" height="87"><Fill color="#0BF1953C" /></Ellipse>
-          <Ellipse x="184.4" y="104.4" width="81.2" height="81.2"><Fill color="#0CF2973D" /></Ellipse>
-          <Ellipse x="187.3" y="107.3" width="75.4" height="75.4"><Fill color="#0DF3993F" /></Ellipse>
-          <Ellipse x="190.2" y="110.2" width="69.6" height="69.6"><Fill color="#0EF49C41" /></Ellipse>
-          <Ellipse x="193.1" y="113.1" width="63.8" height="63.8"><Fill color="#0FF49E42" /></Ellipse>
-          <Ellipse x="196" y="116" width="58" height="58"><Fill color="#10F5A044" /></Ellipse>
-          <Ellipse x="198.9" y="118.9" width="52.2" height="52.2"><Fill color="#12F6A245" /></Ellipse>
-          <Ellipse x="201.8" y="121.8" width="46.4" height="46.4"><Fill color="#13F7A447" /></Ellipse>
-          <Ellipse x="204.7" y="124.7" width="40.6" height="40.6"><Fill color="#15F8A648" /></Ellipse>
-          <Ellipse x="207.6" y="127.6" width="34.8" height="34.8"><Fill color="#17F9A94A" /></Ellipse>
-          <Ellipse x="210.5" y="130.5" width="29" height="29"><Fill color="#1AFAAB4C" /></Ellipse>
-          <Ellipse x="213.4" y="133.4" width="23.2" height="23.2"><Fill color="#1DFBAD4D" /></Ellipse>
-          <Ellipse x="216.3" y="136.3" width="17.4" height="17.4"><Fill color="#22FCAF4F" /></Ellipse>
-          <Ellipse x="219.2" y="139.2" width="11.6" height="11.6"><Fill color="#27FDB151" /></Ellipse>
-          <Ellipse x="222.1" y="142.1" width="5.8" height="5.8"><Fill color="#2FFEB452" /></Ellipse>
+          <Ellipse x="110.05" y="30.05" width="229.89" height="229.89"><Fill color="#01DE6B1D" /></Ellipse>
+          <Ellipse x="111.11" y="31.11" width="227.78" height="227.78"><Fill color="#01DF6B1D" /></Ellipse>
+          <Ellipse x="112.16" y="32.16" width="225.67" height="225.67"><Fill color="#01DF6C1E" /></Ellipse>
+          <Ellipse x="113.22" y="33.22" width="223.56" height="223.56"><Fill color="#01DF6D1E" /></Ellipse>
+          <Ellipse x="114.27" y="34.27" width="221.45" height="221.45"><Fill color="#01E06D1F" /></Ellipse>
+          <Ellipse x="115.33" y="35.33" width="219.35" height="219.35"><Fill color="#01E06E1F" /></Ellipse>
+          <Ellipse x="116.38" y="36.38" width="217.24" height="217.24"><Fill color="#01E06F20" /></Ellipse>
+          <Ellipse x="117.44" y="37.44" width="215.13" height="215.13"><Fill color="#01E07020" /></Ellipse>
+          <Ellipse x="118.49" y="38.49" width="213.02" height="213.02"><Fill color="#01E17021" /></Ellipse>
+          <Ellipse x="119.55" y="39.55" width="210.91" height="210.91"><Fill color="#01E17121" /></Ellipse>
+          <Ellipse x="120.6" y="40.6" width="208.8" height="208.8"><Fill color="#01E17222" /></Ellipse>
+          <Ellipse x="121.65" y="41.65" width="206.69" height="206.69"><Fill color="#01E27222" /></Ellipse>
+          <Ellipse x="122.71" y="42.71" width="204.58" height="204.58"><Fill color="#01E27323" /></Ellipse>
+          <Ellipse x="123.76" y="43.76" width="202.47" height="202.47"><Fill color="#01E27423" /></Ellipse>
+          <Ellipse x="124.82" y="44.82" width="200.36" height="200.36"><Fill color="#01E27424" /></Ellipse>
+          <Ellipse x="125.87" y="45.87" width="198.25" height="198.25"><Fill color="#01E37524" /></Ellipse>
+          <Ellipse x="126.93" y="46.93" width="196.15" height="196.15"><Fill color="#01E37625" /></Ellipse>
+          <Ellipse x="127.98" y="47.98" width="194.04" height="194.04"><Fill color="#01E37625" /></Ellipse>
+          <Ellipse x="129.04" y="49.04" width="191.93" height="191.93"><Fill color="#01E47726" /></Ellipse>
+          <Ellipse x="130.09" y="50.09" width="189.82" height="189.82"><Fill color="#01E47826" /></Ellipse>
+          <Ellipse x="131.15" y="51.15" width="187.71" height="187.71"><Fill color="#01E47927" /></Ellipse>
+          <Ellipse x="132.2" y="52.2" width="185.6" height="185.6"><Fill color="#01E57927" /></Ellipse>
+          <Ellipse x="133.25" y="53.25" width="183.49" height="183.49"><Fill color="#01E57A28" /></Ellipse>
+          <Ellipse x="134.31" y="54.31" width="181.38" height="181.38"><Fill color="#01E57B28" /></Ellipse>
+          <Ellipse x="135.36" y="55.36" width="179.27" height="179.27"><Fill color="#01E67B29" /></Ellipse>
+          <Ellipse x="136.42" y="56.42" width="177.16" height="177.16"><Fill color="#02E67C29" /></Ellipse>
+          <Ellipse x="137.47" y="57.47" width="175.05" height="175.05"><Fill color="#02E67D2A" /></Ellipse>
+          <Ellipse x="138.53" y="58.53" width="172.95" height="172.95"><Fill color="#02E67D2A" /></Ellipse>
+          <Ellipse x="139.58" y="59.58" width="170.84" height="170.84"><Fill color="#02E77E2B" /></Ellipse>
+          <Ellipse x="140.64" y="60.64" width="168.73" height="168.73"><Fill color="#02E77F2B" /></Ellipse>
+          <Ellipse x="141.69" y="61.69" width="166.62" height="166.62"><Fill color="#02E77F2C" /></Ellipse>
+          <Ellipse x="142.75" y="62.75" width="164.51" height="164.51"><Fill color="#02E8802C" /></Ellipse>
+          <Ellipse x="143.8" y="63.8" width="162.4" height="162.4"><Fill color="#02E8812D" /></Ellipse>
+          <Ellipse x="144.85" y="64.85" width="160.29" height="160.29"><Fill color="#02E8812D" /></Ellipse>
+          <Ellipse x="145.91" y="65.91" width="158.18" height="158.18"><Fill color="#02E8822E" /></Ellipse>
+          <Ellipse x="146.96" y="66.96" width="156.07" height="156.07"><Fill color="#02E9832E" /></Ellipse>
+          <Ellipse x="148.02" y="68.02" width="153.96" height="153.96"><Fill color="#02E9842F" /></Ellipse>
+          <Ellipse x="149.07" y="69.07" width="151.85" height="151.85"><Fill color="#02E9842F" /></Ellipse>
+          <Ellipse x="150.13" y="70.13" width="149.75" height="149.75"><Fill color="#02EA8530" /></Ellipse>
+          <Ellipse x="151.18" y="71.18" width="147.64" height="147.64"><Fill color="#02EA8630" /></Ellipse>
+          <Ellipse x="152.24" y="72.24" width="145.53" height="145.53"><Fill color="#02EA8631" /></Ellipse>
+          <Ellipse x="153.29" y="73.29" width="143.42" height="143.42"><Fill color="#02EB8731" /></Ellipse>
+          <Ellipse x="154.35" y="74.35" width="141.31" height="141.31"><Fill color="#02EB8832" /></Ellipse>
+          <Ellipse x="155.4" y="75.4" width="139.2" height="139.2"><Fill color="#02EB8832" /></Ellipse>
+          <Ellipse x="156.45" y="76.45" width="137.09" height="137.09"><Fill color="#03EC8933" /></Ellipse>
+          <Ellipse x="157.51" y="77.51" width="134.98" height="134.98"><Fill color="#03EC8A33" /></Ellipse>
+          <Ellipse x="158.56" y="78.56" width="132.87" height="132.87"><Fill color="#03EC8A34" /></Ellipse>
+          <Ellipse x="159.62" y="79.62" width="130.76" height="130.76"><Fill color="#03EC8B34" /></Ellipse>
+          <Ellipse x="160.67" y="80.67" width="128.65" height="128.65"><Fill color="#03ED8C35" /></Ellipse>
+          <Ellipse x="161.73" y="81.73" width="126.55" height="126.55"><Fill color="#03ED8D35" /></Ellipse>
+          <Ellipse x="162.78" y="82.78" width="124.44" height="124.44"><Fill color="#03ED8D36" /></Ellipse>
+          <Ellipse x="163.84" y="83.84" width="122.33" height="122.33"><Fill color="#03EE8E36" /></Ellipse>
+          <Ellipse x="164.89" y="84.89" width="120.22" height="120.22"><Fill color="#03EE8F37" /></Ellipse>
+          <Ellipse x="165.95" y="85.95" width="118.11" height="118.11"><Fill color="#03EE8F37" /></Ellipse>
+          <Ellipse x="167" y="87" width="116" height="116"><Fill color="#03EE9038" /></Ellipse>
+          <Ellipse x="168.05" y="88.05" width="113.89" height="113.89"><Fill color="#03EF9139" /></Ellipse>
+          <Ellipse x="169.11" y="89.11" width="111.78" height="111.78"><Fill color="#03EF9139" /></Ellipse>
+          <Ellipse x="170.16" y="90.16" width="109.67" height="109.67"><Fill color="#03EF923A" /></Ellipse>
+          <Ellipse x="171.22" y="91.22" width="107.56" height="107.56"><Fill color="#03F0933A" /></Ellipse>
+          <Ellipse x="172.27" y="92.27" width="105.45" height="105.45"><Fill color="#03F0933B" /></Ellipse>
+          <Ellipse x="173.33" y="93.33" width="103.35" height="103.35"><Fill color="#04F0943B" /></Ellipse>
+          <Ellipse x="174.38" y="94.38" width="101.24" height="101.24"><Fill color="#04F1953C" /></Ellipse>
+          <Ellipse x="175.44" y="95.44" width="99.13" height="99.13"><Fill color="#04F1963C" /></Ellipse>
+          <Ellipse x="176.49" y="96.49" width="97.02" height="97.02"><Fill color="#04F1963D" /></Ellipse>
+          <Ellipse x="177.55" y="97.55" width="94.91" height="94.91"><Fill color="#04F2973D" /></Ellipse>
+          <Ellipse x="178.6" y="98.6" width="92.8" height="92.8"><Fill color="#04F2983E" /></Ellipse>
+          <Ellipse x="179.65" y="99.65" width="90.69" height="90.69"><Fill color="#04F2983E" /></Ellipse>
+          <Ellipse x="180.71" y="100.71" width="88.58" height="88.58"><Fill color="#04F2993F" /></Ellipse>
+          <Ellipse x="181.76" y="101.76" width="86.47" height="86.47"><Fill color="#04F39A3F" /></Ellipse>
+          <Ellipse x="182.82" y="102.82" width="84.36" height="84.36"><Fill color="#04F39A40" /></Ellipse>
+          <Ellipse x="183.87" y="103.87" width="82.25" height="82.25"><Fill color="#05F39B40" /></Ellipse>
+          <Ellipse x="184.93" y="104.93" width="80.15" height="80.15"><Fill color="#05F49C41" /></Ellipse>
+          <Ellipse x="185.98" y="105.98" width="78.04" height="78.04"><Fill color="#05F49C41" /></Ellipse>
+          <Ellipse x="187.04" y="107.04" width="75.93" height="75.93"><Fill color="#05F49D42" /></Ellipse>
+          <Ellipse x="188.09" y="108.09" width="73.82" height="73.82"><Fill color="#05F49E42" /></Ellipse>
+          <Ellipse x="189.15" y="109.15" width="71.71" height="71.71"><Fill color="#05F59F43" /></Ellipse>
+          <Ellipse x="190.2" y="110.2" width="69.6" height="69.6"><Fill color="#05F59F43" /></Ellipse>
+          <Ellipse x="191.25" y="111.25" width="67.49" height="67.49"><Fill color="#05F5A044" /></Ellipse>
+          <Ellipse x="192.31" y="112.31" width="65.38" height="65.38"><Fill color="#06F6A144" /></Ellipse>
+          <Ellipse x="193.36" y="113.36" width="63.27" height="63.27"><Fill color="#06F6A145" /></Ellipse>
+          <Ellipse x="194.42" y="114.42" width="61.16" height="61.16"><Fill color="#06F6A245" /></Ellipse>
+          <Ellipse x="195.47" y="115.47" width="59.05" height="59.05"><Fill color="#06F7A346" /></Ellipse>
+          <Ellipse x="196.53" y="116.53" width="56.95" height="56.95"><Fill color="#06F7A346" /></Ellipse>
+          <Ellipse x="197.58" y="117.58" width="54.84" height="54.84"><Fill color="#06F7A447" /></Ellipse>
+          <Ellipse x="198.64" y="118.64" width="52.73" height="52.73"><Fill color="#07F8A547" /></Ellipse>
+          <Ellipse x="199.69" y="119.69" width="50.62" height="50.62"><Fill color="#07F8A548" /></Ellipse>
+          <Ellipse x="200.75" y="120.75" width="48.51" height="48.51"><Fill color="#07F8A648" /></Ellipse>
+          <Ellipse x="201.8" y="121.8" width="46.4" height="46.4"><Fill color="#07F8A749" /></Ellipse>
+          <Ellipse x="202.85" y="122.85" width="44.29" height="44.29"><Fill color="#08F9A749" /></Ellipse>
+          <Ellipse x="203.91" y="123.91" width="42.18" height="42.18"><Fill color="#08F9A84A" /></Ellipse>
+          <Ellipse x="204.96" y="124.96" width="40.07" height="40.07"><Fill color="#08F9A94A" /></Ellipse>
+          <Ellipse x="206.02" y="126.02" width="37.96" height="37.96"><Fill color="#09FAAA4B" /></Ellipse>
+          <Ellipse x="207.07" y="127.07" width="35.85" height="35.85"><Fill color="#09FAAA4B" /></Ellipse>
+          <Ellipse x="208.13" y="128.13" width="33.75" height="33.75"><Fill color="#09FAAB4C" /></Ellipse>
+          <Ellipse x="209.18" y="129.18" width="31.64" height="31.64"><Fill color="#0AFAAC4C" /></Ellipse>
+          <Ellipse x="210.24" y="130.24" width="29.53" height="29.53"><Fill color="#0AFBAC4D" /></Ellipse>
+          <Ellipse x="211.29" y="131.29" width="27.42" height="27.42"><Fill color="#0BFBAD4D" /></Ellipse>
+          <Ellipse x="212.35" y="132.35" width="25.31" height="25.31"><Fill color="#0BFBAE4E" /></Ellipse>
+          <Ellipse x="213.4" y="133.4" width="23.2" height="23.2"><Fill color="#0CFCAE4E" /></Ellipse>
+          <Ellipse x="214.45" y="134.45" width="21.09" height="21.09"><Fill color="#0CFCAF4F" /></Ellipse>
+          <Ellipse x="215.51" y="135.51" width="18.98" height="18.98"><Fill color="#0DFCB04F" /></Ellipse>
+          <Ellipse x="216.56" y="136.56" width="16.87" height="16.87"><Fill color="#0EFDB050" /></Ellipse>
+          <Ellipse x="217.62" y="137.62" width="14.76" height="14.76"><Fill color="#0EFDB150" /></Ellipse>
+          <Ellipse x="218.67" y="138.67" width="12.65" height="12.65"><Fill color="#0FFDB251" /></Ellipse>
+          <Ellipse x="219.73" y="139.73" width="10.55" height="10.55"><Fill color="#10FEB351" /></Ellipse>
+          <Ellipse x="220.78" y="140.78" width="8.44" height="8.44"><Fill color="#12FEB352" /></Ellipse>
+          <Ellipse x="221.84" y="141.84" width="6.33" height="6.33"><Fill color="#13FEB452" /></Ellipse>
+          <Ellipse x="222.89" y="142.89" width="4.22" height="4.22"><Fill color="#15FEB553" /></Ellipse>
+          <Ellipse x="223.95" y="143.95" width="2.11" height="2.11"><Fill color="#17FFB553" /></Ellipse>
         </PartDraw>
         <PartDraw x="0" y="0" width="450" height="450">
           <Ellipse x="106" y="26" width="238" height="238">
-            <Stroke color="#38FFB35C" thickness="9" />
+            <Stroke color="#59FFB35C" thickness="12" />
           </Ellipse>
           <Ellipse x="110" y="30" width="230" height="230">
-            <Stroke color="#FFE3B0" thickness="3" />
+            <Stroke color="#FFE3B0" thickness="5" />
           </Ellipse>
         </PartDraw>
       </Group>
       <Group x="0" y="0" width="450" height="450" name="lens-glow">
         <Transform target="angle" value="(((([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5) + ([MINUTE_SECOND] * 6)) / 2)" />
         <PartDraw x="0" y="0" width="450" height="450">
-          <Transform target="alpha" value="pow(clamp(((1 + cos(((([MINUTE_SECOND] * 6) - (([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)) * 0.0174532925))) / 2), 0, 1), 1.6) * 250" />
+          <Transform target="alpha" value="185 + pow(clamp(((1 + cos(((([MINUTE_SECOND] * 6) - (([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)) * 0.0174532925))) / 2), 0, 1), 1.6) * 65" />
           <Ellipse x="30" y="-36" width="390" height="390"><Fill color="#01FFAA3C" /></Ellipse>
-          <Ellipse x="42.19" y="-23.81" width="365.62" height="365.62"><Fill color="#01FFAB3D" /></Ellipse>
-          <Ellipse x="54.38" y="-11.62" width="341.25" height="341.25"><Fill color="#01FFAC3F" /></Ellipse>
-          <Ellipse x="66.56" y="0.56" width="316.88" height="316.88"><Fill color="#01FFAD41" /></Ellipse>
-          <Ellipse x="78.75" y="12.75" width="292.5" height="292.5"><Fill color="#01FFAE43" /></Ellipse>
-          <Ellipse x="90.94" y="24.94" width="268.12" height="268.12"><Fill color="#03FFAF45" /></Ellipse>
-          <Ellipse x="103.12" y="37.12" width="243.75" height="243.75"><Fill color="#04FFB047" /></Ellipse>
-          <Ellipse x="115.31" y="49.31" width="219.38" height="219.38"><Fill color="#04FFB149" /></Ellipse>
-          <Ellipse x="127.5" y="61.5" width="195" height="195"><Fill color="#05FFB34C" /></Ellipse>
-          <Ellipse x="139.69" y="73.69" width="170.62" height="170.62"><Fill color="#06FFB44E" /></Ellipse>
-          <Ellipse x="151.88" y="85.88" width="146.25" height="146.25"><Fill color="#07FFB550" /></Ellipse>
-          <Ellipse x="164.06" y="98.06" width="121.88" height="121.88"><Fill color="#08FFB753" /></Ellipse>
-          <Ellipse x="176.25" y="110.25" width="97.5" height="97.5"><Fill color="#09FFB855" /></Ellipse>
-          <Ellipse x="188.44" y="122.44" width="73.12" height="73.12"><Fill color="#0AFFBA58" /></Ellipse>
-          <Ellipse x="200.62" y="134.62" width="48.75" height="48.75"><Fill color="#0BFFBB5B" /></Ellipse>
-          <Ellipse x="212.81" y="146.81" width="24.38" height="24.38"><Fill color="#0CFFBD5D" /></Ellipse>
+          <Ellipse x="42.19" y="-23.81" width="365.62" height="365.62"><Fill color="#01FFAB3E" /></Ellipse>
+          <Ellipse x="54.38" y="-11.62" width="341.25" height="341.25"><Fill color="#01FFAC40" /></Ellipse>
+          <Ellipse x="66.56" y="0.56" width="316.88" height="316.88"><Fill color="#01FFAE43" /></Ellipse>
+          <Ellipse x="78.75" y="12.75" width="292.5" height="292.5"><Fill color="#01FFAF45" /></Ellipse>
+          <Ellipse x="90.94" y="24.94" width="268.12" height="268.12"><Fill color="#01FFB047" /></Ellipse>
+          <Ellipse x="103.12" y="37.12" width="243.75" height="243.75"><Fill color="#03FFB24A" /></Ellipse>
+          <Ellipse x="115.31" y="49.31" width="219.38" height="219.38"><Fill color="#03FFB34C" /></Ellipse>
+          <Ellipse x="127.5" y="61.5" width="195" height="195"><Fill color="#04FFB44E" /></Ellipse>
+          <Ellipse x="139.69" y="73.69" width="170.62" height="170.62"><Fill color="#05FFB550" /></Ellipse>
+          <Ellipse x="151.88" y="85.88" width="146.25" height="146.25"><Fill color="#05FFB652" /></Ellipse>
+          <Ellipse x="164.06" y="98.06" width="121.88" height="121.88"><Fill color="#06FFB855" /></Ellipse>
+          <Ellipse x="176.25" y="110.25" width="97.5" height="97.5"><Fill color="#07FFB957" /></Ellipse>
+          <Ellipse x="188.44" y="122.44" width="73.12" height="73.12"><Fill color="#08FFBA59" /></Ellipse>
+          <Ellipse x="200.62" y="134.62" width="48.75" height="48.75"><Fill color="#08FFBC5C" /></Ellipse>
+          <Ellipse x="212.81" y="146.81" width="24.38" height="24.38"><Fill color="#09FFBD5E" /></Ellipse>
         </PartDraw>
         <PartDraw x="0" y="0" width="450" height="450">
-          <Transform target="alpha" value="pow(clamp(((1 + cos(((([MINUTE_SECOND] * 6) - (([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)) * 0.0174532925))) / 2), 0, 1), 1.6) * 250" />
-          <Ellipse x="105" y="39" width="240" height="240"><Fill color="#19FFA630" /></Ellipse>
-          <Ellipse x="108.75" y="42.75" width="232.5" height="232.5"><Fill color="#01FFA732" /></Ellipse>
-          <Ellipse x="112.5" y="46.5" width="225" height="225"><Fill color="#01FFA835" /></Ellipse>
-          <Ellipse x="116.25" y="50.25" width="217.5" height="217.5"><Fill color="#01FFAA37" /></Ellipse>
-          <Ellipse x="120" y="54" width="210" height="210"><Fill color="#01FFAB3B" /></Ellipse>
-          <Ellipse x="123.75" y="57.75" width="202.5" height="202.5"><Fill color="#02FFAD3E" /></Ellipse>
-          <Ellipse x="127.5" y="61.5" width="195" height="195"><Fill color="#03FFAF41" /></Ellipse>
-          <Ellipse x="131.25" y="65.25" width="187.5" height="187.5"><Fill color="#03FFB145" /></Ellipse>
-          <Ellipse x="135" y="69" width="180" height="180"><Fill color="#04FFB348" /></Ellipse>
-          <Ellipse x="138.75" y="72.75" width="172.5" height="172.5"><Fill color="#04FFB44C" /></Ellipse>
-          <Ellipse x="142.5" y="76.5" width="165" height="165"><Fill color="#05FFB650" /></Ellipse>
-          <Ellipse x="146.25" y="80.25" width="157.5" height="157.5"><Fill color="#06FFB854" /></Ellipse>
-          <Ellipse x="150" y="84" width="150" height="150"><Fill color="#06FFBA57" /></Ellipse>
-          <Ellipse x="153.75" y="87.75" width="142.5" height="142.5"><Fill color="#07FFBC5B" /></Ellipse>
-          <Ellipse x="157.5" y="91.5" width="135" height="135"><Fill color="#08FFBE5F" /></Ellipse>
-          <Ellipse x="161.25" y="95.25" width="127.5" height="127.5"><Fill color="#09FFC164" /></Ellipse>
-          <Ellipse x="165" y="99" width="120" height="120"><Fill color="#0AFFC368" /></Ellipse>
-          <Ellipse x="168.75" y="102.75" width="112.5" height="112.5"><Fill color="#0BFFC56C" /></Ellipse>
-          <Ellipse x="172.5" y="106.5" width="105" height="105"><Fill color="#0CFFC770" /></Ellipse>
-          <Ellipse x="176.25" y="110.25" width="97.5" height="97.5"><Fill color="#0DFFC974" /></Ellipse>
-          <Ellipse x="180" y="114" width="90" height="90"><Fill color="#0EFFCC79" /></Ellipse>
-          <Ellipse x="183.75" y="117.75" width="82.5" height="82.5"><Fill color="#10FFCE7D" /></Ellipse>
-          <Ellipse x="187.5" y="121.5" width="75" height="75"><Fill color="#12FFD082" /></Ellipse>
-          <Ellipse x="191.25" y="125.25" width="67.5" height="67.5"><Fill color="#14FFD286" /></Ellipse>
-          <Ellipse x="195" y="129" width="60" height="60"><Fill color="#17FFD58B" /></Ellipse>
-          <Ellipse x="198.75" y="132.75" width="52.5" height="52.5"><Fill color="#1BFFD78F" /></Ellipse>
-          <Ellipse x="202.5" y="136.5" width="45" height="45"><Fill color="#1FFFD994" /></Ellipse>
-          <Ellipse x="206.25" y="140.25" width="37.5" height="37.5"><Fill color="#24FFDC98" /></Ellipse>
-          <Ellipse x="210" y="144" width="30" height="30"><Fill color="#2CFFDE9D" /></Ellipse>
-          <Ellipse x="213.75" y="147.75" width="22.5" height="22.5"><Fill color="#37FFE1A2" /></Ellipse>
-          <Ellipse x="217.5" y="151.5" width="15" height="15"><Fill color="#49FFE3A6" /></Ellipse>
-          <Ellipse x="221.25" y="155.25" width="7.5" height="7.5"><Fill color="#6AFFE6AB" /></Ellipse>
+          <Transform target="alpha" value="185 + pow(clamp(((1 + cos(((([MINUTE_SECOND] * 6) - (([HOUR_0_23] % 12) * 30 + [MINUTE] * 0.5)) * 0.0174532925))) / 2), 0, 1), 1.6) * 65" />
+          <Ellipse x="125" y="59" width="200" height="200"><Fill color="#40FFAA36" /></Ellipse>
+          <Ellipse x="127.08" y="61.08" width="195.83" height="195.83"><Fill color="#01FFAC39" /></Ellipse>
+          <Ellipse x="129.17" y="63.17" width="191.67" height="191.67"><Fill color="#01FFAD3D" /></Ellipse>
+          <Ellipse x="131.25" y="65.25" width="187.5" height="187.5"><Fill color="#01FFAF40" /></Ellipse>
+          <Ellipse x="133.33" y="67.33" width="183.33" height="183.33"><Fill color="#02FFB044" /></Ellipse>
+          <Ellipse x="135.42" y="69.42" width="179.17" height="179.17"><Fill color="#02FFB247" /></Ellipse>
+          <Ellipse x="137.5" y="71.5" width="175" height="175"><Fill color="#02FFB44B" /></Ellipse>
+          <Ellipse x="139.58" y="73.58" width="170.83" height="170.83"><Fill color="#03FFB54E" /></Ellipse>
+          <Ellipse x="141.67" y="75.67" width="166.67" height="166.67"><Fill color="#03FFB752" /></Ellipse>
+          <Ellipse x="143.75" y="77.75" width="162.5" height="162.5"><Fill color="#03FFB855" /></Ellipse>
+          <Ellipse x="145.83" y="79.83" width="158.33" height="158.33"><Fill color="#03FFBA59" /></Ellipse>
+          <Ellipse x="147.92" y="81.92" width="154.17" height="154.17"><Fill color="#04FFBB5C" /></Ellipse>
+          <Ellipse x="150" y="84" width="150" height="150"><Fill color="#04FFBD60" /></Ellipse>
+          <Ellipse x="152.08" y="86.08" width="145.83" height="145.83"><Fill color="#04FFBF63" /></Ellipse>
+          <Ellipse x="154.17" y="88.17" width="141.67" height="141.67"><Fill color="#04FFC066" /></Ellipse>
+          <Ellipse x="156.25" y="90.25" width="137.5" height="137.5"><Fill color="#05FFC26A" /></Ellipse>
+          <Ellipse x="158.33" y="92.33" width="133.33" height="133.33"><Fill color="#05FFC36D" /></Ellipse>
+          <Ellipse x="160.42" y="94.42" width="129.17" height="129.17"><Fill color="#05FFC571" /></Ellipse>
+          <Ellipse x="162.5" y="96.5" width="125" height="125"><Fill color="#06FFC674" /></Ellipse>
+          <Ellipse x="164.58" y="98.58" width="120.83" height="120.83"><Fill color="#06FFC878" /></Ellipse>
+          <Ellipse x="166.67" y="100.67" width="116.67" height="116.67"><Fill color="#06FFCA7B" /></Ellipse>
+          <Ellipse x="168.75" y="102.75" width="112.5" height="112.5"><Fill color="#07FFCB7F" /></Ellipse>
+          <Ellipse x="170.83" y="104.83" width="108.33" height="108.33"><Fill color="#07FFCD82" /></Ellipse>
+          <Ellipse x="172.92" y="106.92" width="104.17" height="104.17"><Fill color="#07FFCE86" /></Ellipse>
+          <Ellipse x="175" y="109" width="100" height="100"><Fill color="#08FFD089" /></Ellipse>
+          <Ellipse x="177.08" y="111.08" width="95.83" height="95.83"><Fill color="#08FFD28C" /></Ellipse>
+          <Ellipse x="179.17" y="113.17" width="91.67" height="91.67"><Fill color="#09FFD390" /></Ellipse>
+          <Ellipse x="181.25" y="115.25" width="87.5" height="87.5"><Fill color="#09FFD593" /></Ellipse>
+          <Ellipse x="183.33" y="117.33" width="83.33" height="83.33"><Fill color="#0AFFD697" /></Ellipse>
+          <Ellipse x="185.42" y="119.42" width="79.17" height="79.17"><Fill color="#0AFFD89A" /></Ellipse>
+          <Ellipse x="187.5" y="121.5" width="75" height="75"><Fill color="#0BFFDA9E" /></Ellipse>
+          <Ellipse x="189.58" y="123.58" width="70.83" height="70.83"><Fill color="#0CFFDBA1" /></Ellipse>
+          <Ellipse x="191.67" y="125.67" width="66.67" height="66.67"><Fill color="#0CFFDDA5" /></Ellipse>
+          <Ellipse x="193.75" y="127.75" width="62.5" height="62.5"><Fill color="#0DFFDEA8" /></Ellipse>
+          <Ellipse x="195.83" y="129.83" width="58.33" height="58.33"><Fill color="#0EFFE0AC" /></Ellipse>
+          <Ellipse x="197.92" y="131.92" width="54.17" height="54.17"><Fill color="#0FFFE1AF" /></Ellipse>
+          <Ellipse x="200" y="134" width="50" height="50"><Fill color="#11FFE3B2" /></Ellipse>
+          <Ellipse x="202.08" y="136.08" width="45.83" height="45.83"><Fill color="#12FFE5B6" /></Ellipse>
+          <Ellipse x="204.17" y="138.17" width="41.67" height="41.67"><Fill color="#14FFE6B9" /></Ellipse>
+          <Ellipse x="206.25" y="140.25" width="37.5" height="37.5"><Fill color="#16FFE8BD" /></Ellipse>
+          <Ellipse x="208.33" y="142.33" width="33.33" height="33.33"><Fill color="#18FFE9C0" /></Ellipse>
+          <Ellipse x="210.42" y="144.42" width="29.17" height="29.17"><Fill color="#1BFFEBC4" /></Ellipse>
+          <Ellipse x="212.5" y="146.5" width="25" height="25"><Fill color="#1FFFECC7" /></Ellipse>
+          <Ellipse x="214.58" y="148.58" width="20.83" height="20.83"><Fill color="#24FFEECB" /></Ellipse>
+          <Ellipse x="216.67" y="150.67" width="16.67" height="16.67"><Fill color="#2AFFF0CE" /></Ellipse>
+          <Ellipse x="218.75" y="152.75" width="12.5" height="12.5"><Fill color="#34FFF1D2" /></Ellipse>
+          <Ellipse x="220.83" y="154.83" width="8.33" height="8.33"><Fill color="#42FFF3D5" /></Ellipse>
+          <Ellipse x="222.92" y="156.92" width="4.17" height="4.17"><Fill color="#59FFF4D9" /></Ellipse>
         </PartDraw>
       </Group>
     </Group>

@@ -17,10 +17,12 @@ the concept image has. The face is asset-free; this XML is all of it.
 
 The lens glow rides a third group rotated to the bisector of the two
 hand angles, parked at a fixed offset of 66 (the true midpoint offset is
-80 * cos(delta/2); the glow is 120 units in radius and hot only near the
-middle, so the offset error never shows). Its alpha is the honest part:
-closeness = (1 + cos(delta)) / 2, which is cos^2(delta/2) -- 1 when the
-discs coincide, 0 when they are opposite -- shaped by a power curve. A
+80 * cos(delta/2); the glow is 100 units in radius and hot only near the
+middle, so the offset error never shows). Its alpha is mostly constant
+(185 of 255) with a closeness bonus on top -- closeness = (1 +
+cos(delta)) / 2, which is cos^2(delta/2) -- because in the concept the
+lens burns bright even at wide separations; convergence only adds the
+last flare. A
 second, wider and fainter gold halo in the same group gives the light
 spill around the lens.
 
@@ -38,10 +40,10 @@ BONE = "#e8e2d4"
 CENTRE = 225
 ORBIT = 80
 DISC_R = 116
-LAYERS = 40
+LAYERS = 110
 
-GLOW_R = 120
-GLOW_LAYERS = 32
+GLOW_R = 100
+GLOW_LAYERS = 48
 GLOW_PARK = 66
 HALO_R = 195
 HALO_LAYERS = 16
@@ -51,7 +53,7 @@ MINUTE_ANGLE = "([MINUTE_SECOND] * 6)"
 BISECTOR = f"(({HOUR_ANGLE} + {MINUTE_ANGLE}) / 2)"
 DELTA_RAD = f"(({MINUTE_ANGLE} - {HOUR_ANGLE}) * 0.0174532925)"
 CLOSENESS = f"((1 + cos({DELTA_RAD})) / 2)"
-GLOW_ALPHA = f"pow(clamp({CLOSENESS}, 0, 1), 1.6) * 250"
+GLOW_ALPHA = f"185 + pow(clamp({CLOSENESS}, 0, 1), 1.6) * 65"
 
 
 def f(v: float) -> str:
@@ -80,7 +82,7 @@ def layered_disc(cx: float, cy: float, radius: float, layers: int,
         a = min(max(a, 0.004), 1.0)
         transparency *= (1 - a)
         r = radius * frac
-        color = argb(round(a * 255), lerp3(deep, bright, (1 - frac) ** 1.2))
+        color = argb(round(a * 255), lerp3(deep, bright, 1 - frac))
         out.append(
             f'          <Ellipse x="{f(cx - r)}" y="{f(cy - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
             f'<Fill color="{color}" /></Ellipse>')
@@ -92,11 +94,11 @@ def disc_profile(t: float) -> float:
 
 
 def glow_profile(t: float) -> float:
-    return 0.10 + 0.88 * (1 - t) ** 2.0
+    return 0.25 + 0.73 * (1 - t) ** 1.6
 
 
 def halo_profile(t: float) -> float:
-    return 0.32 * (1 - t) ** 2
+    return 0.26 * (1 - t) ** 2
 
 
 def disc_group(angle: str, name: str, deep, bright, rim, halo) -> str:
@@ -109,10 +111,10 @@ def disc_group(angle: str, name: str, deep, bright, rim, halo) -> str:
         '        </PartDraw>',
         '        <PartDraw x="0" y="0" width="450" height="450">',
         f'          <Ellipse x="{f(CENTRE - DISC_R - 3)}" y="{f(cy - DISC_R - 3)}" width="{f(2 * (DISC_R + 3))}" height="{f(2 * (DISC_R + 3))}">',
-        f'            <Stroke color="{halo}" thickness="9" />',
+        f'            <Stroke color="{halo}" thickness="12" />',
         '          </Ellipse>',
         f'          <Ellipse x="{f(CENTRE - DISC_R + 1)}" y="{f(cy - DISC_R + 1)}" width="{f(2 * (DISC_R - 1))}" height="{f(2 * (DISC_R - 1))}">',
-        f'            <Stroke color="{rim}" thickness="3" />',
+        f'            <Stroke color="{rim}" thickness="5" />',
         '          </Ellipse>',
         '        </PartDraw>',
         '      </Group>'])
@@ -131,7 +133,7 @@ def glow_group() -> str:
         '        <PartDraw x="0" y="0" width="450" height="450">',
         f'          <Transform target="alpha" value="{GLOW_ALPHA}" />',
         *layered_disc(CENTRE, cy, GLOW_R, GLOW_LAYERS, glow_profile,
-                      (255, 166, 48), (255, 232, 176)),
+                      (255, 170, 54), (255, 246, 220)),
         '        </PartDraw>',
         '      </Group>'])
 
@@ -161,9 +163,9 @@ def build() -> str:
         '    <Group x="0" y="0" width="450" height="450" name="discs">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
         disc_group(MINUTE_ANGLE, "minute-disc", (26, 138, 122), (128, 232, 208),
-                   "#D1F7EC", "#3857C9B4"),
+                   "#D1F7EC", "#5957C9B4"),
         disc_group(HOUR_ANGLE, "hour-disc", (222, 106, 28), (255, 182, 84),
-                   "#FFE3B0", "#38FFB35C"),
+                   "#FFE3B0", "#59FFB35C"),
         glow_group(),
         '    </Group>',
         '    <!-- Ambient: only the two disc outlines, as faint bone rings -->',
