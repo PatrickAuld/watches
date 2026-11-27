@@ -1,0 +1,22 @@
+id: hadal
+name: Hadal
+status: draft
+platformTarget: pixel-watch
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+wff:
+  version: 4
+  xmlOnly: true
+features:
+  ambient: true
+  complications: []
+style:
+  family: bioluminescent
+  background: "#020c11"
+  accent: "#82d5cf"
+description: >
+  Three rifts open in a deep-sea membrane. Segmented creatures trace their edges, curling in the dark until the next tick pulls them forward.
+designNotes: >
+  Read the broad, short rift for hours, the longer rift for minutes and the slender outermost tip for seconds. Each void jumps on its own boundary. The living tissue takes a moment to follow.
