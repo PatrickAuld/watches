@@ -30,6 +30,7 @@ spill around the lens.
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 OUT = Path(__file__).with_name("watchface.xml")
@@ -39,7 +40,8 @@ BONE = "#e8e2d4"
 
 CENTRE = 225
 ORBIT = 80
-DISC_R = 116
+DISC_R_H = 124                      # hour disc: the larger body
+DISC_R_M = 102                      # minute disc: the smaller body
 LAYERS = 110
 
 GLOW_R = 100
@@ -80,7 +82,6 @@ def layered_disc(cx: float, cy: float, radius: float, layers: int,
     From layer 1 on, centres and radii carry a whisper of deterministic
     jitter: perfectly concentric steps ring visibly (moiré), jittered ones
     melt into grain, the way the concept image is grained."""
-    import math
     out = []
     transparency = 1.0
     for i in range(layers):
@@ -114,13 +115,21 @@ def halo_profile(t: float) -> float:
     return 0.26 * (1 - t) ** 2
 
 
-def disc_group(angle: str, name: str, deep, bright) -> str:
+def nucleus_profile(t: float) -> float:
+    return 0.15 + 0.80 * (1 - t) ** 1.5
+
+
+def disc_group(angle: str, name: str, radius: int, deep, bright,
+               nucleus_deep, nucleus_bright, nucleus_r: int) -> str:
     cy = CENTRE - ORBIT
     return "\n".join([
         f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
         f'        <Transform target="angle" value="{angle}" />',
         '        <PartDraw x="0" y="0" width="450" height="450">',
-        *layered_disc(CENTRE, cy, DISC_R, LAYERS, disc_profile, deep, bright, color_exp=0.75),
+        *layered_disc(CENTRE, cy, radius, LAYERS, disc_profile, deep, bright, color_exp=0.75),
+        # A small soft nucleus at the exact centre: the point you read.
+        *layered_disc(CENTRE, cy, nucleus_r, 8, nucleus_profile,
+                      nucleus_deep, nucleus_bright),
         '        </PartDraw>',
         '      </Group>'])
 
@@ -146,18 +155,42 @@ def glow_group() -> str:
         '      </Group>'])
 
 
-def ring_group(angle: str, name: str) -> str:
+def ring_group(angle: str, name: str, radius: int) -> str:
     cy = CENTRE - ORBIT
     return "\n".join([
         f'      <Group x="0" y="0" width="450" height="450" name="{name}">',
         f'        <Transform target="angle" value="{angle}" />',
         '        <PartDraw x="0" y="0" width="450" height="450">',
-        f'          <Ellipse x="{CENTRE - DISC_R}" y="{cy - DISC_R}" width="{2 * DISC_R}" height="{2 * DISC_R}">',
+        f'          <Ellipse x="{CENTRE - radius}" y="{cy - radius}" width="{2 * radius}" height="{2 * radius}">',
         f'            <Stroke color="{BONE}" thickness="2" />',
         '          </Ellipse>',
         '        </PartDraw>',
         '      </Group>'])
 
+
+def orbit_frame() -> str:
+    """The dial's only furniture: a hairline ring on the orbit the disc
+    centres travel, with a faint star at each hour. The centres ride the
+    ring, so position reads against it at a glance."""
+    parts = [
+        '      <Group x="0" y="0" width="450" height="450" name="orbit-frame">',
+        '        <Variant mode="AMBIENT" target="alpha" value="110" />',
+        '        <PartDraw x="0" y="0" width="450" height="450">',
+        f'          <Ellipse x="{CENTRE - ORBIT}" y="{CENTRE - ORBIT}" width="{2 * ORBIT}" height="{2 * ORBIT}">',
+        '            <Stroke color="#30E8E2D4" thickness="2" />',
+        '          </Ellipse>']
+    for k in range(12):
+        a = math.radians(30 * k)
+        cx = CENTRE + ORBIT * math.sin(a)
+        cy = CENTRE - ORBIT * math.cos(a)
+        cardinal = k % 3 == 0
+        r = 3.4 if cardinal else 2.2
+        color = "#8CE8E2D4" if cardinal else "#59E8E2D4"
+        parts.append(
+            f'          <Ellipse x="{f(cx - r)}" y="{f(cy - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
+            f'<Fill color="{color}" /></Ellipse>')
+    parts += ['        </PartDraw>', '      </Group>']
+    return "\n".join(parts)
 
 def build() -> str:
     parts = [
@@ -170,16 +203,19 @@ def build() -> str:
         '    <!-- The two discs and their lens; all of it hides in ambient -->',
         '    <Group x="0" y="0" width="450" height="450" name="discs">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
-        disc_group(MINUTE_ANGLE, "minute-disc", (32, 150, 132), (128, 232, 208)),
-        disc_group(HOUR_ANGLE, "hour-disc", (232, 118, 36), (255, 186, 88)),
+        disc_group(MINUTE_ANGLE, "minute-disc", DISC_R_M, (32, 150, 132), (128, 232, 208),
+                   (170, 245, 228), (240, 255, 250), 13),
+        disc_group(HOUR_ANGLE, "hour-disc", DISC_R_H, (232, 118, 36), (255, 186, 88),
+                   (255, 214, 150), (255, 246, 224), 17),
         glow_group(),
         '    </Group>',
         '    <!-- Ambient: only the two disc outlines, as faint bone rings -->',
         '    <Group x="0" y="0" width="450" height="450" name="ambient-rings" alpha="0">',
         '      <Variant mode="AMBIENT" target="alpha" value="150" />',
-        ring_group(MINUTE_ANGLE, "minute-ring"),
-        ring_group(HOUR_ANGLE, "hour-ring"),
+        ring_group(MINUTE_ANGLE, "minute-ring", DISC_R_M),
+        ring_group(HOUR_ANGLE, "hour-ring", DISC_R_H),
         '    </Group>',
+        orbit_frame(),
         '  </Scene>',
         '</WatchFace>',
     ]

@@ -22,8 +22,15 @@ not where each one points but where they meet?
   12:00. The visible lens is the two alpha discs compositing; the glow is
   the extra heat on top.
 - **Reading it.** Hour and minute are read from the two disc centres,
-  exactly where hand tips would be. There are no numbers, no rim and no
-  centre dot. Seconds exist only as the minute disc's continuous glide.
+  exactly where hand tips would be, and the face works to make those
+  centres legible. The hour disc is the larger body (radius 124
+  against 102), and each disc carries a small soft nucleus at its
+  exact centre -- the hour's the larger -- so the read point is a
+  visible star-core, not an imagined middle. Over everything lies the
+  orbit frame: a hairline ring on the path the centres travel, with a
+  faint star at each hour. A nucleus is read by where it rides the
+  ring against the stars. There are still no numbers and no hands.
+  Seconds exist only as the minute disc's continuous glide.
 - **Ambient.** The colour hides entirely; two faint bone rings keep the
   discs' outlines and positions, nothing else.
 
