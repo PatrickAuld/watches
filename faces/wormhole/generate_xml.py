@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from generate_assets import (C, HOUR_TIP, MINUTE_TIP, SECOND_TIP, HUB_R, VOID_EXTENT,
-                             HOUR, MINUTE, SECOND, tether_box)
+                             PALETTES, tether_box)
 
 HERE = Path(__file__).parent
 SIZE = 450
@@ -90,9 +90,9 @@ JOLT = {
 
 # name, worms, beads, diameter, amplitude, r0, r1 (tips), cycles along body, base rate (cycles/hour)
 HANDS = {
-    "hour": dict(n=3, beads=26, d=13.5, amp=20.0, r0=18, tips=(104, 96, 88), cycles=0.95, rate=800, curl=8),
-    "minute": dict(n=3, beads=34, d=10.0, amp=14.0, r0=18, tips=(160, 150, 140), cycles=1.15, rate=1000, curl=10),
-    "second": dict(n=2, beads=26, d=3.0, amp=5.5, r0=16, tips=(180, 170), cycles=1.9, rate=1620, curl=6),
+    "hour": dict(n=3, beads=26, d=10.0, amp=19.0, r0=18, tips=(104, 96, 88), cycles=0.95, rate=800, curl=8),
+    "minute": dict(n=3, beads=34, d=7.0, amp=13.0, r0=18, tips=(160, 150, 140), cycles=1.15, rate=1000, curl=10),
+    "second": dict(n=2, beads=26, d=3.0, amp=4.5, r0=16, tips=(180, 170), cycles=1.9, rate=1620, curl=6),
 }
 
 
@@ -128,7 +128,9 @@ class Worm:
 
     def diameter(self, i):
         s = self.s(i)
-        return self.d * (0.5 + 0.5 * math.sin(math.pi * (0.15 + 0.75 * s)))
+        # thin where it leaves the hub, fullest a third of the way out,
+        # tapering to a blunt tip
+        return self.d * (0.38 + 0.62 * math.sin(math.pi * (0.06 + 0.88 * s)) ** 0.8)
 
     def env(self, i):
         s = self.s(i)
@@ -197,9 +199,12 @@ def group(parent, name, x=0, y=0, w_=SIZE, h=SIZE, **attrs):
     return el(parent, "Group", name=name, **box(x, y, w_, h), **attrs)
 
 
+PAL = None  # palette being emitted; every image resource is per palette
+
+
 def image(parent, resource, x, y, w_, h, **attrs):
     p = el(parent, "PartImage", **box(x, y, w_, h), **attrs)
-    el(p, "Image", resource=resource)
+    el(p, "Image", resource=f"{resource}_{PAL}")
     return p
 
 
@@ -227,7 +232,9 @@ def bead_layer(parent, worm, resource, front):
     """Back copies use the deep sprite and are simply switched on and off;
     front copies cross-fade over it as the segment rises in the braid."""
     for i in range(worm.N):
-        d = 2 * round(worm.diameter(i) / 2)
+        # drawn larger than the body's nominal width: the sprite's soft
+        # shoulder is transparent, and neighbours must overlap to read as one tube
+        d = 2 * round(worm.diameter(i) * 1.4 / 2)
         x0, y0 = worm.static_point(i)
         c = worm.depth_expr(i)
         if front:
@@ -239,7 +246,7 @@ def bead_layer(parent, worm, resource, front):
                f"{f(C - worm.radius(i) - d / 2)} + {worm.rad_expr(i)}", alpha)
 
 
-def halo_layer(parent, worm, resource, every=3, scale=3.4, strength=150):
+def halo_layer(parent, worm, resource, every=3, scale=3.4, strength=120):
     for i in range(2, worm.N, every):
         d = 2 * round(worm.diameter(i) * scale / 2)
         x0, y0 = worm.static_point(i)
@@ -249,24 +256,13 @@ def halo_layer(parent, worm, resource, every=3, scale=3.4, strength=150):
                f"{strength} * (0.45 + 0.55 * (0.5 + 0.5 * {worm.depth_expr(i)}))")
 
 
-def head(parent, worm, resource):
-    i = worm.N - 1
-    hs = 2 * round(worm.diameter(i) * 4.2 / 2)
-    x0, y0 = worm.static_point(i)
-    g = group(parent, f"{worm.hand}Head{worm.j}", x0 - hs / 2, y0 - hs / 2, hs, hs, pivotX="0.5", pivotY="0.5")
-    transform(g, "x", f"{f(C - hs / 2)} + {worm.lat_expr(i)}")
-    transform(g, "y", f"{f(C - worm.radius(i) - hs / 2 - 0.08 * hs)} + {worm.rad_expr(i)}")
-    transform(g, "angle", f"deg(atan({worm.slope_expr(i)}))")
-    image(g, resource, 0, 0, hs, hs)
-
-
 def thread(parent, worm, color_dark, color_lit):
     """Second-hand worms are thin filaments: chained round-capped lines,
     a dark sheath under a bright core."""
     draw = el(parent, "PartDraw", x=0, y=0, width=SIZE, height=SIZE)
     pts = [(f"{f(C)} + {worm.lat_expr(i)}", f"{f(C - worm.radius(i))} + {worm.rad_expr(i)}") for i in range(worm.N)]
     stat = [worm.static_point(i) for i in range(worm.N)]
-    for color, base, k in ((color_dark, 3.6, 1.0), (color_lit, 1.5, 1.0)):
+    for color, base, k in ((color_dark, 2.8, 1.0), (color_lit, 1.1, 1.0)):
         for i in range(worm.N - 1):
             s = worm.s(i)
             th = base * (0.55 + 0.45 * math.sin(math.pi * (0.1 + 0.8 * s)))
@@ -295,7 +291,7 @@ def void(parent, name, cx, cy, horizon, spin, swirl=True):
     s = 2 * round(horizon * VOID_EXTENT)
     if swirl:
         ss = 2 * round(s * 0.6)
-        sg = group(parent, f"{name}Swirl", cx - ss / 2, cy - ss / 2, ss, ss, pivotX="0.5", pivotY="0.5", alpha="170")
+        sg = group(parent, f"{name}Swirl", cx - ss / 2, cy - ss / 2, ss, ss, pivotX="0.5", pivotY="0.5")
         ambient(sg, 0)
         transform(sg, "angle", f"{f(spin)} * {T}")
         image(sg, "wormhole_swirl", 0, 0, ss, ss)
@@ -326,7 +322,7 @@ def jump_effects(parent, hand, radius, horizon, step, u_expr, u_scale):
     prev = group(fx, f"{hand}Scar", pivotX="0.5", pivotY="0.5", angle=-step)
     s = 2 * round(horizon * VOID_EXTENT * 1.1)
     sprite(prev, f"{hand}ScarMark", "wormhole_scar", C - s / 2, C - radius - s / 2, s, s,
-           alpha_expr=f"230 * pow(1 - clamp({u_expr} / {u_scale * 1.3}, 0, 1), 2)")
+           alpha_expr=f"200 * pow(1 - clamp({u_expr} / {u_scale * 1.3}, 0, 1), 2)")
     # the old void itself implodes
     cs = 2 * round(horizon * VOID_EXTENT)
     cg = group(prev, f"{hand}Collapse", C - cs / 2, C - radius - cs / 2, cs, cs, pivotX="0.5", pivotY="0.5")
@@ -351,7 +347,7 @@ def jump_effects(parent, hand, radius, horizon, step, u_expr, u_scale):
 
 
 # ---- scene ----------------------------------------------------------------------
-def motes(parent, count=14):
+def motes(parent, count=10):
     g = group(parent, "motes")
     rng = np.random.default_rng(5)
     period = 72                                    # seconds per fall; 50 falls an hour
@@ -365,38 +361,38 @@ def motes(parent, count=14):
         sz = int(4 + 5 * rng.random())
         sprite(mg, f"mote{m}Dot", "wormhole_mote", C - sz / 2, 30, sz, sz,
                y_expr=f"{f(C - sz / 2)} - (28 + 175 * (1 - {frac}))",
-               alpha_expr=f"220 * sin(3.14159 * {frac})")
+               alpha_expr=f"150 * sin(3.14159 * {frac})")
 
 
-def build():
-    root = ET.Element("WatchFace", width="450", height="450", clipShape="CIRCLE")
-    el(root, "Metadata", key="CLOCK_TYPE", value="ANALOG")
-    el(root, "Metadata", key="PREVIEW_TIME", value="10:09:32")
-    scene = el(root, "Scene", backgroundColor="#000000")
+def scene_content(parent, pal):
+    """Everything on the dial, painted with one palette's sprites."""
+    global PAL
+    PAL = pal
+    p = PALETTES[pal]
 
-    abyss = group(scene, "abyss")
+    abyss = group(parent, "abyss")
     ambient(abyss, 0)
     image(abyss, "wormhole_abyss", 0, 0, SIZE, SIZE)
     vg = group(abyss, "veins", pivotX="0.5", pivotY="0.5")
     transform(vg, "angle", f"0.1 * {T}")
     sprite(vg, "veinsBreath", "wormhole_veins", 0, 0, SIZE, SIZE,
-           alpha_expr=f"175 + 70 * sin({f(w(30))} * {T})")
+           alpha_expr=f"185 + 70 * sin({f(w(30))} * {T})")
     motes(abyss)
 
-    mk = group(scene, "markers")
-    ambient(mk, 120)
+    mk = group(parent, "markers")
+    ambient(mk, 130)
     image(mk, "wormhole_markers", 0, 0, SIZE, SIZE)
 
     # ambient filaments (hidden while interactive)
-    amb = group(scene, "ambientWorms", alpha="0")
+    amb = group(parent, "ambientWorms", alpha="0")
     ambient(amb, 255)
-    for hand, color, width in (("hour", "#FF1E6B55", 2.2), ("minute", "#FF4F8A99", 1.5)):
+    for hand, color, width in (("hour", p["sleep"][0], 1.8), ("minute", p["sleep"][1], 1.2)):
         hg = group(amb, f"{hand}Sleep", pivotX="0.5", pivotY="0.5")
         transform(hg, "angle", ANGLES[hand][0])
         ambient_filaments(hg, hand, color, width)
 
     # live worms
-    live = group(scene, "worms")
+    live = group(parent, "worms")
     ambient(live, 0)
     for hand in ("hour", "minute", "second"):
         hg = group(live, f"{hand}Worms", pivotX="0.5", pivotY="0.5")
@@ -405,9 +401,9 @@ def build():
         halos = group(hg, f"{hand}Halos")
         if hand == "second":
             for wm in worms:
-                halo_layer(halos, wm, "wormhole_halo_second", every=3, scale=7, strength=120)
+                halo_layer(halos, wm, "wormhole_halo_second", every=3, scale=6, strength=90)
             for wm in worms:
-                thread(hg, wm, "#E0300614", "#FFFF4A7A" if wm.j == 0 else "#FFD8336A")
+                thread(hg, wm, p["second_dark"], p["second_lit"][wm.j])
             continue
         for wm in worms:
             halo_layer(halos, wm, f"wormhole_halo_{hand}")
@@ -417,36 +413,52 @@ def build():
         front = group(hg, f"{hand}Front")
         for wm in worms:
             bead_layer(front, wm, f"wormhole_bead_{hand}{wm.j}", front=True)
-        for wm in worms:
-            head(front, wm, f"wormhole_head_{hand}")
 
     # voids, above every worm
-    voids = group(scene, "voids")
-    ambient(voids, 170)
-    # hour
+    voids = group(parent, "voids")
+    ambient(voids, 190)
     hv = group(voids, "hourVoids", pivotX="0.5", pivotY="0.5")
     transform(hv, "angle", ANGLES["hour"][0])
-    void(hv, "hourMid", C, C - 58, 6.5, -40)
-    popping_void(hv, "hourTip", HOUR_TIP, 14, 28, U_MIN)
-    # minute
+    void(hv, "hourMid", C, C - 58, 5.5, -12)
+    popping_void(hv, "hourTip", HOUR_TIP, 13, 8, U_MIN)
     mv = group(voids, "minuteVoids", pivotX="0.5", pivotY="0.5")
     transform(mv, "angle", ANGLES["minute"][0])
-    jump_effects(mv, "minute", MINUTE_TIP, 11, 6, MS_MIN, 700)
-    void(mv, "minuteMidA", C, C - 104, 4.5, 50)
-    void(mv, "minuteMidB", C, C - 62, 3.5, -55, swirl=False)
-    popping_void(mv, "minuteTip", MINUTE_TIP, 11, -34, U_MIN)
-    # second
+    jump_effects(mv, "minute", MINUTE_TIP, 10, 6, MS_MIN, 700)
+    void(mv, "minuteMidA", C, C - 104, 4, 14)
+    popping_void(mv, "minuteTip", MINUTE_TIP, 10, -10, U_MIN)
     sv = group(voids, "secondVoids", pivotX="0.5", pivotY="0.5")
     ambient(sv, 0)
     transform(sv, "angle", ANGLES["second"][0])
-    jump_effects(sv, "second", SECOND_TIP, 6.5, 6, "[MILLISECOND]", 420)
-    popping_void(sv, "secondTip", SECOND_TIP, 6.5, 60, U_SEC)
-    # hub
-    void(voids, "hub", C, C, HUB_R, -22)
+    jump_effects(sv, "second", SECOND_TIP, 6, 6, "[MILLISECOND]", 420)
+    popping_void(sv, "secondTip", SECOND_TIP, 6, 18, U_SEC)
+    void(voids, "hub", C, C, HUB_R, -6)
+
+
+def build():
+    root = ET.Element("WatchFace", width="450", height="450", clipShape="CIRCLE")
+    el(root, "Metadata", key="CLOCK_TYPE", value="ANALOG")
+    el(root, "Metadata", key="PREVIEW_TIME", value="10:09:32")
+    pals = list(PALETTES)
+    uc = el(root, "UserConfigurations")
+    lc = el(uc, "ListConfiguration", id="wormhole_palette", displayName="wormhole_palette", defaultValue="0")
+    for i, pal in enumerate(pals):
+        el(lc, "ListOption", id=str(i), displayName=f"palette_{pal}")
+    flavors = el(uc, "Flavors", defaultValue="0")
+    for i, pal in enumerate(pals):
+        fl = el(flavors, "Flavor", id=str(i), displayName=PALETTES[pal]["label"])
+        el(fl, "Configuration", id="wormhole_palette", optionId=str(i))
+    scene = el(root, "Scene", backgroundColor="#000000")
+    sc = el(scene, "ListConfiguration", id="wormhole_palette")
+    for i, pal in enumerate(pals):
+        scene_content(group(el(sc, "ListOption", id=str(i)), pal), pal)
 
     ET.indent(root, "  ")
     xml = '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
     (HERE / "watchface.xml").write_text(xml)
+    strings = ['<resources>', '  <string name="watch_face_name">Wormhole</string>',
+               '  <string name="wormhole_palette">Palette</string>']
+    strings += [f'  <string name="palette_{pal}">{PALETTES[pal]["label"]}</string>' for pal in pals]
+    (HERE / "strings.xml").write_text("\n".join(strings + ["</resources>", ""]))
     print(f"watchface.xml: {len(xml) / 1024:.0f} KB, {xml.count('<Transform')} transforms, "
           f"{xml.count('<PartImage')} images, {xml.count('<Line')} lines")
 

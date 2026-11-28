@@ -1,0 +1,6 @@
+<resources>
+  <string name="watch_face_name">Wormhole</string>
+  <string name="wormhole_palette">Palette</string>
+  <string name="palette_abyssal">Abyssal</string>
+  <string name="palette_spore">Spore</string>
+</resources>
