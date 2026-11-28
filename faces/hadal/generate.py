@@ -62,61 +62,50 @@ def ambient(parent, value):
     node(parent, 'Variant', mode='AMBIENT', target='alpha', value=value)
 
 
-WORM_POSES = 16
+def cuticle():
+    """One overlapping annulus, lit along its rim and grooved at the joint."""
+    y, x = np.mgrid[-1:1:48j, -1:1:48j]
+    r = np.hypot(x, y)
+    mask = np.clip((1-r)*16, 0, 1)
+    dome = np.sqrt(np.maximum(0, 1-r*r))
+    rim = np.exp(-((y+.32+.16*x*x)/.18)**2)
+    light = np.clip(.74*dome-.30*x-.16*y, 0, 1)
+    rgba = np.stack([22+68*light+63*rim, 64+108*light+45*rim,
+                     70+102*light+39*rim, 255*mask], -1)
+    Image.fromarray(rgba.astype('uint8')).save(ASSETS/'hadal_cuticle.png')
 
 
-def worm_sprite(pose):
-    """Shade a ringed, blunt-ended tube along a contracting S-shaped spine."""
-    phase = tau * pose / WORM_POSES
-    y, x = np.mgrid[:160, :80] / 5
-    distance = np.full_like(x, np.inf)
-    along = np.zeros_like(x)
-    side = np.zeros_like(x)
-    for t in np.linspace(0, 1, 128):
-        wave = tau * 1.08 * t - phase
-        cx = 8 + 4.6*np.sin(wave) + .48*np.sin(2*wave + .6)
-        cy = 16 + (t-.5)*(21.0 + 2.7*np.cos(phase))
-        dx, dy = x-cx, y-cy
-        d = np.hypot(dx, dy)
-        closer = d < distance
-        distance[closer] = d[closer]
-        along[closer] = t
-        side[closer] = dx[closer]
-    rings = tau*(5.8*along + .16*np.sin(tau*along-phase))
-    radius = 2.05 + .24*np.cos(rings) + .32*np.sin(tau*along-phase)
-    mask = np.clip((radius-distance)*5+.5, 0, 1)
-    dome = np.sqrt(np.maximum(0, 1-(distance/radius)**2))
-    ridge = (.5+.5*np.cos(rings))**2
-    highlight = np.exp(-((side/radius+.42)/.31)**2)
-    color = np.stack([28+45*dome+70*ridge+43*highlight,
-                      82+55*dome+62*ridge+35*highlight,
-                      85+54*dome+52*ridge+31*highlight], -1)
-    rgba = np.dstack((color, 255*mask)).clip(0,255).astype('uint8')
-    Image.fromarray(rgba).resize((32,64),Image.Resampling.LANCZOS).save(ASSETS/f'hadal_worm_{pose}.png')
+def crawling_worm(parent, rhythm, width, height):
+    # Each joint rotates around the preceding one's tip. Adjacent rings stay
+    # connected even between poses, and the wave carries through a clock tick.
+    joints = 7
+    stride = max(2, round(height / 8))
+    diameter = stride + 2
+    joint_parent = parent
+    for j in range(joints):
+        joint = node(joint_parent, 'Group', name=f'ring_{j}',
+                     x=width//2 if j == 0 else 0,
+                     y=height//2 + 3*stride if j == 0 else -stride,
+                     width=diameter, height=diameter, pivotX=0, pivotY=0)
+        offset = .83*j
+        if j == 0:
+            bend = f'38 * sin({rhythm})'
+        else:
+            # Difference of successive sinusoidal headings, in local coordinates.
+            bend = f'{-76*sin(.83/2):.5f} * cos({rhythm} - {offset-.83/2:.5f})'
+        node(joint, 'Transform', target='angle', value=bend)
+        picture(joint, 'hadal_cuticle', -diameter//2, -stride, diameter, diameter)
+        joint_parent = joint
 
 
-def crawling_worm(parent, index, width, height):
-    cycle = (1.2, 1.5, 2)[index % 3]
-    phase = f'floor(([SECOND_MILLISECOND] % {cycle}) * {WORM_POSES} / {cycle})'
-    condition = node(parent,'Condition')
-    expressions = node(condition,'Expressions')
-    for frame in range(WORM_POSES):
-        label = f'bend_{frame}'
-        node(expressions,'Expression',name=label).text = f'{phase} == {frame}'
-        choice = node(condition,'Compare',expression=label)
-        picture(choice,f'hadal_worm_{(frame + 3*index) % WORM_POSES}',0,0,width,height)
-
-
-def flight(slots, step, rng):
-    """Simulate a startle response with finite-radius separation, alignment and cohesion."""
-    angle = np.radians(-step)
-    rotation = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
-    start = slots @ rotation.T
+def flight(slots, rng):
+    """Solve flock steering in the moving school's local coordinate system."""
+    start = slots
     n = len(slots)
     pos, vel = start.copy(), np.zeros_like(start)
     delay = rng.uniform(.09, .34, n)
-    burst = np.column_stack((rng.choice([-1,1], n)*rng.uniform(22,50,n),
-                             rng.uniform(-19,22,n)))
+    burst = np.column_stack((rng.choice([-1,1], n)*rng.uniform(12,27,n),
+                             rng.uniform(-10,13,n)))
     history = [pos.copy()]
     dt = 1/120
     for k in range(1,121):
@@ -130,8 +119,8 @@ def flight(slots, step, rng):
         alignment = weights @ vel - vel * near.any(axis=1)[:,None]
         cohesion = (weights[:,:,None]*delta).sum(axis=1)
         p = np.clip((t-delay)/.28,0,1)[:,None]
-        goal = slots + burst*np.sin(np.pi*p)
-        force = 235*(goal-pos) - 20*vel + 17*separation + 1.5*alignment + 3*cohesion
+        goal = slots + burst*np.sin(np.pi*p)**2
+        force = 125*(goal-pos) - 19*vel + 17*separation + 1.5*alignment + 3*cohesion
         vel += dt*force
         pos += dt*vel*(t>=delay)[:,None]
         vel[t<delay] = 0
@@ -146,13 +135,21 @@ def coordinate_curve(samples, phase):
     # to an expression the watch can evaluate at any refresh rate.
     t = np.linspace(0,1,len(samples))
     start, end = samples[0], samples[-1]
-    baseline = start + (end-start)*t
-    harmonics = np.arange(1,7)
-    basis = np.sin(np.outer(t, np.pi*harmonics))
+    # All residuals vanish with zero velocity at both ends of the tick.
+    # The fit uses a smooth envelope to prevent the heading from twitching
+    # when a school finishes settling or begins its next pursuit.
+    ease = (1-np.cos(np.pi*t))/2
+    baseline = start + (end-start)*ease
+    harmonics = np.arange(5)
+    basis = np.sin(np.pi*t)[:,None]**2 * np.cos(np.outer(t,np.pi*harmonics))
     coefficients = np.linalg.lstsq(basis,samples-baseline,rcond=None)[0]
-    terms = [f'{start:.3f}', f'({end-start:.3f} * {phase})']
-    terms.extend(f'({c:.3f} * sin({np.pi*k:.6f} * {phase}))'
-                 for c,k in zip(coefficients,harmonics) if abs(c)>.08)
+    terms = [f'{start:.3f}']
+    if abs(end-start) > .01:
+        terms.append(f'({(end-start)/2:.3f} * (1 - cos(3.14159265 * {phase})))')
+    residual = [f'{coefficients[0]:.3f}']
+    residual.extend(f'({c:.3f} * cos({np.pi*k:.6f} * {phase}))'
+                    for k,c in enumerate(coefficients[1:],1) if abs(c)>.08)
+    terms.append(f"pow(sin(3.14159265 * {phase}), 2) * ({' + '.join(residual)})")
     return ' + '.join(terms)
 
 
@@ -167,20 +164,27 @@ def school(active, name, angle, step, age, duration, length, count, spread, seed
     distance = np.linspace(20,length-10,count)
     lateral = lanes * 1.2 + rng.uniform(-1.8,1.8,count)
     slots = np.column_stack((lateral,-distance))
-    paths = flight(slots,step,rng)
+    paths = flight(slots,rng)
     phase = f'clamp({age} / {duration}, 0, 1)'
     # Shared time advances continuously through minute and hour rollover.
     for i in range(count):
         h = int(rng.integers(*{'hour':(20,27),'minute':(17,24),'second':(14,19)}[name]))
         w = round(h*.74)
-        fish = node(hand,'Group',name=f'{name}_swimmer_{i}',x=0,y=0,width=w,height=h)
+        # This frame rotates continuously across the clock boundary. The weave,
+        # body headings and local excursions all inherit that same bearing.
+        pursuit = group(hand, f'{name}_pursuit_{i}')
+        delay = .07 + .12*((i*7)%11)/10
+        follow = f'clamp(({phase} - {delay:.3f}) / {1-delay:.3f}, 0, 1)'
+        node(pursuit, 'Transform', target='angle',
+             value=f'-{step/2} * (1 + cos(3.14159265 * {follow}))')
+        fish = node(pursuit,'Group',name=f'{name}_swimmer_{i}',x=0,y=0,width=w,height=h)
         beat = f'([SECOND_MILLISECOND] * {tau / int(rng.choice([2,3,4,5,6])):.8f} + {rng.uniform(0,tau):.4f})'
         parity = f'cos(({angle}) / {step} * 3.14159265 + {i})'
-        excursion = f'sin(3.14159265 * {phase})'
+        excursion = f'pow(sin(3.14159265 * {phase}), 2)'
         # Opposite points on the same ellipse exchange sides twice per orbit.
         # Stagger the orbit down the bearing so the crossing travels outward.
         pair = i // 2
-        period = {'hour': 4, 'minute': 3, 'second': 2.5}[name]
+        period = {'hour': 5, 'minute': 4, 'second': 3}[name]
         orbit = f'([SECOND_MILLISECOND] * {tau/period:.8f} - {pair*0.86:.4f} + {(i%2)*np.pi:.6f})'
         breadth = (spread + 3.5) * (.65 + .35*np.sin(np.pi*distance[i]/length))
         weave = (f'{breadth:.3f} * sin({orbit})', f'6.5 * cos({orbit})')
@@ -190,10 +194,12 @@ def school(active, name, angle, step, age, duration, length, count, spread, seed
             variation = f' + 5 * {parity} * {excursion}' if axis==0 else ''
             node(fish,'Transform',target=('x','y')[axis],value=f'{path} + {idle} * sin({beat}) + {weave[axis]}{variation}')
         velocity = np.gradient(paths[:,i,:],1/120,axis=0)
-        yaw = np.degrees(np.arctan2(velocity[:,0], 60+abs(velocity[:,1])*.35))
+        yaw = np.degrees(np.arctan2(velocity[:,0], 110+abs(velocity[:,1])*.5))
         yaw[[0,-1]]=0
-        node(fish,'Transform',target='angle',value=coordinate_curve(yaw,phase)+f' + 17 * sin({beat}) + 24 * cos({orbit})')
-        crawling_worm(fish,i,w,h)
+        node(fish,'Transform',target='angle',value=coordinate_curve(yaw,phase)+f' + 9 * sin({beat}) + 18 * cos({orbit})')
+        cycle = (2, 2.5, 3)[i % 3]
+        rhythm = f'([SECOND_MILLISECOND] * {tau/cycle:.8f} + {i*1.37:.4f})'
+        crawling_worm(fish,rhythm,w,h)
 
 
 def scene():
@@ -243,6 +249,5 @@ def static_sprites():
 if __name__ == '__main__':
     dial()
     static_sprites()
-    for pose in range(WORM_POSES):
-        worm_sprite(pose)
+    cuticle()
     scene()
