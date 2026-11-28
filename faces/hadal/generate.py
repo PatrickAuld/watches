@@ -1,4 +1,4 @@
-"""Rebuild Hadal's dial, swimming larvae, and WFF scene."""
+"""Rebuild Hadal's dial, segmented worms, and WFF scene."""
 from pathlib import Path
 from math import cos, sin, tau
 import xml.etree.ElementTree as ET
@@ -62,28 +62,49 @@ def ambient(parent, value):
     node(parent, 'Variant', mode='AMBIENT', target='alpha', value=value)
 
 
-def swimmer(variant):
-    """Draw one glass larva pointing outward, with a curled tail and paired eyes."""
-    scale = 5
-    y, x = np.mgrid[:32*scale, :16*scale] / scale
-    t = np.clip((y-3)/27, 0, 1)
-    axis = 8 + (1 - np.cos(t*np.pi)) * (1.9+variant*.2) * np.sin(7*t + variant*1.9)
-    radius = .16 + (3.4 + variant*.28) * np.sin(np.pi*t)**.64 * (1-t)**1.55
-    normal = (x-axis)/radius
-    body = np.sqrt(np.maximum(0, 1-normal**2))
-    mask = np.clip((1-abs(normal))*radius*scale, 0, 1) * (y>=3) * (y<=30)
-    glint = np.exp(-((normal+.43)/.21)**2)
-    bands = (.5+.5*np.cos(61*t+body))**7
-    eye = np.exp(-((abs(x-axis)-1.33)/.5)**2 - ((y-8.3)/.72)**2)
-    core = np.exp(-((x-axis)/.57)**2 - ((y-12)/4)**2)
-    color = np.stack([20 + 58*body + 86*glint + 130*eye + 50*core,
-                      78 + 75*body + 52*glint + 91*eye + 55*core + 25*bands,
-                      85 + 77*body + 50*glint + 77*eye + 38*core + 21*bands], -1)
-    aura = gaussian_filter(mask, 3.8)*.42
-    alpha = mask + (1-mask)*aura
-    rgb = (color*mask[...,None] + (aura*(1-mask))[...,None]*[25,147,151])/np.maximum(alpha[...,None],1e-8)
-    image = np.dstack((rgb,alpha*255)).clip(0,255).astype('uint8')
-    Image.fromarray(image).resize((32,64),Image.Resampling.LANCZOS).save(ASSETS/f'hadal_larva_{variant}.png')
+WORM_POSES = 8
+
+
+def worm_sprite(pose):
+    """Shade a ringed, blunt-ended tube along a contracting S-shaped spine."""
+    phase = tau * pose / WORM_POSES
+    y, x = np.mgrid[:160, :80] / 5
+    distance = np.full_like(x, np.inf)
+    along = np.zeros_like(x)
+    side = np.zeros_like(x)
+    for t in np.linspace(0, 1, 128):
+        wave = tau * .96 * t - phase
+        cx = 8 + 2.85*np.sin(wave)
+        cy = 16 + (t-.5)*(21.4 + 1.3*np.cos(phase))
+        dx, dy = x-cx, y-cy
+        d = np.hypot(dx, dy)
+        closer = d < distance
+        distance[closer] = d[closer]
+        along[closer] = t
+        side[closer] = dx[closer]
+    rings = tau*(5.8*along + .16*np.sin(tau*along-phase))
+    radius = 2.05 + .24*np.cos(rings) + .32*np.sin(tau*along-phase)
+    mask = np.clip((radius-distance)*5+.5, 0, 1)
+    dome = np.sqrt(np.maximum(0, 1-(distance/radius)**2))
+    ridge = (.5+.5*np.cos(rings))**2
+    highlight = np.exp(-((side/radius+.42)/.31)**2)
+    color = np.stack([28+45*dome+70*ridge+43*highlight,
+                      82+55*dome+62*ridge+35*highlight,
+                      85+54*dome+52*ridge+31*highlight], -1)
+    rgba = np.dstack((color, 255*mask)).clip(0,255).astype('uint8')
+    Image.fromarray(rgba).resize((32,64),Image.Resampling.LANCZOS).save(ASSETS/f'hadal_worm_{pose}.png')
+
+
+def crawling_worm(parent, index, width, height):
+    cycle = (2, 2.5, 3)[index % 3]
+    phase = f'floor(([SECOND_MILLISECOND] % {cycle}) * {WORM_POSES} / {cycle})'
+    condition = node(parent,'Condition')
+    expressions = node(condition,'Expressions')
+    for frame in range(WORM_POSES):
+        label = f'bend_{frame}'
+        node(expressions,'Expression',name=label).text = f'{phase} == {frame}'
+        choice = node(condition,'Compare',expression=label)
+        picture(choice,f'hadal_worm_{(frame + 3*index) % WORM_POSES}',0,0,width,height)
 
 
 def flight(slots, step, rng):
@@ -164,7 +185,7 @@ def school(active, name, angle, step, age, duration, length, count, spread, seed
         yaw = np.degrees(np.arctan2(velocity[:,0], 60+abs(velocity[:,1])*.35))
         yaw[[0,-1]]=0
         node(fish,'Transform',target='angle',value=coordinate_curve(yaw,phase)+f' + 13 * sin({beat})')
-        picture(fish,f'hadal_larva_{i%3}',0,0,w,h)
+        crawling_worm(fish,i,w,h)
 
 
 def scene():
@@ -214,6 +235,6 @@ def static_sprites():
 if __name__ == '__main__':
     dial()
     static_sprites()
-    for variant in range(3):
-        swimmer(variant)
+    for pose in range(WORM_POSES):
+        worm_sprite(pose)
     scene()
