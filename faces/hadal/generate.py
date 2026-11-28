@@ -62,7 +62,7 @@ def ambient(parent, value):
     node(parent, 'Variant', mode='AMBIENT', target='alpha', value=value)
 
 
-WORM_POSES = 8
+WORM_POSES = 16
 
 
 def worm_sprite(pose):
@@ -73,9 +73,9 @@ def worm_sprite(pose):
     along = np.zeros_like(x)
     side = np.zeros_like(x)
     for t in np.linspace(0, 1, 128):
-        wave = tau * .96 * t - phase
-        cx = 8 + 2.85*np.sin(wave)
-        cy = 16 + (t-.5)*(21.4 + 1.3*np.cos(phase))
+        wave = tau * 1.08 * t - phase
+        cx = 8 + 4.6*np.sin(wave) + .48*np.sin(2*wave + .6)
+        cy = 16 + (t-.5)*(21.0 + 2.7*np.cos(phase))
         dx, dy = x-cx, y-cy
         d = np.hypot(dx, dy)
         closer = d < distance
@@ -96,7 +96,7 @@ def worm_sprite(pose):
 
 
 def crawling_worm(parent, index, width, height):
-    cycle = (2, 2.5, 3)[index % 3]
+    cycle = (1.2, 1.5, 2)[index % 3]
     phase = f'floor(([SECOND_MILLISECOND] % {cycle}) * {WORM_POSES} / {cycle})'
     condition = node(parent,'Condition')
     expressions = node(condition,'Expressions')
@@ -165,7 +165,7 @@ def school(active, name, angle, step, age, duration, length, count, spread, seed
     picture(hand,'hadal_nucleus',225-size//2,225-length-size//2,size,size)
     lanes = np.where(np.arange(count)%2, 1, -1)
     distance = np.linspace(20,length-10,count)
-    lateral = lanes * (2 + spread*np.sin(np.pi*distance/length)) + rng.uniform(-1.8,1.8,count)
+    lateral = lanes * 1.2 + rng.uniform(-1.8,1.8,count)
     slots = np.column_stack((lateral,-distance))
     paths = flight(slots,step,rng)
     phase = f'clamp({age} / {duration}, 0, 1)'
@@ -177,14 +177,22 @@ def school(active, name, angle, step, age, duration, length, count, spread, seed
         beat = f'([SECOND_MILLISECOND] * {tau / int(rng.choice([2,3,4,5,6])):.8f} + {rng.uniform(0,tau):.4f})'
         parity = f'cos(({angle}) / {step} * 3.14159265 + {i})'
         excursion = f'sin(3.14159265 * {phase})'
+        # Opposite points on the same ellipse exchange sides twice per orbit.
+        # Stagger the orbit down the bearing so the crossing travels outward.
+        pair = i // 2
+        period = {'hour': 4, 'minute': 3, 'second': 2.5}[name]
+        orbit = f'([SECOND_MILLISECOND] * {tau/period:.8f} - {pair*0.86:.4f} + {(i%2)*np.pi:.6f})'
+        breadth = (spread + 3.5) * (.65 + .35*np.sin(np.pi*distance[i]/length))
+        weave = (f'{breadth:.3f} * sin({orbit})', f'6.5 * cos({orbit})')
+        node(fish,'Transform',target='alpha',value=f'219 + 36 * cos({orbit})')
         for axis,origin,idle in [(0,225-w/2,1.6),(1,225-h/2,.9)]:
             path = coordinate_curve(paths[:,i,axis]+origin,phase)
             variation = f' + 5 * {parity} * {excursion}' if axis==0 else ''
-            node(fish,'Transform',target=('x','y')[axis],value=f'{path} + {idle} * sin({beat}){variation}')
+            node(fish,'Transform',target=('x','y')[axis],value=f'{path} + {idle} * sin({beat}) + {weave[axis]}{variation}')
         velocity = np.gradient(paths[:,i,:],1/120,axis=0)
         yaw = np.degrees(np.arctan2(velocity[:,0], 60+abs(velocity[:,1])*.35))
         yaw[[0,-1]]=0
-        node(fish,'Transform',target='angle',value=coordinate_curve(yaw,phase)+f' + 13 * sin({beat})')
+        node(fish,'Transform',target='angle',value=coordinate_curve(yaw,phase)+f' + 17 * sin({beat}) + 24 * cos({orbit})')
         crawling_worm(fish,i,w,h)
 
 
