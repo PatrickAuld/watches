@@ -152,7 +152,7 @@ function showPlaceholder(message) {
 async function loadMetadata() {
   const panel = $('meta-panel');
   try {
-    const response = await fetch(`${root}faces/${slug}/face.yaml`);
+    const response = await fetch(`${root}faces/${slug}/face.yaml`, {cache: 'no-cache'});
     if (!response.ok) throw new Error('not found');
     panel.textContent = await response.text();
   } catch {

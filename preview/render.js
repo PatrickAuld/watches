@@ -5,7 +5,7 @@ export function escapeHtml(str) {
 }
 
 export async function loadCatalog(root) {
-  const response = await fetch(`${root}faces.json`);
+  const response = await fetch(`${root}faces.json`, {cache: 'no-cache'});
   if (!response.ok) throw new Error(`faces.json: ${response.status}`);
   return response.json();
 }
@@ -31,20 +31,21 @@ function readOptions(config, tag, labels) {
 // Fetch a face's XML, assets, editor labels and user configurations.
 export async function loadFace(root, entry) {
   const base = `${root}faces/${entry.slug}`;
-  const response = await fetch(`${base}/watchface.xml`);
+  const version = entry.revision ? `?v=${entry.revision}` : '';
+  const response = await fetch(`${base}/watchface.xml${version}`);
   if (!response.ok) throw new Error(`watchface.xml: ${response.status}`);
   const xml = await response.text();
 
   const assets = new Map();
   await Promise.all(Object.entries(entry.assets).map(async ([name, filename]) => {
-    const asset = await fetch(`${base}/assets/${filename}`);
+    const asset = await fetch(`${base}/assets/${filename}${version}`);
     if (!asset.ok) throw new Error(`Missing asset ${filename}: ${asset.status}`);
     assets.set(name, await asset.arrayBuffer());
   }));
 
   const labels = new Map();
   if (entry.strings) {
-    const strings = await fetch(`${base}/strings.xml`);
+    const strings = await fetch(`${base}/strings.xml${version}`);
     if (strings.ok) {
       for (const el of parseXml(await strings.text()).querySelectorAll('string[name]')) {
         labels.set(el.getAttribute('name'), el.textContent);

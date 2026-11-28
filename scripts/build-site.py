@@ -6,6 +6,7 @@ faces/<slug>/, generated from preview/templates/.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -137,7 +138,7 @@ def pager_link(face, rel, label):
     return f'<a rel="{rel}" href="../{face["slug"]}/" title="{html.escape(face["meta"]["name"])}">{label}</a>'
 
 
-def face_page(face, base_url, prev_face=None, next_face=None):
+def face_page(face, base_url, script_version, prev_face=None, next_face=None):
     url = f"{base_url}faces/{face['slug']}/"
     og_image = ""
     if face["previews"]:
@@ -145,7 +146,7 @@ def face_page(face, base_url, prev_face=None, next_face=None):
         chosen = next((n for n in ("day.png", "default.png") if n in names), names[0])
         og_image = f'    <meta property="og:image" content="{html.escape(url)}previews/{html.escape(chosen)}" />'
     return render("face.html", name=html.escape(face["meta"]["name"]), slug=face["slug"],
-                  badge=status_badge(face), description=html.escape(summary(face)),
+                  script_version=script_version, badge=status_badge(face), description=html.escape(summary(face)),
                   url=html.escape(url), og_image=og_image,
                   pager=pager_link(prev_face, "prev", "&lsaquo; Prev") + pager_link(next_face, "next", "Next &rsaquo;"))
 
@@ -184,6 +185,16 @@ def main():
     if output.exists():
         shutil.rmtree(output)
     shutil.copytree(PREVIEW, output, ignore=shutil.ignore_patterns("templates"))
+    # Fingerprint the shared imports before fingerprinting each entry module.
+    versions = {}
+    for filename in ("gallery.js", "preview.js"):
+        entry = output / filename
+        source = entry.read_text()
+        for module in ("render.js", "vendor/wff-web.js"):
+            version = hashlib.sha256((output / module).read_bytes()).hexdigest()[:16]
+            source = source.replace(f"'./{module}'", f"'./{module}?v={version}'")
+        entry.write_text(source)
+        versions[filename] = hashlib.sha256(entry.read_bytes()).hexdigest()[:16]
     catalog = []
     for index, face in enumerate(faces):
         directory, slug = face["dir"], face["slug"]
@@ -202,15 +213,21 @@ def main():
             shutil.copy2(preview, target / "previews" / preview.name)
         prev_face = faces[index - 1] if index > 0 else None
         next_face = faces[index + 1] if index + 1 < len(faces) else None
-        (target / "index.html").write_text(face_page(face, base_url, prev_face, next_face))
+        (target / "index.html").write_text(face_page(face, base_url, versions["preview.js"], prev_face, next_face))
+        revision = hashlib.sha256()
+        resources = [target / "face.yaml", target / "watchface.xml", target / "strings.xml",
+                     *sorted(face["assets"].values())]
+        for path in resources:
+            if path.is_file():
+                revision.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
         catalog.append({"slug": slug, "name": face["meta"]["name"], "status": face["meta"]["status"],
-                        "xml": face["xml"], "description": summary(face),
+                        "revision": revision.hexdigest()[:16], "xml": face["xml"], "description": summary(face),
                         "added": datetime.fromtimestamp(face["added"], timezone.utc).strftime("%Y-%m-%d") if face["added"] else None,
                         "strings": (directory / "strings.xml").exists(),
                         "assets": {name: asset.name for name, asset in face["assets"].items()}})
     (output / "faces.json").write_text(json.dumps(catalog, indent=2) + "\n")
     cards = "\n".join(gallery_card(face) for face in faces)
-    (output / "index.html").write_text(render("index.html", cards=cards, base_url=html.escape(base_url)))
+    (output / "index.html").write_text(render("index.html", cards=cards, script_version=versions["gallery.js"], base_url=html.escape(base_url)))
     print(f"Built {len(faces)} face pages at {output}")
 
 
