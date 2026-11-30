@@ -6553,78 +6553,14 @@
           </Line>
         </PartDraw>
       </Group>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 1), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_01" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 2), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_02" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 3), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_03" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 4), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_04" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 5), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_05" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 6), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_06" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 7), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_07" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 8), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_08" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 9), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_09" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 10), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_10" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 11), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_11" />
-      </PartImage>
-    </Group>
-    <Group x="0" y="0" width="450" height="450">
-      <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_1_12] - 12), 0, 1)" />
-      <PartImage x="203" y="203" width="44" height="44">
-        <Image resource="hour_12" />
-      </PartImage>
+      <Group x="0" y="0" width="450" height="450">
+        <Transform target="angle" value="([HOUR_0_23] % 12) * 30 + [MINUTE] / 2" />
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Line startX="225.00" startY="80.00" endX="225.00" endY="66.00">
+            <Stroke color="#d1b48d" thickness="5" />
+          </Line>
+        </PartDraw>
+      </Group>
     </Group>
   </Scene>
 </WatchFace>

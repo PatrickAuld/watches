@@ -63,7 +63,7 @@ def dial():
             x,y = point(204.5,a)
             parts.append(f'<text x="{x}" y="{y+4.3}" text-anchor="middle" fill="#f5d3a1" font-family="DejaVu Serif" font-size="12">{minute:02}</text>')
     for a in range(0,360,30):
-        parts.append(f'<polyline points="{coords([point(22,a),point(192,a)])}" stroke="#719898" stroke-width=".85"/>')
+        parts.append(f'<polyline points="{coords([point(2.3,a),point(192,a)])}" stroke="#719898" stroke-width=".85"/>')
         x,y = point(191,a)
         parts.append(f'<circle cx="{x}" cy="{y}" r="1.65" fill="#e9c98e"/>')
     for loop in range(12):
@@ -74,7 +74,6 @@ def dial():
         x,y = silk((i*7%12)*360+angle)
         r = .8 + (i*3%7)*.23
         parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#203e41" stroke="#99bfb7" stroke-width=".5"/><circle cx="{x-r*.28}" cy="{y-r*.35}" r="{r*.39}" fill="#e2efe0"/>')
-    parts.append('<circle cx="225" cy="225" r="22" fill="#06181b" stroke="url(#metal)" stroke-width="2"/><circle cx="225" cy="225" r="18.8" fill="none" stroke="#605849" stroke-width=".55"/>')
     plate('enamel',450,''.join(parts))
 
 
@@ -150,12 +149,10 @@ def build():
     transform(marker,'angle','[MINUTE] * 6')
     mark = add(marker,'PartDraw',**FULL)
     line(mark,point(179,0),point(194,0),'#c8d6c6',3)
-    for hour in range(1,13):
-        name = f'hour_{hour:02}'
-        plate(name,44,f'<text x="22" y="30" text-anchor="middle" font-family="DejaVu Serif" font-size="24" fill="#f1d6ab">{hour}</text>')
-        numeral = add(scene,'Group',**FULL)
-        transform(numeral,'alpha',f'255 * clamp(1 - abs([HOUR_1_12] - {hour}), 0, 1)')
-        image(numeral,name,x=203,y=203,width=44,height=44)
+    hour = add(ambient,'Group',**FULL)
+    transform(hour,'angle','([HOUR_0_23] % 12) * 30 + [MINUTE] / 2')
+    hour_mark = add(hour,'PartDraw',**FULL)
+    line(hour_mark,point(145,0),point(159,0),'#d1b48d',5)
     ET.indent(root)
     (ROOT/'watchface.xml').write_text(ET.tostring(root,encoding='unicode')+'\n')
 
