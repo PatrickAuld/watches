@@ -1,0 +1,20 @@
+id: arachne-nocturne
+name: Arachne Nocturne
+status: draft
+platformTarget: pixel-watch
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+wff:
+  version: 4
+  xmlOnly: true
+features:
+  ambient: true
+  complications: []
+style:
+  family: woven-silk
+  background: "#071c22"
+  accent: "#f1d6ab"
+description: >
+  An opal orb-weaver spins a twelve-hour clock across a petrol-green enamel dial. Each completed turn is an hour. Follow her angle to the engraved minute track, or read the hour in the central collet.
