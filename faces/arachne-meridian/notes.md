@@ -53,3 +53,15 @@ v1 was locally rendered and verified 2026-11-30 at 00:00, 06:15,
 rounds caught two things now recorded in the workspace AGENTS.md:
 WFF Line elements need startX/startY/endX/endY attributes, and a
 spoke fade formula can wrap the day boundary.)
+
+## v3 — 12 hours, and a real web (Nov 30)
+
+Patrick: "24 is too much. Make it 12 hours, and webs aren't actually
+perfect spirals. Make it web-like." So the cycle is now a standard
+12 hours (12 spokes, 12 loops), and the geometry went organic: each
+spiral span sags between its spokes (a sine droop scaled by radius,
+so long outer spans sag more), the twelve loop pitches are uneven
+(weights normalised to still span rim to hub), the spokes sit a
+degree or so off true with slightly varied lengths, and the thread
+carries a small deterministic wobble. The timekeeping stays exact —
+only the silk is imperfect.

@@ -1,34 +1,39 @@
 #!/usr/bin/env python3
 """Authoring helper for faces/arachne-meridian/watchface.xml.
 
-Arachne Meridian is a spider's orb web built as a 24-hour clock. The
-frame is a regular instrument: 24 radial spokes, one per hour --
-midnight at the top, 06:00 at the right, noon at the bottom, 18:00 at
-the left, the four cardinal spokes stronger -- quartered by four
-concentric rings. The frame exists all day as ghost silk, dew on the
-spokes. The spider starts at midnight on the outer rim and spends the
-day spiralling inward: one full loop per hour, 24 loops rim to hub,
-laying a bright spiral thread as she goes. The woven spiral is the
-day made visible -- a few golden turns near the rim in the morning,
-a full 24-loop web by night. Her angle within the current loop is the
-minutes (one revolution per hour, like a minute hand); the loops she
-has completed are the hours; her shrinking radius is the day's
-progress at a glance. At midnight she reaches the hub, the web
-dissolves, and she begins again at the rim.
+Arachne Meridian is a spider's orb web that tells the time on a
+standard 12-hour dial. The frame is 12 radial spokes, one per hour,
+midnight/noon at the top -- but it is a web, not a chart: the spokes
+sit a degree or so off true, their lengths vary, and the capture
+spiral the spider lays is no perfect Archimedean curve. Real orb
+webs sag: each span of spiral thread droops between the two spokes
+it hangs from, the spacing between turns is uneven, and the whole
+thing wobbles a little. So does this one.
+
+The spider starts at the top of the cycle on the outer rim and
+spirals inward, one full loop per hour, 12 loops rim to hub, laying
+bright thread as she goes. The loops she has completed are the
+hours; her angle within the current loop is the minutes (one
+revolution per hour, like a minute hand); her shrinking radius is
+the cycle's progress at a glance. At the cycle's end she reaches
+the hub, the web dissolves, and she begins again at the rim. The
+frame exists throughout as ghost silk, dew on the spokes, with the
+full spiral plan dotted faintly underneath.
 
 WFF v4 evaluates angle and alpha transforms but not expressions in
-x/y attributes (probed 2026-11-27), so all geometry is computed here
-as absolute coordinates and time enters only through transforms,
-keyed to the swept angle
+x/y attributes (probed 2026-11-27), so all geometry -- sag, pitch
+irregularity and jitter included -- is computed here as absolute
+coordinates, and time enters only through transforms, keyed to the
+swept angle
 
-    PHI = [HOUR_0_23] * 360 + [MINUTE_SECOND] * 6    (degrees, 0..8640)
+    PHI = ([HOUR_0_23] % 12) * 360 + [MINUTE_SECOND] * 6   (0..4320)
 
-The spiral is 1440 chord segments, one per 6 degrees of sweep, each
+The spiral is 864 chord segments, one per 5 degrees of sweep, each
 gated by a clamp() alpha transform on PHI (the Perihelion tail
 idiom). The spider's radius cannot be an expression, so she exists
-24 times -- one copy per loop, parked at that loop's mid radius in a
-single group rotated by the minute angle -- and an alpha step on PHI
-shows only the current loop's copy. The face is asset-free.
+12 times -- one copy per loop, parked at that loop's mid radius in
+a single group rotated by the minute angle -- and an alpha step on
+PHI shows only the current loop's copy. The face is asset-free.
 
     python3 faces/arachne-meridian/generate_xml.py
 """
@@ -42,11 +47,11 @@ OUT = Path(__file__).with_name("watchface.xml")
 BG = "#060A1C"
 CENTRE = 225
 R_OUT = 196                      # outer rim; the spider starts here
-R_HUB = 24                       # hub radius; she ends here at midnight
-SWEEP = 8640                     # total swept degrees in a day (24 * 360)
-STEP = 6                         # degrees of sweep per spiral segment
+R_HUB = 24                       # hub radius; she ends here
+SWEEP = 4320                     # swept degrees in 12 hours (12 * 360)
+STEP = 5                         # degrees of sweep per spiral segment
 FADE = 24                        # sweep degrees over which silk fades in
-PHI = "([HOUR_0_23] * 360 + [MINUTE_SECOND] * 6)"
+PHI = "(([HOUR_0_23] % 12) * 360 + [MINUTE_SECOND] * 6)"
 
 GOLD = (232, 217, 160)
 GOLD_BRIGHT = (246, 232, 186)
@@ -62,18 +67,59 @@ def argb(alpha: int, rgb: tuple[int, int, int]) -> str:
     return f"#{alpha:02X}{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}"
 
 
+def hash01(n: float) -> float:
+    """Deterministic pseudo-random in [0, 1)."""
+    x = math.sin(n * 127.1) * 43758.5453
+    return x - math.floor(x)
+
+
 def pt(radius: float, deg: float) -> tuple[float, float]:
     """Point at angle deg (clockwise from top) on a circle."""
     a = math.radians(deg)
     return CENTRE + radius * math.sin(a), CENTRE - radius * math.cos(a)
 
 
+# ------------------------------------------------------- web geometry
+# Twelve spokes, each a degree or so off its true hour angle and a
+# few units off a common length -- a web, not a chart.
+SPOKES = []
+for _k in range(12):
+    _ang = 30 * _k + (hash01(_k * 3.7 + 1.0) - 0.5) * 2.4
+    _len = R_OUT - 6 + hash01(_k * 9.1 + 4.0) * 10
+    SPOKES.append((_ang, _len))
+
+# Uneven loop pitch: twelve weights, normalised so the loops still
+# span rim to hub exactly.
+_w = [1 + 0.38 * math.sin(L * 2.7 + 1.3) + 0.22 * math.sin(L * 5.1)
+      for L in range(12)]
+_s = sum(_w)
+PITCH = [(R_OUT - R_HUB) * wi / _s for wi in _w]
+LOOP_R = [R_OUT]
+for _p in PITCH:
+    LOOP_R.append(LOOP_R[-1] - _p)
+
+
 def radius_at(phi: float) -> float:
-    return R_OUT - (R_OUT - R_HUB) * phi / SWEEP
+    """The clean spiral radius at swept angle phi (no sag/jitter)."""
+    loop = min(int(phi // 360), 11)
+    frac = (phi - 360 * loop) / 360
+    return LOOP_R[loop] - PITCH[loop] * frac
 
 
 def spiral_pt(phi: float) -> tuple[float, float]:
-    return pt(radius_at(phi), phi % 360)
+    """A point on the real web: clean radius, minus the sag of the
+    span it hangs in, plus a whisper of wobble. The sag peaks
+    mid-span between spokes and scales with radius -- long outer
+    spans droop more than short inner ones."""
+    theta = phi % 360
+    sector = int(theta // 30)
+    frac_s = (theta - 30 * sector) / 30
+    r = radius_at(phi)
+    sag = 0.028 * r * math.sin(math.pi * frac_s)
+    sag *= 0.85 + 0.3 * hash01((phi // 30) * 7.3 + 2.0)
+    r -= sag
+    r += 1.1 * math.sin(phi * 0.9) * math.sin(phi * 0.13 + 2.0)
+    return pt(r, theta)
 
 
 def ellipse(cx, cy, r, color):
@@ -135,31 +181,28 @@ def washes():
 # ------------------------------------------------------------- the web
 
 def ghost_frame():
-    """The frame she lays at midnight, present all day in ghost silk:
-    24 spokes (each a soft under-stroke plus a fine core, so the silk
-    has body), four rings at the 6-hour spiral bands, the rim, and the
-    full 24-loop spiral plan dotted faintly underneath everything."""
+    """The frame she lays at the cycle's start, present throughout
+    in ghost silk: the full spiral plan dotted faintly underneath,
+    rings at the 3/6/9-hour spiral radii, and the twelve spokes,
+    each a soft under-stroke plus a fine core so the silk has body."""
     parts = [
         '    <Group x="0" y="0" width="450" height="450" name="ghost-frame">',
         '      <Variant mode="AMBIENT" target="alpha" value="120" />',
         '      <PartDraw x="0" y="0" width="450" height="450">']
-    # the spiral plan: dots every 12 degrees of sweep
     for j in range(0, SWEEP, 12):
         x, y = spiral_pt(j)
         parts.append(ellipse(x, y, 0.9, argb(26, GOLD)))
-    # rings at the 6/12/18-hour spiral radii, plus the rim
-    for r in (radius_at(2160), radius_at(4320), radius_at(6480), R_OUT):
+    for r in (LOOP_R[3], LOOP_R[6], LOOP_R[9], R_OUT):
         parts.append(
             f'        <Ellipse x="{f(CENTRE - r)}" y="{f(CENTRE - r)}" width="{f(2 * r)}" height="{f(2 * r)}">'
             f'<Stroke color="{argb(44, GOLD)}" thickness="1.6" /></Ellipse>')
     parts.append(
         f'        <Ellipse x="{CENTRE - 206}" y="{CENTRE - 206}" width="412" height="412">'
         f'<Stroke color="{argb(30, GOLD)}" thickness="1.2" /></Ellipse>')
-    # spokes: soft body + bright core
-    for k in range(24):
-        x1, y1 = pt(20, 15 * k)
-        x2, y2 = pt(R_OUT, 15 * k)
-        cardinal = k % 6 == 0
+    for k, (ang, ln) in enumerate(SPOKES):
+        x1, y1 = pt(20, ang)
+        x2, y2 = pt(ln, ang)
+        cardinal = k % 3 == 0
         parts.append(line(x1, y1, x2, y2, argb(30, GOLD), 4.6 if cardinal else 3.4))
         parts.append(line(x1, y1, x2, y2, argb(74 if cardinal else 58, GOLD),
                           1.7 if cardinal else 1.2))
@@ -168,10 +211,11 @@ def ghost_frame():
 
 
 def woven_spiral():
-    """The day's work: 1440 chord segments of Archimedean spiral,
-    each gated by an alpha transform on the swept angle. A segment is
-    half-lit the moment she reaches it and full 12 degrees behind
-    her, so the front glows softly where she works."""
+    """The cycle's work: 864 chord segments of sagging, uneven
+    spiral, each gated by an alpha transform on the swept angle. A
+    segment is half-lit the moment she reaches it and full 12
+    degrees behind her, so the front glows softly where she works.
+    Older loops are deeper gold; the newest thread is brightest."""
     parts = ['    <Group x="0" y="0" width="450" height="450" name="woven-spiral">',
              '      <Variant mode="AMBIENT" target="alpha" value="0" />']
     for j in range(0, SWEEP, STEP):
@@ -216,9 +260,8 @@ def dew():
         '    <Group x="0" y="0" width="450" height="450" name="dew-frame">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
         '      <PartDraw x="0" y="0" width="450" height="450">']
-    drops = [(0, 84), (0, 150), (45, 118), (90, 66), (90, 172), (135, 128),
-             (150, 88), (180, 156), (210, 104), (225, 66), (270, 138),
-             (300, 92), (315, 168), (30, 176), (60, 140), (255, 178)]
+    drops = [(0, 84), (2, 150), (88, 66), (91, 172), (179, 156), (268, 138),
+             (32, 176), (118, 96), (207, 118), (331, 104), (148, 168), (297, 158)]
     for deg, r in drops:
         x, y = pt(r, deg)
         parts.append(ellipse(x, y, 2.3, argb(120, (206, 230, 248))))
@@ -226,7 +269,7 @@ def dew():
     parts += ['      </PartDraw>', '    </Group>']
     parts.append('    <Group x="0" y="0" width="450" height="450" name="dew-spiral">')
     parts.append('      <Variant mode="AMBIENT" target="alpha" value="0" />')
-    for phi in (300, 900, 1500, 2100, 2900, 3600, 4300, 5100, 5800, 6500, 7200, 7900):
+    for phi in (200, 700, 1200, 1800, 2400, 3000, 3500, 4000):
         vis = f"(clamp(({PHI} - {phi}) / 12, 0, 1) * 255)"
         x, y = spiral_pt(phi)
         parts += [
@@ -242,29 +285,27 @@ def dew():
 # -------------------------------------------------------------- spider
 
 def spider_copy(h: int) -> str:
-    """One spider, parked at loop h's mid radius, facing her direction
-    of travel (+x in group space; the group rotates by the minute
-    angle). Visible only while the swept angle is inside her loop:
-    an alpha step on PHI, crossfading in under a degree of sweep.
-    Dark body on a soft gold halo -- a silhouette in moonlight."""
+    """One spider, parked at loop h's mid radius, facing her
+    direction of travel (+x in group space; the group rotates by
+    the minute angle). Visible only while the swept angle is inside
+    her loop: an alpha step on PHI. Dark body on a soft gold halo --
+    a silhouette in moonlight."""
     lo, hi = 360 * h, 360 * (h + 1)
     vis = (f"(clamp(({PHI} - {lo} + 1) / 1, 0, 1) * "
            f"clamp(({hi} - {PHI}) / 1, 0, 1) * 255)")
-    cx, cy = CENTRE, CENTRE - radius_at(lo + 180)
+    cx, cy = CENTRE, CENTRE - radius_at(lo + 180) + 2.5
     parts = [
         '      <PartDraw x="0" y="0" width="450" height="450">',
         f'        <Transform target="alpha" value="{vis}" />']
     parts += layered_disc(cx, cy, 24, 6,
                           lambda t: 0.34 * (1 - t) ** 1.8,
                           (150, 128, 74), (232, 217, 160), jitter=0.3)
-    # legs: four per side, fanned forward and back
     for s in (-1, 1):
         for (ax, ay, tx, ty) in [(2, 1.5, 17, 15), (3, 1.0, 20, 5),
                                  (-2, 1.5, -9, 17), (-3, 1.0, -17, 7)]:
             parts.append('        ' + line(cx + ax, cy + s * ay,
                                            cx + tx, cy + s * ty,
                                            argb(245, SPIDER_DARK), 2.1).strip())
-    # abdomen behind, thorax ahead, a gold glint on her back
     parts.append('        ' + ellipse(cx - 10, cy, 9.6, argb(250, (30, 21, 26))).strip())
     parts.append('        ' + ellipse(cx - 11, cy + 2.0, 6.0, argb(150, (74, 54, 44))).strip())
     parts.append('        ' + ellipse(cx - 10, cy - 3.6, 2.0, argb(210, GOLD_BRIGHT)).strip())
@@ -275,14 +316,14 @@ def spider_copy(h: int) -> str:
 
 
 def spiders():
-    """All 24 spiders in one group rotated by the minute angle
+    """All 12 spiders in one group rotated by the minute angle
     ([MINUTE_SECOND] * 6 -- one revolution per hour). Only the
     current loop's copy is lit."""
     parts = [
         '    <Group x="0" y="0" width="450" height="450" name="spider">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
         '      <Transform target="angle" value="([MINUTE_SECOND] * 6)" />']
-    parts += [spider_copy(h) for h in range(24)]
+    parts += [spider_copy(h) for h in range(12)]
     parts += ['    </Group>']
     return "\n".join(parts)
 
@@ -294,11 +335,11 @@ def ambient_front():
         '    <Group x="0" y="0" width="450" height="450" name="ambient-front" alpha="0">',
         '      <Variant mode="AMBIENT" target="alpha" value="160" />',
         '      <Transform target="angle" value="([MINUTE_SECOND] * 6)" />']
-    for h in range(24):
+    for h in range(12):
         lo, hi = 360 * h, 360 * (h + 1)
         vis = (f"(clamp(({PHI} - {lo} + 1) / 1, 0, 1) * "
                f"clamp(({hi} - {PHI}) / 1, 0, 1) * 255)")
-        cy = CENTRE - radius_at(lo + 180)
+        cy = CENTRE - radius_at(lo + 180) + 2.5
         parts += [
             '      <PartDraw x="0" y="0" width="450" height="450">',
             f'        <Transform target="alpha" value="{vis}" />',
@@ -316,7 +357,7 @@ def build() -> str:
         '<!-- Generated by faces/arachne-meridian/generate_xml.py. Edit the generator, then regenerate. -->',
         '<WatchFace width="450" height="450" clipShape="CIRCLE">',
         '  <Metadata key="CLOCK_TYPE" value="ANALOG" />',
-        '  <Metadata key="PREVIEW_TIME" value="17:42:00" />',
+        '  <Metadata key="PREVIEW_TIME" value="10:09:00" />',
         f'  <Scene backgroundColor="{BG}">',
         washes(),
         ghost_frame(),
