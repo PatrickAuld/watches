@@ -209,9 +209,8 @@ def image(parent, resource, x, y, w_, h, **attrs):
 
 
 def sprite(parent, name, resource, x, y, w_, h, x_expr=None, y_expr=None, alpha_expr=None):
-    """A moving image. Transforms live on a wrapping Group, never on the
-    PartImage: Group transforms are proven on the watch, and wff-web ignores
-    PartImage transforms entirely."""
+    """A moving image with transforms on a wrapping Group, as proven on the
+    watch."""
     g = group(parent, name, x, y, w_, h)
     if x_expr:
         transform(g, "x", x_expr)

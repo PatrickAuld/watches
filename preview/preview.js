@@ -1,4 +1,4 @@
-import { renderWatchFaceFrame } from './vendor/wff-web.js';
+import { renderWatchFaceFrame } from './render-frame.js';
 import { escapeHtml, loadCatalog, loadFace, prepare } from './render.js';
 
 const root = document.body.dataset.root;

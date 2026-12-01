@@ -57,8 +57,7 @@ through the set and land on the current time.
 - Memory: 42 × 450² × 4 B ≈ 34 MB active (limit 100 MB). The ambient
   calculator skips the group (ambient alpha 0).
 - `previews/wake-*.png` composite frames 0, 12 and 30 over the settled
-  10:08 render; wff-web ignores `PartAnimatedImage`, so the site shows the
-  settled face.
+  10:08 render; the live site preview now renders `PartAnimatedImage`.
 
 ## Board reset (October 2026)
 
@@ -120,6 +119,6 @@ official WFF v4 XSD. Regenerate with `python3 faces/split-flap/generate_xml.py`.
 
 ## Preview caveat
 
-wff-web 0.1.1 has no `MILLISECOND`, so the site shows every cell settled.
-`previews/flip-*.png` were rendered by wff-web with `[MILLISECOND]` replaced
-by a constant at 12:59 → 1:00, to show the ripple.
+wff-web 0.2.0 supplies `MILLISECOND` and renders the live animation in the
+site preview. `previews/flip-*.png` remain static frames rendered with
+`[MILLISECOND]` replaced by a constant at 12:59 → 1:00, to show the ripple.

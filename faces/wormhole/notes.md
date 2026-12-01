@@ -106,8 +106,7 @@ palettes from it. Edit the generators, then rerun both.
   with transformed endpoints.
 - Every moving sprite is a `PartImage` inside a `Group` that carries the
   transforms. Group transforms are what the promoted faces already run on
-  the watch, and the vendored wff-web ignores transforms on `PartImage`
-  (the first renders showed every worm frozen at T = 0 because of this).
+  the watch; the first preview renderer did not apply transforms on `PartImage`.
   wff-web also treats a scale of exactly 0 as unset, so the collapsing
   void never goes below 0.02. A `ListOption` may hold only one child.
 - Layout attributes are integers and the XML validates against the official

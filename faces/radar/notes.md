@@ -44,12 +44,10 @@ Regenerate the XML and all four assets with `python3 faces/radar/generate_xml.py
 
 ## Preview renderer
 
-wff-web 0.1.1 on npm does not supply `SECONDS_SINCE_EPOCH`, `MILLISECOND`,
-`SECOND_MILLISECOND`, `MINUTE_SECOND` or `MINUTES_SINCE_EPOCH`. Unknown sources
-read as 0, so the first site preview froze the arm at 12 and showed meaningless
-echoes (Radial Moiré's plates were frozen the same way). The site now imports
-`preview/vendor/wff-web.js`, which is 0.1.1 with those sources added. Turn on
-**Animate** to see the sweep. Drop the vendored copy once wff-web publishes them.
+wff-web 0.2.0 supplies `SECONDS_SINCE_EPOCH`, `MILLISECOND`,
+`SECOND_MILLISECOND`, `MINUTE_SECOND` and `MINUTES_SINCE_EPOCH`. The earlier
+0.1.1 preview lacked these sources, freezing the arm at 12 and showing
+meaningless echoes. The current site preview animates the sweep.
 
 October 2026 revision, after Patrick's review of the frozen demo: removed the
 trail of older second echoes, which read as several second hands, and shortened

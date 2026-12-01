@@ -85,8 +85,7 @@ Validates against the official WFF v4 XSD. It uses three things no promoted face
 2. `Transform target="alpha"` on `Group` (lettering, digit selection, numeral
    fades, star twinkle, halo). Sundial II suspected Group alpha fades. If they
    fail, all chapter titles and digits will overlap. The fallback is moving
-   alpha onto each `PartImage` (wff-web 0.1.1 ignores PartImage transforms,
-   which is why the preview needs Groups).
+   alpha onto each `PartImage`.
 3. `[DAY_OF_WEEK]` is new here too. If the watch numbers days differently
    from wff-web (Sunday = 1), weekends will show the wrong chapters.
 4. Size: ~475 KB (was ~350 KB before weekends) of XML with ~750 transforms, most updating each second
@@ -96,10 +95,10 @@ Validates against the official WFF v4 XSD. It uses three things no promoted face
 
 ## Preview caveat
 
-wff-web 0.1.1 has no `MILLISECOND`, so rosettes, beads and twinkles are frozen
-in the site preview. `preview.png` (picker) and `previews/` were rendered from
-the canonical XML by wff-web 0.1.1 on 2026-10-06; `previews/weekend.png` on
-2026-10-10.
+wff-web 0.2.0 supplies `MILLISECOND`, so the live site preview animates the
+rosettes, beads and twinkles. `preview.png` (picker) and `previews/` remain
+static renders of the canonical XML from 2026-10-06; `previews/weekend.png`
+was rendered on 2026-10-10.
 
 Regenerate everything with `python3 faces/book-of-hours/generate_xml.py`
 (needs numpy and Pillow; fonts are Cinzel / Cinzel Decorative, SIL OFL, in

@@ -187,10 +187,16 @@ def main():
     shutil.copytree(PREVIEW, output, ignore=shutil.ignore_patterns("templates"))
     # Fingerprint the shared imports before fingerprinting each entry module.
     versions = {}
+    vendor = output / "vendor/wff-web.js"
+    vendor_version = hashlib.sha256(vendor.read_bytes()).hexdigest()[:16]
+    frame = output / "render-frame.js"
+    frame_source = frame.read_text().replace(
+        "'./vendor/wff-web.js'", f"'./vendor/wff-web.js?v={vendor_version}'")
+    frame.write_text(frame_source)
     for filename in ("gallery.js", "preview.js"):
         entry = output / filename
         source = entry.read_text()
-        for module in ("render.js", "vendor/wff-web.js"):
+        for module in ("render.js", "render-frame.js"):
             version = hashlib.sha256((output / module).read_bytes()).hexdigest()[:16]
             source = source.replace(f"'./{module}'", f"'./{module}?v={version}'")
         entry.write_text(source)

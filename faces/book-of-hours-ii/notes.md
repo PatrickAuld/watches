@@ -75,7 +75,7 @@ The XML validates against the WFF v4 XSD.
 
 ## Preview caveat
 
-wff-web 0.1.1 has no `MILLISECOND`, so the rosettes, beads and twinkles are
-frozen in the site preview. `previews/` and `preview.png` were rendered from
-the canonical XML (`previews/weekend.png` on 2026-10-10). Regenerate everything with
+wff-web 0.2.0 supplies `MILLISECOND`, so the live site preview animates the
+rosettes, beads and twinkles. `previews/` and `preview.png` remain static
+renders of the canonical XML (`previews/weekend.png` on 2026-10-10). Regenerate everything with
 `python3 faces/book-of-hours-ii/generate_xml.py`.
