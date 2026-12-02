@@ -70,14 +70,19 @@ class MainViewModel : ViewModel() {
     var isActive by mutableStateOf(false)
         private set
 
+    var watchReachable by mutableStateOf<Boolean?>(null)
+        private set
+
     private var allBuilds: List<AvailableBuild> = emptyList()
 
     fun loadFaces(repo: WatchFaceRepository, transfer: WatchTransfer) {
         viewModelScope.launch {
+            if (isLoading) return@launch
             isLoading = true
+            errorMessage = null
+            runCatching { refreshInstalled(transfer) }
             try {
                 allBuilds = repo.getAvailableBuilds()
-                runCatching { refreshInstalled(transfer) }
                 faces = allBuilds
                     .groupBy { it.slug }
                     .map { (slug, slugBuilds) ->
@@ -101,7 +106,9 @@ class MainViewModel : ViewModel() {
     }
 
     private suspend fun refreshInstalled(transfer: WatchTransfer) {
-        val node = transfer.findWatchCompanion() ?: run {
+        val node = transfer.findWatchCompanion()
+        watchReachable = node != null
+        if (node == null) {
             installed = emptyMap()
             return
         }
@@ -129,11 +136,6 @@ class MainViewModel : ViewModel() {
     fun startInstall(build: AvailableBuild, repo: WatchFaceRepository, transfer: WatchTransfer, cacheDir: File) {
         viewModelScope.launch {
             try {
-                // Download
-                installPhase = InstallPhase.DOWNLOADING
-                val apkFile = repo.downloadApk(build, cacheDir)
-
-                // Find watch
                 val nodeId = transfer.findWatchCompanion()
                 if (nodeId == null) {
                     installPhase = InstallPhase.ERROR
@@ -141,10 +143,14 @@ class MainViewModel : ViewModel() {
                     return@launch
                 }
 
-                // Transfer
+                val apkFile = repo.downloadApk(build, cacheDir)
                 installPhase = InstallPhase.TRANSFERRING
-                val result = transfer.install(nodeId, apkFile, build.packageName, build.sha256, build.validationToken) {
-                    installPhase = InstallPhase.INSTALLING
+                val result = try {
+                    transfer.install(nodeId, apkFile, build.packageName, build.sha256, build.validationToken) {
+                        installPhase = InstallPhase.INSTALLING
+                    }
+                } finally {
+                    apkFile.delete()
                 }
                 require(result.getInt("versionCode") == build.versionCode) { "Watch installed a different version" }
                 isActive = result.getBoolean("isActive")
@@ -188,6 +194,7 @@ fun MainApp(context: android.content.Context, viewModel: MainViewModel = viewMod
     var autoUpdates by remember { mutableStateOf(AutoUpdates.enabled(context)) }
 
     LaunchedEffect(Unit) {
+        AutoUpdates.initialize(context)
         viewModel.loadFaces(repo, transfer)
     }
 
@@ -200,6 +207,9 @@ fun MainApp(context: android.content.Context, viewModel: MainViewModel = viewMod
             } else {
                 FaceListScreen(
                     faces = viewModel.faces,
+                    watchReachable = viewModel.watchReachable,
+                    catalogError = viewModel.errorMessage,
+                    onRefresh = { viewModel.loadFaces(repo, transfer) },
                     autoUpdates = autoUpdates,
                     onAutoUpdatesChange = { enabled ->
                         AutoUpdates.setEnabled(context, enabled)

@@ -52,7 +52,7 @@ class GitHubArtifactSource(
 
     suspend fun downloadApk(build: AvailableBuild, targetDir: File): File = withContext(Dispatchers.IO) {
         targetDir.mkdirs()
-        val targetFile = File(targetDir, "${build.slug}-${build.versionCode}.apk")
+        val targetFile = File.createTempFile("face-", ".apk", targetDir)
         try {
             openConnection(build.apkDownloadUrl).inputStream.use { input ->
                 targetFile.outputStream().use { output -> input.copyTo(output) }

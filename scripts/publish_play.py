@@ -53,11 +53,11 @@ def publish(args):
     token = os.environ.get("PLAY_ACCESS_TOKEN")
     if not token:
         raise ValueError("PLAY_ACCESS_TOKEN is required")
-    bundle = Path(args.bundle)
-    if not bundle.is_file() or bundle.stat().st_size == 0:
-        raise ValueError(f"A non-empty app bundle is required: {bundle}")
-    if bundle.suffix != ".aab":
-        raise ValueError("The Play release artifact must be an .aab")
+    track = "qa" if args.track == "internal" else args.track
+    bundles = [(Path(args.bundle), track), (Path(args.wear_bundle), f"wear:{track}")]
+    for bundle, _ in bundles:
+        if bundle.suffix != ".aab" or not bundle.is_file() or bundle.stat().st_size == 0:
+            raise ValueError(f"A non-empty .aab is required: {bundle}")
 
     package = urllib.parse.quote(args.package_name, safe=".")
     base = f"{API}/applications/{package}/edits"
@@ -65,21 +65,21 @@ def publish(args):
     edit_id = urllib.parse.quote(edit["id"], safe="")
     edit_url = f"{base}/{edit_id}"
     try:
-        uploaded = api_request(
-            "POST",
-            f"{UPLOAD_API}/applications/{package}/edits/{edit_id}/bundles?uploadType=media",
-            token,
-            bundle.read_bytes(),
-            "application/octet-stream",
-        )
-        version_code = uploaded["versionCode"]
-        track = urllib.parse.quote(args.track, safe="")
-        api_request(
-            "PUT",
-            f"{edit_url}/tracks/{track}",
-            token,
-            release_body(args.track, version_code, args.version_name, args.release_notes, args.rollout_percent),
-        )
+        for bundle, target in bundles:
+            uploaded = api_request(
+                "POST",
+                f"{UPLOAD_API}/applications/{package}/edits/{edit_id}/bundles?uploadType=media",
+                token,
+                bundle.read_bytes(),
+                "application/octet-stream",
+            )
+            api_request(
+                "PUT",
+                f"{edit_url}/tracks/{urllib.parse.quote(target, safe='')}",
+                token,
+                release_body(args.track, uploaded["versionCode"], args.version_name,
+                             args.release_notes, args.rollout_percent),
+            )
         api_request("POST", f"{edit_url}:commit", token, {})
     except Exception:
         try:
@@ -87,12 +87,13 @@ def publish(args):
         except Exception:
             pass
         raise
-    print(f"Submitted {args.package_name} version {args.version_name} (versionCode {version_code}) to {args.track}")
+    print(f"Submitted {args.package_name} version {args.version_name} to {track} and wear:{track}")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle", required=True)
+    parser.add_argument("--wear-bundle", required=True)
     parser.add_argument("--package-name", required=True)
     parser.add_argument("--track", choices=("internal", "alpha", "beta", "production"), required=True)
     parser.add_argument("--version-name", required=True)

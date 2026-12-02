@@ -24,7 +24,7 @@ if (releaseTaskRequested && !playUploadSigning) {
     throw GradleException("Set PLAY_UPLOAD_KEYSTORE, PLAY_UPLOAD_KEYSTORE_PASSWORD, PLAY_UPLOAD_KEY_ALIAS, and PLAY_UPLOAD_KEY_PASSWORD to build a release bundle")
 }
 
-val playVersionCode = providers.gradleProperty("playVersionCode").orElse("1").get().toIntOrNull()
+val playVersionCode = providers.gradleProperty("wearVersionCode").orElse(providers.gradleProperty("playVersionCode")).orElse("1").get().toIntOrNull()
     ?: throw GradleException("playVersionCode must be an integer")
 val playVersionName = providers.gradleProperty("playVersionName").orElse("0.1.0").get()
 

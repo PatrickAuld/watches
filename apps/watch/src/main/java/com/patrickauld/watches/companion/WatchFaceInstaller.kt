@@ -1,5 +1,7 @@
 package com.patrickauld.watches.companion
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.ParcelFileDescriptor
@@ -11,23 +13,35 @@ import androidx.wear.watchfacepush.WatchFacePushManagerFactory
  */
 class WatchFaceInstaller(private val context: Context) {
 
+    private companion object {
+        val installLock = Mutex()
+    }
+
     private fun getManager(): WatchFacePushManager {
         return WatchFacePushManagerFactory.createWatchFacePushManager(context)
     }
 
-    suspend fun installOrUpdate(apkPath: String, validationToken: String): Result<InstallOutcome> = runCatching {
-        val manager = getManager()
-        val installed = manager.listWatchFaces().installedWatchFaceDetails
-        val existing = installed.firstOrNull()
-        val wasActive = existing?.let { manager.isWatchFaceActive(it.packageName) } ?: false
-        val slot = openParcelFileDescriptor(apkPath).use { apkFd ->
-            if (existing == null) {
-                manager.addWatchFace(apkFd, validationToken)
-            } else {
-                manager.updateWatchFace(existing.slotId, apkFd, validationToken)
+    suspend fun installOrUpdate(apkPath: String, validationToken: String, packageName: String,
+                                expectedInstalledVersion: Long?): Result<InstallOutcome> = runCatching {
+        installLock.withLock {
+            val manager = getManager()
+            val installed = manager.listWatchFaces().installedWatchFaceDetails
+            val existing = installed.firstOrNull()
+            if (expectedInstalledVersion != null) {
+                require(existing?.packageName == packageName && existing?.versionCode == expectedInstalledVersion) {
+                    "Installed face changed before automatic update"
+                }
             }
+            val wasActive = existing?.let { manager.isWatchFaceActive(it.packageName) } ?: false
+            val slot = openParcelFileDescriptor(apkPath).use { apkFd ->
+                if (existing == null) {
+                    manager.addWatchFace(apkFd, validationToken)
+                } else {
+                    manager.updateWatchFace(existing.slotId, apkFd, validationToken)
+                }
+            }
+            InstallOutcome(slot.packageName, slot.versionCode, wasActive)
         }
-        InstallOutcome(slot.packageName, slot.versionCode, wasActive)
     }
 
     suspend fun remove(packageName: String): Result<Unit> = runCatching {

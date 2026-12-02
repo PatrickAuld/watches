@@ -7,6 +7,8 @@ import com.google.android.gms.wearable.Wearable
 import com.patrickauld.watches.shared.DataLayerPaths
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
 import java.io.File
@@ -24,6 +26,7 @@ class WatchTransfer(private val context: Context) {
         packageName: String,
         sha256: String,
         validationToken: String,
+        expectedInstalledVersion: Int? = null,
         onTransferred: () -> Unit
     ): JSONObject {
         val id = UUID.randomUUID().toString()
@@ -31,12 +34,13 @@ class WatchTransfer(private val context: Context) {
             put("packageName", packageName)
             put("sha256", sha256)
             put("validationToken", validationToken)
+            expectedInstalledVersion?.let { put("expectedInstalledVersion", it) }
         }) {
             val client = Wearable.getChannelClient(context)
             val channel = client.openChannel(nodeId, DataLayerPaths.CHANNEL_WATCHFACE_APK + id).await()
             try {
                 client.getOutputStream(channel).await().use { output ->
-                    apkFile.inputStream().use { input -> input.copyTo(output) }
+                    withContext(Dispatchers.IO) { apkFile.inputStream().use { input -> input.copyTo(output) } }
                 }
             } finally {
                 client.close(channel).await()

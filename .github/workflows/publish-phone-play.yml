@@ -1,7 +1,16 @@
-name: Publish phone app to Google Play
+name: Publish paired apps to Google Play
 
 on:
   push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradle.properties'
+      - '*.gradle.kts'
+      - 'scripts/publish_play.py'
+      - '.github/workflows/publish-phone-play.yml'
     tags:
       - 'phone-v*'
   workflow_dispatch:
@@ -69,7 +78,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$EVENT_NAME" == "push" ]]; then
+          if [[ "$EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            version_name="0.1.$RUN_NUMBER-internal.$RUN_ATTEMPT"
+            track=internal
+            rollout_percent=100
+            release_notes="Companion build from ${GITHUB_SHA:0:12}"
+          elif [[ "$EVENT_NAME" == "push" ]]; then
             if [[ ! "$REF_NAME" =~ ^phone-v([0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?)$ ]]; then
               echo "Tag must use phone-vMAJOR.MINOR.PATCH" >&2
               exit 1
@@ -89,8 +103,8 @@ jobs:
           [[ "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]
           [[ "$track" =~ ^(internal|alpha|beta|production)$ ]]
           [[ "$rollout_percent" =~ ^(10|25|50|100)$ ]]
-          version_code=$((RUN_NUMBER * 100 + RUN_ATTEMPT))
-          (( version_code > 0 && version_code <= 2100000000 ))
+          version_code=$((RUN_NUMBER * 1000 + RUN_ATTEMPT * 2))
+          (( RUN_ATTEMPT < 500 && version_code > 0 && version_code < 2100000000 ))
           {
             echo "version_name=$version_name"
             echo "version_code=$version_code"
@@ -119,11 +133,14 @@ jobs:
             echo "PLAY_UPLOAD_KEY_ALIAS=$KEY_ALIAS"
             echo "PLAY_UPLOAD_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Build signed phone app bundle
+      - name: Build signed phone and watch bundles
         env:
           PLAY_VERSION_CODE: ${{ steps.release.outputs.version_code }}
           PLAY_VERSION_NAME: ${{ steps.release.outputs.version_name }}
-        run: ./gradlew --no-daemon :apps:phone:bundleRelease -PplayVersionCode="$PLAY_VERSION_CODE" -PplayVersionName="$PLAY_VERSION_NAME"
+        run: >-
+          ./gradlew --no-daemon :apps:phone:bundleRelease :apps:watch:bundleRelease
+          -PplayVersionCode="$PLAY_VERSION_CODE" -PwearVersionCode="$((PLAY_VERSION_CODE + 1))"
+          -PplayVersionName="$PLAY_VERSION_NAME"
       - name: Validate Play API configuration
         env:
           PLAY_WIF_PROVIDER: ${{ vars.PLAY_WIF_PROVIDER }}
@@ -143,7 +160,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: phone-play-aab-${{ steps.release.outputs.version_name }}
-          path: apps/phone/build/outputs/bundle/release/phone-release.aab
+          path: |
+            apps/phone/build/outputs/bundle/release/phone-release.aab
+            apps/watch/build/outputs/bundle/release/watch-release.aab
           if-no-files-found: error
           retention-days: 30
       - name: Upload and publish release
@@ -157,6 +176,7 @@ jobs:
           python3 scripts/publish_play.py
           --package-name com.patrickauld.watches.companion
           --bundle apps/phone/build/outputs/bundle/release/phone-release.aab
+          --wear-bundle apps/watch/build/outputs/bundle/release/watch-release.aab
           --track "$PLAY_TRACK"
           --version-name "$PLAY_VERSION_NAME"
           --release-notes "$PLAY_RELEASE_NOTES"

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +37,9 @@ data class FaceSummary(
 @Composable
 fun FaceListScreen(
     faces: List<FaceSummary>,
+    watchReachable: Boolean?,
+    catalogError: String?,
+    onRefresh: () -> Unit,
     autoUpdates: Boolean,
     onAutoUpdatesChange: (Boolean) -> Unit,
     onFaceClick: (String) -> Unit
@@ -63,6 +67,22 @@ fun FaceListScreen(
                     Switch(checked = autoUpdates, onCheckedChange = onAutoUpdatesChange)
                 }
             }
+            if (watchReachable == false) {
+                item {
+                    Text("Connect your watch. For first-time setup, select your watch on Google Play.",
+                        modifier = Modifier.padding(horizontal = 16.dp))
+                    TextButton(onClick = {
+                        uriHandler.openUri("https://play.google.com/store/apps/details?id=com.patrickauld.watches.companion")
+                    }) { Text("Set up watch companion") }
+                }
+            }
+            if (catalogError != null || faces.isEmpty()) {
+                item {
+                    Text(catalogError ?: "No validated builds have been published yet.",
+                        modifier = Modifier.padding(horizontal = 16.dp))
+                }
+            }
+            item { TextButton(onClick = onRefresh) { Text("Refresh") } }
             items(faces) { face ->
                 FaceCard(face = face, onClick = { onFaceClick(face.slug) })
             }

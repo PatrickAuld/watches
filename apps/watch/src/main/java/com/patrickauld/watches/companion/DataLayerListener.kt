@@ -64,7 +64,10 @@ class DataLayerListener : WearableListenerService() {
             val digest = MessageDigest.getInstance("SHA-256").digest(apkFile.readBytes())
                 .joinToString("") { "%02x".format(it) }
             require(digest.equals(request.getString("sha256"), ignoreCase = true)) { "APK checksum mismatch" }
-            val outcome = installer.installOrUpdate(apkFile.absolutePath, request.getString("validationToken")).getOrThrow()
+            val outcome = installer.installOrUpdate(apkFile.absolutePath, request.getString("validationToken"),
+                request.getString("packageName"),
+                if (request.has("expectedInstalledVersion")) request.getLong("expectedInstalledVersion") else null
+            ).getOrThrow()
             require(outcome.packageName == request.getString("packageName")) { "Installed package mismatch" }
             respond(event.sourceNodeId, id, "install", "success", JSONObject().apply {
                 put("packageName", outcome.packageName)

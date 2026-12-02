@@ -26,9 +26,9 @@ The preview vendors wff-web 0.2.0 from [PatrickAuld/wff_web](https://github.com/
 
 ## Install on a watch
 
-The [phone and watch apps](apps/) are a paired Android app. Install both builds signed with the same key. The phone fetches the latest validated GitHub Release catalog, downloads the exact selected face APK, checks its SHA-256, sends it over the Wear Data Layer, and waits for confirmation from Watch Face Push on the watch. Open the watch app to grant activation permission before selecting **Set as active** on the phone. The platform allows the app to claim an active face once; if you later switch to another developer's face, select this face manually in the watch picker.
+The [phone and watch apps](apps/) are a paired Android app. Once the paired apps are published, install Watches from Google Play on your phone and select your Pixel Watch from the device selector. The phone also has a **Set up watch companion** link. Subsequent face releases need no APK handling on either device. The phone fetches the latest validated GitHub Release catalog, downloads the exact selected face APK, checks its SHA-256, sends it over the Wear Data Layer, and waits for confirmation from Watch Face Push on the watch. Open the watch app to grant activation permission before selecting **Set as active** on the phone. The platform allows the app to claim an active face once; if you later switch to another developer's face, select this face manually in the watch picker.
 
-The phone's **Automatic updates** switch checks the installed face twice daily and sends a newer validated build when the watch is connected and charging. It updates the current face only; selecting another design is always a deliberate action.
+The phone's **Automatic updates** switch defaults on and checks the installed face twice daily and sends a newer validated build when the watch is connected and charging. It updates the current face only; selecting another design is always a deliberate action.
 
 Wear OS 6 (API 36) is required for WFF v4 and Watch Face Push. The build uses a single Push slot, replacing the app's previous face when another is selected.
 
@@ -43,14 +43,14 @@ CI builds the paired apps and validates promoted faces. An immutable GitHub Rele
 
 Use a key you retain. Changing it breaks updates of existing installs. CI uses it to sign all three package types; without it, CI still builds and validates but does not publish. The [artifact contract](docs/artifact-metadata-contract.md) describes `catalog.json`. See [workflow details](docs/workflow.md).
 
-### Publish the phone app on Google Play
+### Publish the paired apps on Google Play
 
-The `Publish phone app to Google Play` workflow uploads a signed Android App Bundle through the Google Play Developer API. Pushing a tag such as `phone-v0.1.0` submits a production release. `workflow_dispatch` can upload to `internal`, `alpha`, `beta`, or `production`. Production tags use a 100% rollout unless the `PLAY_PRODUCTION_ROLLOUT` repository variable is set to `10`, `25`, `50`, or `100`.
+The `Publish paired apps to Google Play` workflow uploads signed phone and Wear OS bundles to their respective tracks in one edit through the Google Play Developer API. Changes to the companion apps, their build configuration, or their publisher on `main` automatically submit both bundles to internal testing. Enroll your Google account as an internal tester for both form factors and turn on Play auto-update on both devices. Face-only changes continue through GitHub Releases. Pushing a tag such as `phone-v0.1.0` submits a production release. `workflow_dispatch` can upload to `internal`, `alpha`, `beta`, or `production`. Production tags use a 100% rollout unless the `PLAY_PRODUCTION_ROLLOUT` repository variable is set to `10`, `25`, `50`, or `100`.
 
 Complete these Play Console steps once before running the workflow:
 
 1. Create the Play app with package name `com.patrickauld.watches.companion`, complete identity verification and the store listing, and upload the initial app bundle from Play Console. The Publishing API requires an existing app with an uploaded artifact and cannot submit required legal consents. Because this package has already been distributed outside Play, check Android developer verification in Play Console. If it asks you to prove ownership, select the eligible certificate for the stable `WATCHES_KEYSTORE` signer, copy its snippet, and use the `Prepare Android package ownership proof` workflow to build a signed APK for upload.
-2. Enroll in Play App Signing and provide the stable `WATCHES_KEYSTORE` key as the app-signing key. The phone and watch builds share a package name; the installed builds need the same app signature for Wear Data Layer communication. The default Google-generated key will not match the current watch and face signer.
+2. Add Wear OS as a form factor in Play Console, configure its listing and enable the intended track on both form factors (including a closed track named `alpha` if used). Enroll in Play App Signing and provide the stable `WATCHES_KEYSTORE` key as the app-signing key. The phone and watch builds share a package name; the installed builds need the same app signature for Wear Data Layer communication. The default Google-generated key will not match the current watch and face signer.
 3. Complete the Play policy forms, including the privacy policy at `https://patrickauld.github.io/watches/privacy.html`, Data safety, content rating, target audience, and ads declarations. The phone app links to the published policy from its face list.
 4. If the developer account is a personal account created after November 13, 2023, run a closed test with at least 12 testers opted in for 14 continuous days and apply for production access.
 

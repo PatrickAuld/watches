@@ -17,20 +17,23 @@ object AutoUpdates {
     private const val PREFS = "watch_face_settings"
 
     fun enabled(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("auto_updates", false)
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("auto_updates", true)
+
+    fun initialize(context: Context) {
+        if (enabled(context)) schedule(context)
+    }
 
     fun setEnabled(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putBoolean("auto_updates", enabled).apply()
-        val manager = WorkManager.getInstance(context)
-        if (enabled) {
-            val request = PeriodicWorkRequestBuilder<AutoUpdateWorker>(12, TimeUnit.HOURS)
-                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                .build()
-            manager.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
-        } else {
-            manager.cancelUniqueWork(WORK_NAME)
-        }
+        if (enabled) schedule(context) else WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)
+    }
+
+    private fun schedule(context: Context) {
+        val request = PeriodicWorkRequestBuilder<AutoUpdateWorker>(12, TimeUnit.HOURS)
+            .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+            .build()
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
     }
 }
 
@@ -51,7 +54,12 @@ class AutoUpdateWorker(context: Context, params: WorkerParameters) : CoroutineWo
                     ?: continue
                 if (latest.versionCode <= face.getInt("versionCode")) continue
                 val apk = WatchFaceRepository().downloadApk(latest, File(applicationContext.cacheDir, "apks"))
-                val result = transfer.install(node, apk, latest.packageName, latest.sha256, latest.validationToken) {}
+                val result = try {
+                    transfer.install(node, apk, latest.packageName, latest.sha256, latest.validationToken,
+                        expectedInstalledVersion = face.getInt("versionCode")) {}
+                } finally {
+                    apk.delete()
+                }
                 require(result.getInt("versionCode") == latest.versionCode) { "Watch installed an unexpected version" }
             }
             Result.success()
