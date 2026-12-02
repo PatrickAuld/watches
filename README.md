@@ -22,7 +22,7 @@ python3 scripts/build-site.py --check
 ./gradlew :watchface:assembleDebug -PfaceSlug=sundial
 ```
 
-The preview vendors wff-web 0.2.0 from [PatrickAuld/wff_web](https://github.com/PatrickAuld/wff_web) at commit `55346ed364e070683f85a6a1d78ad14ae5bd9b6b`. It simulates the face, while the official validator and a physical watch establish platform compatibility. Some WFF features are not implemented in the browser renderer.
+The preview vendors wff-web 0.2.0 from [PatrickAuld/wff_web](https://github.com/PatrickAuld/wff_web) at commit `9201d2af6749cd39230c777e7e822da5c199cbae`. It simulates the face, while the official validator and a physical watch establish platform compatibility. Some WFF features are not implemented in the browser renderer.
 
 ## Install on a watch
 

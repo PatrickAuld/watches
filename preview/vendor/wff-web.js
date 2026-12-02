@@ -1,4 +1,4 @@
-// wff-web 0.2.0, built from PatrickAuld/wff_web@55346ed364e070683f85a6a1d78ad14ae5bd9b6b.
+// wff-web 0.2.0, built from PatrickAuld/wff_web@9201d2af6749cd39230c777e7e822da5c199cbae.
 // src/color.ts
 function parseColor(value) {
   if (value == null) return "#000000";
@@ -2772,6 +2772,7 @@ async function renderWatchFace(canvas, initial) {
     const elapsed = options.elapsedMs ?? realElapsed - pausedMs;
     const time = options.time ? new Date(options.time.getTime() + (options.animate && options.elapsedMs === void 0 ? Math.max(0, elapsed - timeAnchorElapsed) : 0)) : /* @__PURE__ */ new Date();
     const expressionCtx = localizedDataSources(time, config.values, options.is24Hour, options.locale, options.timeZone, options.calendar);
+    expressionCtx.sources.IS_AMBIENT = Number(options.ambient ?? false);
     expressionCtx.currency = options.currency;
     expressionCtx.strings = stringsFromAssets(options);
     expressionCtx.random = options.random;
