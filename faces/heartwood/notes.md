@@ -40,3 +40,14 @@ asset-free: all static geometry is baked (the renderer does not
 evaluate expressions in x/y attributes); only angle and alpha
 transforms carry expressions. Ambient behaviour uses AMBIENT alpha
 variants per group, the Perihelion pattern.
+
+## Heartwood and sapwood edition
+
+The approved end-grain concept replaces the first draft's vector discs.
+The stationary plate carries the pith, russet heartwood, amber sapwood
+and bark. Each moving knot carries a feathered patch of the surrounding
+growth rings. The hour burl rides at radius 100 and the tapered minute
+knot at 166, so both remain visible when their angles coincide.
+The beetle uses a cutout with six animated vector legs in alternating
+tripods. The ambient glowworm retains its original vector halo.
+The current XML is hand-authored and the four raster assets are masters.
