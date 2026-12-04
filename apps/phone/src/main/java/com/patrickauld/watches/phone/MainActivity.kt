@@ -21,12 +21,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.patrickauld.watches.phone.data.GitHubTokenStore
 import com.patrickauld.watches.phone.data.AvailableBuild
 import com.patrickauld.watches.phone.data.FaceStatus
 import com.patrickauld.watches.phone.data.InstalledState
 import com.patrickauld.watches.phone.data.WatchFaceRepository
 import com.patrickauld.watches.phone.sync.WatchTransfer
 import com.patrickauld.watches.phone.sync.AutoUpdates
+import com.patrickauld.watches.phone.ui.GitHubAccessDialog
 import com.patrickauld.watches.phone.ui.BuildListScreen
 import com.patrickauld.watches.phone.ui.FaceListScreen
 import com.patrickauld.watches.phone.ui.FaceSummary
@@ -80,6 +82,8 @@ class MainViewModel : ViewModel() {
             if (isLoading) return@launch
             isLoading = true
             errorMessage = null
+            allBuilds = emptyList()
+            faces = emptyList()
             runCatching { refreshInstalled(transfer) }
             try {
                 allBuilds = repo.getAvailableBuilds()
@@ -189,13 +193,26 @@ class MainViewModel : ViewModel() {
 
 @Composable
 fun MainApp(context: android.content.Context, viewModel: MainViewModel = viewModel()) {
-    val repo = remember { WatchFaceRepository() }
+    val repo = remember { WatchFaceRepository(context) }
+    val tokenStore = remember { GitHubTokenStore(context) }
+    var showGitHubAccess by remember { mutableStateOf(false) }
     val transfer = remember { WatchTransfer(context) }
     var autoUpdates by remember { mutableStateOf(AutoUpdates.enabled(context)) }
 
     LaunchedEffect(Unit) {
         AutoUpdates.initialize(context)
         viewModel.loadFaces(repo, transfer)
+    }
+
+    if (showGitHubAccess) {
+        GitHubAccessDialog(
+            store = tokenStore,
+            onChanged = {
+                showGitHubAccess = false
+                viewModel.loadFaces(repo, transfer)
+            },
+            onDismiss = { showGitHubAccess = false }
+        )
     }
 
     when (val currentScreen = viewModel.screen) {
@@ -210,6 +227,7 @@ fun MainApp(context: android.content.Context, viewModel: MainViewModel = viewMod
                     watchReachable = viewModel.watchReachable,
                     catalogError = viewModel.errorMessage,
                     onRefresh = { viewModel.loadFaces(repo, transfer) },
+                    onGitHubAccess = { showGitHubAccess = true },
                     autoUpdates = autoUpdates,
                     onAutoUpdatesChange = { enabled ->
                         AutoUpdates.setEnabled(context, enabled)

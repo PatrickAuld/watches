@@ -94,4 +94,5 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.core.ktx)
     implementation(libs.work.runtime)
+    testImplementation(libs.junit)
 }

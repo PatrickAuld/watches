@@ -40,6 +40,7 @@ fun FaceListScreen(
     watchReachable: Boolean?,
     catalogError: String?,
     onRefresh: () -> Unit,
+    onGitHubAccess: () -> Unit,
     autoUpdates: Boolean,
     onAutoUpdatesChange: (Boolean) -> Unit,
     onFaceClick: (String) -> Unit
@@ -47,7 +48,10 @@ fun FaceListScreen(
     val uriHandler = LocalUriHandler.current
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Watch Faces") })
+            TopAppBar(
+                title = { Text("Watch Faces") },
+                actions = { TextButton(onClick = onGitHubAccess) { Text("GitHub access") } }
+            )
         }
     ) { padding ->
         LazyColumn(

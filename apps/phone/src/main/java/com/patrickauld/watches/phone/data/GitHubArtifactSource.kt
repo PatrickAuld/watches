@@ -5,28 +5,31 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 
 class GitHubArtifactSource(
     private val owner: String = "PatrickAuld",
-    private val repo: String = "watches"
+    private val repo: String = "watches",
+    tokenProvider: () -> String? = { null }
 ) {
+    private val client = GitHubHttpClient("/repos/$owner/$repo", tokenProvider)
+
     suspend fun fetchAvailableBuilds(): List<AvailableBuild> = withContext(Dispatchers.IO) {
-        val body = openConnection("https://api.github.com/repos/$owner/$repo/releases?per_page=30")
-            .inputStream.bufferedReader().use { it.readText() }
+        val body = client.read("https://api.github.com/repos/$owner/$repo/releases?per_page=30") {
+            it.bufferedReader().readText()
+        }
         val releases = JSONArray(body)
         val builds = mutableListOf<AvailableBuild>()
         for (i in 0 until releases.length()) {
             val release = releases.getJSONObject(i)
+            if (release.optBoolean("draft")) continue
             val assets = release.getJSONArray("assets")
             val urls = (0 until assets.length()).associate { index ->
                 val asset = assets.getJSONObject(index)
-                asset.getString("name") to asset.getString("browser_download_url")
+                asset.getString("name") to "https://api.github.com/repos/$owner/$repo/releases/assets/${asset.getLong("id")}"
             }
             val catalogUrl = urls["catalog.json"] ?: continue
-            val catalog = JSONObject(openConnection(catalogUrl).inputStream.bufferedReader().use { it.readText() })
+            val catalog = JSONObject(client.read(catalogUrl, asset = true) { it.bufferedReader().readText() })
             val entries = catalog.getJSONArray("faces")
             for (j in 0 until entries.length()) {
                 val face = entries.getJSONObject(j)
@@ -51,10 +54,11 @@ class GitHubArtifactSource(
     }
 
     suspend fun downloadApk(build: AvailableBuild, targetDir: File): File = withContext(Dispatchers.IO) {
+        require(build.slug.matches(Regex("[a-z0-9]+(?:-[a-z0-9]+)*"))) { "Invalid face slug" }
         targetDir.mkdirs()
         val targetFile = File.createTempFile("face-", ".apk", targetDir)
         try {
-            openConnection(build.apkDownloadUrl).inputStream.use { input ->
+            client.read(build.apkDownloadUrl, asset = true) { input ->
                 targetFile.outputStream().use { output -> input.copyTo(output) }
             }
             val checksum = MessageDigest.getInstance("SHA-256")
@@ -67,12 +71,7 @@ class GitHubArtifactSource(
         }
     }
 
-    private fun openConnection(url: String): HttpURLConnection =
-        (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 15_000
-            readTimeout = 30_000
-            setRequestProperty("Accept", "application/vnd.github+json")
-        }
+
 }
 
 data class AvailableBuild(

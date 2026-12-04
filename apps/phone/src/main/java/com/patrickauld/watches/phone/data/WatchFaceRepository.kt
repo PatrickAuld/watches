@@ -1,7 +1,7 @@
 package com.patrickauld.watches.phone.data
 
-class WatchFaceRepository {
-    private val source = GitHubArtifactSource()
+class WatchFaceRepository(context: android.content.Context) {
+    private val source = GitHubArtifactSource(tokenProvider = GitHubTokenStore(context)::read)
 
     suspend fun getAvailableBuilds(): List<AvailableBuild> = source.fetchAvailableBuilds()
 

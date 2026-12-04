@@ -9,6 +9,8 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkerParameters
 import androidx.work.WorkManager
 import com.patrickauld.watches.phone.data.WatchFaceRepository
+import com.patrickauld.watches.phone.data.GitHubAccessException
+import kotlinx.coroutines.CancellationException
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -46,14 +48,15 @@ class AutoUpdateWorker(context: Context, params: WorkerParameters) : CoroutineWo
             val state = transfer.installed(node)
             if (!state.optBoolean("charging")) return Result.success()
             val installed = state.getJSONArray("faces")
-            val builds = WatchFaceRepository().getAvailableBuilds()
+            val repo = WatchFaceRepository(applicationContext)
+            val builds = repo.getAvailableBuilds()
             for (index in 0 until installed.length()) {
                 val face = installed.getJSONObject(index)
                 val packageName = face.getString("packageName")
                 val latest = builds.filter { it.packageName == packageName }.maxByOrNull { it.versionCode }
                     ?: continue
                 if (latest.versionCode <= face.getInt("versionCode")) continue
-                val apk = WatchFaceRepository().downloadApk(latest, File(applicationContext.cacheDir, "apks"))
+                val apk = repo.downloadApk(latest, File(applicationContext.cacheDir, "apks"))
                 val result = try {
                     transfer.install(node, apk, latest.packageName, latest.sha256, latest.validationToken,
                         expectedInstalledVersion = face.getInt("versionCode")) {}
@@ -63,6 +66,11 @@ class AutoUpdateWorker(context: Context, params: WorkerParameters) : CoroutineWo
                 require(result.getInt("versionCode") == latest.versionCode) { "Watch installed an unexpected version" }
             }
             Result.success()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: GitHubAccessException) {
+            // A changed credential requires user action, not repeated background requests.
+            Result.failure()
         } catch (error: Exception) {
             Result.retry()
         }
