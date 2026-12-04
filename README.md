@@ -47,7 +47,7 @@ CI builds the paired apps and validates promoted faces. An immutable GitHub Rele
 - `WATCHES_KEY_ALIAS`
 - `WATCHES_KEY_PASSWORD`
 
-Use a key you retain. Changing it breaks updates of existing installs. CI uses it to sign all three package types; without it, CI still builds and validates but does not publish. The [artifact contract](docs/artifact-metadata-contract.md) describes `catalog.json`. See [workflow details](docs/workflow.md).
+Use a key you retain for watch faces; changing it breaks updates of existing face installs. CI also uses it for the personal debug phone and watch APKs; without it, CI still builds and validates but does not publish. Play-distributed companion apps use the separate Play app-signing key. The [artifact contract](docs/artifact-metadata-contract.md) describes `catalog.json`. See [workflow details](docs/workflow.md).
 
 ### Publish the paired apps on Google Play
 
@@ -56,7 +56,7 @@ The `Publish paired apps to Google Play` workflow uploads signed phone and Wear 
 Complete these Play Console steps once before running the workflow:
 
 1. Create the Play app with package name `com.patrickauld.watches.companion`, complete identity verification and the store listing, and upload the initial app bundle from Play Console. The Publishing API requires an existing app with an uploaded artifact and cannot submit required legal consents. Because this package has already been distributed outside Play, check Android developer verification in Play Console. If it asks you to prove ownership, select the eligible certificate for the stable `WATCHES_KEYSTORE` signer, copy its snippet, and use the `Prepare Android package ownership proof` workflow to build a signed APK for upload.
-2. Add Wear OS as a form factor in Play Console, configure its listing and enable the intended track on both form factors (including a closed track named `alpha` if used). Enroll in Play App Signing and provide the stable `WATCHES_KEYSTORE` key as the app-signing key. The phone and watch builds share a package name; the installed builds need the same app signature for Wear Data Layer communication. The default Google-generated key will not match the current watch and face signer.
+2. Add Wear OS as a form factor in Play Console, configure its listing and enable the intended track on both form factors (including a closed track named `alpha` if used). Enroll in Play App Signing. The Play-installed phone and watch builds share a package name and must have the same app signature for Wear Data Layer communication. Google may manage that app-signing key; it can differ from the watch-face signing key. Personal debug APKs signed with `WATCHES_KEYSTORE` cannot update Play-signed installations with a different certificate; uninstall the old app before switching.
 3. Complete the Play policy forms, including the privacy policy at `https://patrickauld.github.io/watches/privacy.html`, Data safety, content rating, target audience, and ads declarations. The phone app links to the published policy from its face list.
 4. If the developer account is a personal account created after November 13, 2023, run a closed test with at least 12 testers opted in for 14 continuous days and apply for production access.
 
