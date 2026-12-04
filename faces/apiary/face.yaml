@@ -1,0 +1,28 @@
+id: apiary
+name: Apiary
+status: draft
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: beeswax
+  background: "#130C08"
+  accent: "#F6AD50"
+
+description: >
+  A dark, hand-cast beeswax comb holds twelve pockets of glowing honey.
+  Count the full cells clockwise from the top for the hour. Honey rises
+  in the next cell for the minutes, and one bee circles the center for
+  the seconds. The comb begins a fresh cycle at noon and midnight.
