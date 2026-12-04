@@ -5,9 +5,9 @@ plugins {
 
 val keystorePath = providers.environmentVariable("WATCHES_KEYSTORE").orNull
 val keystorePassword = providers.environmentVariable("WATCHES_KEYSTORE_PASSWORD").orNull
-val keyAlias = providers.environmentVariable("WATCHES_KEY_ALIAS").orNull
-val keyPassword = providers.environmentVariable("WATCHES_KEY_PASSWORD").orNull
-val personalSigning = listOf(keystorePath, keystorePassword, keyAlias, keyPassword).all { !it.isNullOrBlank() }
+val personalKeyAlias = providers.environmentVariable("WATCHES_KEY_ALIAS").orNull
+val personalKeyPassword = providers.environmentVariable("WATCHES_KEY_PASSWORD").orNull
+val personalSigning = listOf(keystorePath, keystorePassword, personalKeyAlias, personalKeyPassword).all { !it.isNullOrBlank() }
 val playUploadKeystorePath = providers.environmentVariable("PLAY_UPLOAD_KEYSTORE").orNull
 val playUploadKeystorePassword = providers.environmentVariable("PLAY_UPLOAD_KEYSTORE_PASSWORD").orNull
 val playUploadKeyAlias = providers.environmentVariable("PLAY_UPLOAD_KEY_ALIAS").orNull
@@ -35,8 +35,8 @@ android {
         signingConfigs.create("personal") {
             storeFile = file(keystorePath!!)
             storePassword = keystorePassword
-            this.keyAlias = keyAlias
-            this.keyPassword = keyPassword
+            keyAlias = personalKeyAlias
+            keyPassword = personalKeyPassword
         }
     }
     if (playUploadSigning) {
