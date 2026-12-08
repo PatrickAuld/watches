@@ -39,6 +39,8 @@ class PairedPublishTests(unittest.TestCase):
         calls = []
         def request(method, url, token, body=None, content_type=None):
             calls.append((method, url, body))
+            if method == "GET" and url.endswith("/tracks"):
+                return {"tracks": [{"track": "internal"}, {"track": "wear:qa"}]}
             if url.endswith("/edits"):
                 return {"id": "paired"}
             if url.endswith("uploadType=media"):
@@ -64,7 +66,7 @@ class PairedPublishTests(unittest.TestCase):
         calls = self.publish()
         tracks = [(url.split("/")[-1], body["releases"][0]["versionCodes"])
                   for method, url, body in calls if method == "PUT"]
-        self.assertEqual(tracks, [("qa", ["10"]), ("wear%3Aqa", ["11"])])
+        self.assertEqual(tracks, [("internal", ["10"]), ("wear%3Aqa", ["11"])])
         self.assertTrue(calls[-1][1].endswith(":commit"))
 
     def test_watch_upload_failure_discards_phone_update(self):

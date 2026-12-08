@@ -1,5 +1,7 @@
 package com.patrickauld.watches.phone.ui
 
+import android.content.pm.ApplicationInfo
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -46,6 +48,7 @@ fun FaceListScreen(
     onFaceClick: (String) -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
+    val personalBuild = (LocalContext.current.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
     Scaffold(
         topBar = {
             TopAppBar(
@@ -73,11 +76,13 @@ fun FaceListScreen(
             }
             if (watchReachable == false) {
                 item {
-                    Text("Connect your watch. For first-time setup, select your watch on Google Play.",
+                    Text(if (personalBuild) "Connect your watch. For first-time setup, download watch-debug.apk from the release and install it on your watch using wireless debugging."
+                        else "Connect your watch. For first-time setup, select your watch on Google Play.",
                         modifier = Modifier.padding(horizontal = 16.dp))
                     TextButton(onClick = {
-                        uriHandler.openUri("https://play.google.com/store/apps/details?id=com.patrickauld.watches.companion")
-                    }) { Text("Set up watch companion") }
+                        uriHandler.openUri(if (personalBuild) "https://github.com/PatrickAuld/watches/releases/latest"
+                            else "https://play.google.com/store/apps/details?id=com.patrickauld.watches.companion")
+                    }) { Text(if (personalBuild) "Open GitHub release" else "Set up watch companion") }
                 }
             }
             if (catalogError != null || faces.isEmpty()) {

@@ -53,9 +53,8 @@ def publish(args):
     token = os.environ.get("PLAY_ACCESS_TOKEN")
     if not token:
         raise ValueError("PLAY_ACCESS_TOKEN is required")
-    track = "qa" if args.track == "internal" else args.track
-    bundles = [(Path(args.bundle), track), (Path(args.wear_bundle), f"wear:{track}")]
-    for bundle, _ in bundles:
+    bundles = [Path(args.bundle), Path(args.wear_bundle)]
+    for bundle in bundles:
         if bundle.suffix != ".aab" or not bundle.is_file() or bundle.stat().st_size == 0:
             raise ValueError(f"A non-empty .aab is required: {bundle}")
 
@@ -65,7 +64,18 @@ def publish(args):
     edit_id = urllib.parse.quote(edit["id"], safe="")
     edit_url = f"{base}/{edit_id}"
     try:
-        for bundle, target in bundles:
+        listed = api_request("GET", f"{edit_url}/tracks", token)
+        available = {row["track"] for row in listed.get("tracks", [])}
+        targets = []
+        for prefix in ("", "wear:"):
+            candidates = [prefix + args.track]
+            if args.track == "internal":
+                candidates.append(prefix + "qa")
+            target = next((name for name in candidates if name in available), None)
+            if target is None:
+                raise ValueError(f"Missing Play track {candidates[0]}. Available tracks: {sorted(available)}")
+            targets.append(target)
+        for bundle, target in zip(bundles, targets):
             uploaded = api_request(
                 "POST",
                 f"{UPLOAD_API}/applications/{package}/edits/{edit_id}/bundles?uploadType=media",
@@ -87,7 +97,7 @@ def publish(args):
         except Exception:
             pass
         raise
-    print(f"Submitted {args.package_name} version {args.version_name} to {track} and wear:{track}")
+    print(f"Submitted {args.package_name} version {args.version_name} to {', '.join(targets)}")
 
 
 def main():
