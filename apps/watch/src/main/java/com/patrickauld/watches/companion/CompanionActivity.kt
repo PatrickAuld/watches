@@ -1,7 +1,12 @@
 package com.patrickauld.watches.companion
 
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Button as AndroidButton
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -38,6 +43,10 @@ class CompanionActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)) {
+            showPhoneInstallHelp()
+            return
+        }
         requestPushPermissions()
         setContent {
             MaterialTheme {
@@ -46,6 +55,32 @@ class CompanionActivity : ComponentActivity() {
                 })
             }
         }
+    }
+
+    private fun showPhoneInstallHelp() {
+        val padding = (24 * resources.displayMetrics.density).toInt()
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            setPadding(padding, padding, padding, padding)
+        }
+        layout.addView(TextView(this).apply {
+            text = "This APK belongs on your watch. To open the face catalog on this phone, install phone-debug.apk from the GitHub release."
+            textSize = 18f
+        })
+        layout.addView(AndroidButton(this).apply {
+            text = "Open GitHub release"
+            setOnClickListener {
+                val url = Uri.parse("https://github.com/PatrickAuld/watches/releases/latest")
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, url))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    text = url.toString()
+                    setTextIsSelectable(true)
+                }
+            }
+        })
+        setContentView(layout)
     }
 
     private fun requestPushPermissions() {
