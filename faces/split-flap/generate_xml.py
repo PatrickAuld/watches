@@ -116,6 +116,7 @@ SLOTS = [
     (6, 8, f'({NOW_MINUTE} % 10)', f'({PREV_MINUTE} % 10)', range(10)),
 ]
 COLUMNS, ROWS = 11, 15
+FLIP_END = DELAY_PER_CELL * (COLUMNS + ROWS - 2) + 2 * HALF_FLIP
 
 
 def lit(value, digits, row, col):
@@ -171,7 +172,7 @@ def tile(parent, name, x, y, alpha):
     element(pin, 'Stroke', color=HINGE, thickness=1.2)
 
 
-def cell(scene_digits, scene_flaps, slot, row, col):
+def cell(scene_digits, scene_flaps, moving_flaps, slot, row, col):
     dc, dr, now, prev, digits = slot
     gc, gr = dc + col, dr + row
     cx = C + PITCH * (gc - (COLUMNS - 1) // 2)
@@ -189,11 +190,11 @@ def cell(scene_digits, scene_flaps, slot, row, col):
     p2 = f'clamp(({SECONDS} - {delay + HALF_FLIP:.3f}) / {HALF_FLIP}, 0, 1)'
     landing = f'clamp(({delay + 2 * HALF_FLIP:.3f} - {SECONDS}) * 60, 0, 1)'
 
-    cover = group(scene_flaps, f'{name}Cover', x, cy, CELL, HALF, alpha=0)
+    cover = group(moving_flaps, f'{name}Cover', x, cy, CELL, HALF, alpha=0)
     transform(cover, 'alpha', f'255 * {landing}')
     flap(cover, False, old)
 
-    top = group(scene_flaps, f'{name}Top', x, y, CELL, HALF, pivotX=0.5, pivotY=1, scaleY=0)
+    top = group(moving_flaps, f'{name}Top', x, y, CELL, HALF, pivotX=0.5, pivotY=1, scaleY=0)
     transform(top, 'scaleY', f'1 - {p1}')
     flap(top, True, old)
 
@@ -217,10 +218,16 @@ def build():
     ambient(numerals, 200)
     flaps = group(scene, 'flaps')
     ambient(flaps)
+    # The old faces are invisible after the ripple. Keep the new bottoms
+    # outside the branch, since they remain visible after landing.
+    condition = element(flaps, 'Condition')
+    expressions = element(condition, 'Expressions')
+    element(expressions, 'Expression', name='flipping').text = f'{SECONDS} < {FLIP_END:.3f}'
+    moving_flaps = element(condition, 'Compare', expression='flipping')
     for slot in SLOTS:
         for row in range(7):
             for col in range(5):
-                cell(numerals, flaps, slot, row, col)
+                cell(numerals, flaps, moving_flaps, slot, row, col)
 
     # Idle ripple: replays at every second, but only shown on gated seconds.
     ripple = group(scene, 'ripple', alpha=0)
@@ -518,18 +525,21 @@ def frame_durations(count):
     return [round((i + 1) * 1000 / WAKE_FPS) - round(i * 1000 / WAKE_FPS) for i in range(count)]
 
 
+def save_animation(name, frames):
+    # Google's APK memory evaluator can decode these lossless frames with
+    # method 4. It hits EOF on the method 6 encoding of the same animation.
+    frames[0].save(HERE / 'assets' / name, save_all=True, append_images=frames[1:],
+                   duration=frame_durations(len(frames)), loop=0, lossless=True, quality=100, method=4)
+
+
 def ripple():
     count = int(np.ceil(ripple_duration() * WAKE_FPS)) + 1
     frames = [ripple_frame(i / WAKE_FPS) for i in range(count)]
-    frames[0].save(HERE / 'assets' / 'ripple.webp', save_all=True, append_images=frames[1:],
-                   duration=frame_durations(count), loop=0, lossless=True, quality=100, method=6)
+    save_animation('ripple.webp', frames)
 
 
 def wake():
-    frames = wake_frames()
-    durations = frame_durations(len(frames))
-    frames[0].save(HERE / 'assets' / 'wake.webp', save_all=True, append_images=frames[1:],
-                   duration=durations, loop=0, lossless=True, quality=100, method=6)
+    save_animation('wake.webp', wake_frames())
     Image.new('RGBA', (SIZE, SIZE)).save(HERE / 'assets' / 'wake_thumbnail.png', optimize=True)
 
 

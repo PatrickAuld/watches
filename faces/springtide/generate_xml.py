@@ -39,13 +39,12 @@ and full moon) flare widest; neaps are quiet. The swell itself also
 swells a little at springs. Because 14.77 days does not divide 12 hours,
 the face never repeats exactly.
 
-WFF v4 has no paths or gradients, so the crests are polylines of short
-Line segments (a static PartDraw inside a Group rotated by the hand
-angle), and their glow is a stack of parallel thin spirals offset in
-depth with a Gaussian alpha profile -- thin butt-capped segments do not
-double up at joints the way wide translucent strokes do. The sea is
-concentric ellipses. The face is asset-free.
+The crests are polylines of short segments, and their glow is a stack of
+parallel thin spirals offset in depth with a Gaussian alpha profile. The
+generator rasterizes these fixed layers once. WFF rotates the resulting
+images and drives the swell brightness and flares from the current time.
 
+    python3 -m pip install CairoSVG
     python3 faces/springtide/generate_xml.py
 """
 from __future__ import annotations
@@ -53,7 +52,10 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+from cairosvg import svg2png
+
 OUT = Path(__file__).with_name("watchface.xml")
+ASSETS = OUT.parent / "assets"
 
 C = 225                 # dial centre
 R = 196                 # wave rim: where crests meet the dial's edge
@@ -147,9 +149,23 @@ def spiral_lines(wavelength, sign, offset, thickness, alpha, rgb_out, rgb_in,
         rgb = lerp3(rgb_in, rgb_out, (rm - R_MIN) / (R - R_MIN))
         color = argb(1, lerp3(bg or sea_rgb(rm), rgb, a)) if opaque else argb(a, rgb)
         out.append(
-            f'          <Line startX="{f(x0)}" startY="{f(y0)}" endX="{f(x1)}" endY="{f(y1)}">'
-            f'<Stroke color="{color}" thickness="{f(thickness)}" cap="{cap}" /></Line>')
+            f'<line x1="{f(x0)}" y1="{f(y0)}" x2="{f(x1)}" y2="{f(y1)}" '
+            f'stroke="#{color[3:]}" stroke-opacity="{int(color[1:3], 16) / 255}" '
+            f'stroke-width="{f(thickness)}" stroke-linecap="{cap.lower()}" />')
     return out
+
+
+def wave_image(resource, segments, ambient, swell_alpha=None):
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450">'
+    svg2png(bytestring=(svg + ''.join(segments) + '</svg>').encode(),
+            write_to=str(ASSETS / f'{resource}.png'))
+    lines = [f'      <PartImage x="0" y="0" width="450" height="450" alpha="{0 if ambient else 255}">']
+    if swell_alpha:
+        lines.append(f'        <Transform target="alpha" value="{swell_alpha}" />')
+    lines += [f'        <Variant mode="AMBIENT" target="alpha" value="{255 if ambient else 0}" />',
+              f'        <Image resource="{resource}" />',
+              '      </PartImage>']
+    return lines
 
 
 def wave_group(name, angle, wavelength, sign, glow_spacing, glow_lead, glow_trail,
@@ -189,22 +205,9 @@ def wave_group(name, angle, wavelength, sign, glow_spacing, glow_lead, glow_trai
     lines = [
         f'    <Group x="0" y="0" width="450" height="450" name="{name}">',
         f'      <Transform target="angle" value="{angle}" />',
-        f'      <PartDraw x="0" y="0" width="450" height="450" name="{name}-glow">',
-    ]
-    if swell_alpha:
-        lines.append(f'        <Transform target="alpha" value="{swell_alpha}" />')
-    lines += [
-        '        <Variant mode="AMBIENT" target="alpha" value="0" />',
-        *glow,
-        '      </PartDraw>',
-        f'      <PartDraw x="0" y="0" width="450" height="450" name="{name}-crest">',
-        '        <Variant mode="AMBIENT" target="alpha" value="0" />',
-        *core,
-        '      </PartDraw>',
-        f'      <PartDraw x="0" y="0" width="450" height="450" alpha="0" name="{name}-ambient">',
-        '        <Variant mode="AMBIENT" target="alpha" value="255" />',
-        *ambient,
-        '      </PartDraw>',
+        *wave_image(f'{name}_glow', glow, ambient=False, swell_alpha=swell_alpha),
+        *wave_image(f'{name}_crest', core, ambient=False),
+        *wave_image(f'{name}_ambient', ambient, ambient=True),
         f'      <PartDraw x="0" y="0" width="450" height="450" name="{name}-breaker">',
         '        <Variant mode="AMBIENT" target="alpha" value="170" />',
         *bead,
@@ -351,5 +354,6 @@ def build() -> str:
 
 
 if __name__ == "__main__":
+    ASSETS.mkdir(exist_ok=True)
     OUT.write_text(build())
     print(f"wrote {OUT} ({OUT.stat().st_size // 1024} KB)")

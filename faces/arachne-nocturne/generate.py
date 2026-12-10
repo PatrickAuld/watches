@@ -33,14 +33,17 @@ def coords(points):
     return ' '.join(f'{x:.2f},{y:.2f}' for x, y in points)
 
 
-def plate(name, size, body):
+def plate(name, size, body, crop=False):
     with tempfile.TemporaryDirectory() as tmp:
         svg = Path(tmp) / 'art.svg'
         png = Path(tmp) / 'art.png'
         svg.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{body}</svg>')
         subprocess.run(['inkscape', str(svg), '-w', str(size*3), '-o', str(png)], check=True, capture_output=True)
         with Image.open(png) as image:
-            image.resize((size, size), Image.Resampling.LANCZOS).save(ROOT/'assets'/f'{name}.png')
+            output = image.resize((size, size), Image.Resampling.LANCZOS)
+        left, top, right, bottom = output.getbbox() if crop else (0, 0, size, size)
+        output.crop((left, top, right, bottom)).save(ROOT/'assets'/f'{name}.png')
+        return dict(x=left, y=top, width=right-left, height=bottom-top)
 
 
 def dial():
@@ -114,42 +117,60 @@ def line(parent,p,q,color,width):
     add(shape,'Stroke',color=color,thickness=width)
 
 
+def weave(parent):
+    for loop in range(12):
+        condition = add(parent,'Condition')
+        expressions = add(condition,'Expressions')
+        add(expressions,'Expression',name='complete').text = f'{TURN} >= {loop + 1}'
+        add(expressions,'Expression',name='weaving').text = f'{TURN} >= {loop}'
+        complete = add(condition,'Compare',expression='complete')
+        weaving = add(condition,'Compare',expression='weaving')
+        segments = []
+        # The current turn still fades in span by span. Completed turns
+        # draw the same geometry from a single bitmap each.
+        for j in range(loop * 360, (loop + 1) * 360, 6):
+            a = math.radians(j)
+            light = (.5+.5*math.cos(a+.9))**1.6
+            rgb = [round(c+(h-c)*light) for c,h in zip((103,161,157),(255,211,144))]
+            color = '#'+bytes(rgb).hex()
+            part = add(weaving,'PartDraw',**FULL)
+            transform(part,'alpha',f'255 * clamp(({TURN} * 360 - {j}) / 6, 0, 1)')
+            for k in (j,j+3):
+                points = silk(k), silk(k+3)
+                line(part,*points,color,1.5)
+                segments.append(f'<polyline points="{coords(points)}" stroke="{color}" stroke-width="1.5" />')
+        name = f'silk_turn_{loop}'
+        image(complete,name,**plate(name,450,''.join(segments),crop=True))
+
+
 def build():
     root = ET.Element('WatchFace',width='450',height='450',clipShape='CIRCLE')
     add(root,'Metadata',key='CLOCK_TYPE',value='ANALOG')
     add(root,'Metadata',key='PREVIEW_TIME',value='08:10:00')
     scene = add(root,'Scene',backgroundColor='#000000')
-    active = add(scene,'Group',**FULL)
+    active = add(scene,'Group',name='active',**FULL)
     add(active,'Variant',mode='AMBIENT',target='alpha',value='0')
     image(active,'enamel',**FULL)
-    # A span catches warm light in the northwest and cool light on its return.
-    for j in range(0,4320,6):
-        a = math.radians(j)
-        light = (.5+.5*math.cos(a+.9))**1.6
-        rgb = [round(c+(h-c)*light) for c,h in zip((103,161,157),(255,211,144))]
-        part = add(active,'PartDraw',**FULL)
-        transform(part,'alpha',f'255 * clamp(({TURN} * 360 - {j}) / 6, 0, 1)')
-        for k in (j,j+3):
-            line(part,silk(k),silk(k+3),'#'+bytes(rgb).hex(),1.5)
-    orbit = add(active,'Group',**FULL)
+    weave(active)
+    orbit = add(active,'Group',name='orbit',**FULL)
     transform(orbit,'angle',ANGLE)
     r = f'(184 - 12.6 * {TURN} + 1.9 * sin(rad({TURN} * 120))) * (1 - 0.060 * abs(sin(rad({ANGLE} * 6))) * (1 + 0.28 * cos(rad({ANGLE}) - 1)))'
     pointer = add(orbit,'PartDraw',**FULL)
     for left,right in [((222,29),(225,33)),((225,33),(228,29))]:
         line(pointer,left,right,'#ffe5ac',2.3)
-    carrier = add(orbit,'Group',**FULL)
+    carrier = add(orbit,'Group',name='spider_carrier',**FULL)
     transform(carrier,'y',f'-({r})')
     image(carrier,'orb_weaver',x=198,y=198,width=54,height=54)
-    ambient = add(scene,'Group',alpha=0,**FULL)
+    ambient = add(scene,'Group',name='ambient',alpha=0,**FULL)
     add(ambient,'Variant',mode='AMBIENT',target='alpha',value='255')
     ticks = add(ambient,'PartDraw',**FULL)
     for a in range(0,360,30):
         line(ticks,point(195,a),point(202,a),'#81918a',1.5)
-    marker = add(ambient,'Group',**FULL)
+    marker = add(ambient,'Group',name='ambient_minute',**FULL)
     transform(marker,'angle','[MINUTE] * 6')
     mark = add(marker,'PartDraw',**FULL)
     line(mark,point(179,0),point(194,0),'#c8d6c6',3)
-    hour = add(ambient,'Group',**FULL)
+    hour = add(ambient,'Group',name='ambient_hour',**FULL)
     transform(hour,'angle','([HOUR_0_23] % 12) * 30 + [MINUTE] / 2')
     hour_mark = add(hour,'PartDraw',**FULL)
     line(hour_mark,point(145,0),point(159,0),'#d1b48d',5)

@@ -40,9 +40,10 @@ over ten minutes, so the numeral visibly changes into the next.
 - The window clock is the time shifted back by `WINDOW_LAG` (270 s):
   `CHANGE_SECONDS / 2 - HALFWAY_BEFORE_HOUR`. Window k therefore runs from
   k:04:30 to k+1:04:30, and its last ten minutes are the change.
-- Twelve window images (`scan_window_k`), each its own SOURCE/MASK group,
-  switched on by group alpha. Twelve images inside one MASK group would
-  intersect (destination-in) rather than alternate.
+- Twelve cropped window images (`scan_window_k`) share a SOURCE/MASK
+  group. A WFF condition chooses the single image that masks the sliding
+  sheet. The live dance, tick ring, and minute hand also each share one
+  sheet and mask, with their frame selected by a condition.
 - **Dance windows** (`scan_dance_k_p`): numeral k in frame p (parity
   (k + p) % 2) and frame p + 1 (the other parity), chained exactly like the
   hour windows. The hour sheet slides 3 px a frame, continuously, at six

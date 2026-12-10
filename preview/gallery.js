@@ -2,57 +2,76 @@ import { renderWatchFaceFrame } from './render-frame.js';
 import { loadCatalog, loadFace, prepare } from './render.js';
 
 const root = './';
-const thumbs = []; // { canvas, input, visible }
 const startedAt = performance.now();
-// Per-frame time budget shared by all thumbnails, so a full gallery keeps
-// scrolling smoothly: each frame draws as many on-screen faces as fit,
-// continuing round-robin from where the last frame stopped.
+// Share the frame budget across visible thumbnails, resuming where the
+// previous pass stopped so an expensive face cannot starve its neighbors.
 const BUDGET_MS = 10;
+const thumbs = new Map();
 let cursor = 0;
 let looping = false;
 
-function draw(thumb) {
-  return renderWatchFaceFrame(thumb.canvas, { ...thumb.input, width: 450, height: 450 },
-    performance.now() - startedAt, new Date());
+function schedule() {
+  if (looping || document.hidden || ![...thumbs.values()].some(thumb => thumb.visible && thumb.input)) return;
+  looping = true;
+  requestAnimationFrame(loop);
+}
+
+function fail(thumb, error) {
+  observer.unobserve(thumb.canvas);
+  thumbs.delete(thumb.canvas);
+  thumb.canvas.closest('.thumb').classList.add('thumb-error');
+  console.warn(`${thumb.entry.slug}: ${error.message}`);
 }
 
 async function loop() {
-  looping = true;
-  const visible = thumbs.filter(t => t.visible);
+  const visible = [...thumbs.values()].filter(thumb => thumb.visible && thumb.input);
   const deadline = performance.now() + BUDGET_MS;
-  for (let drawn = 0; drawn < visible.length; drawn++) {
+  for (let drawn = 0; drawn < visible.length && !document.hidden; drawn++) {
     const thumb = visible[cursor++ % visible.length];
-    try { await draw(thumb); } catch (error) { console.warn(error); }
-    if (performance.now() > deadline) break;
+    if (!thumb.visible) continue;
+    const time = new Date();
+    const second = Math.floor(time.getTime() / 1000);
+    const size = Math.min(450, Math.ceil(thumb.canvas.clientWidth * devicePixelRatio));
+    if (!size || (!thumb.input.updatesWithinSecond && thumb.second === second && thumb.size === size)) continue;
+    try {
+      await renderWatchFaceFrame(thumb.canvas, { ...thumb.input, width: size, height: size },
+        performance.now() - startedAt, time);
+      thumb.second = second;
+      thumb.size = size;
+    } catch (error) {
+      fail(thumb, error);
+    }
+    if (performance.now() >= deadline) break;
   }
-  looping = !document.hidden;
-  if (looping) requestAnimationFrame(loop);
+  looping = false;
+  schedule();
 }
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !looping) requestAnimationFrame(loop);
-});
+document.addEventListener('visibilitychange', schedule);
+
+async function load(thumb) {
+  try {
+    thumb.input = await prepare(await loadFace(root, thumb.entry));
+    schedule();
+  } catch (error) {
+    fail(thumb, error);
+  }
+}
 
 const observer = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
-    const thumb = thumbs.find(t => t.canvas === target);
-    if (thumb) thumb.visible = isIntersecting;
+    const thumb = thumbs.get(target);
+    if (!thumb) continue;
+    thumb.visible = isIntersecting;
+    if (isIntersecting && !thumb.loading) thumb.loading = load(thumb);
   }
+  schedule();
 });
 
-const catalog = await loadCatalog(root);
-await Promise.all(catalog.filter(entry => entry.xml).map(async entry => {
-  const canvas = document.querySelector(`canvas[data-face="${entry.slug}"]`);
-  if (!canvas) return;
-  try {
-    const thumb = { canvas, input: await prepare(await loadFace(root, entry)), visible: false };
-    thumbs.push(thumb);
-    observer.observe(canvas);
-    await draw(thumb);
-  } catch (error) {
-    canvas.closest('.thumb').classList.add('thumb-error');
-    console.warn(`${entry.slug}: ${error.message}`);
-  }
-}));
-looping = true;
-requestAnimationFrame(loop);
+const catalog = new Map((await loadCatalog(root)).map(entry => [entry.slug, entry]));
+for (const canvas of document.querySelectorAll('canvas[data-face]')) {
+  const entry = catalog.get(canvas.dataset.face);
+  if (!entry?.xml) continue;
+  thumbs.set(canvas, { canvas, entry, visible: false });
+  observer.observe(canvas);
+}

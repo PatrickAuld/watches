@@ -29,7 +29,7 @@
     <Group name="Beetle" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <Transform target="angle" value="[SECOND_MILLISECOND] * 6" />
-      <Group x="207" y="10" width="36" height="17">
+      <Group name="beetle_legs" x="207" y="10" width="36" height="17">
         <Transform target="angle" value="2 * sin([SECOND_MILLISECOND] * 12.56637)" />
         <PartDraw x="9" y="1" width="9" height="7">
           <Transform target="angle" value="-12 * sin([SECOND_MILLISECOND] * 12.56637)" />

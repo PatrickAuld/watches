@@ -72,6 +72,7 @@ Minutes: a rubber-hose hand, also a Scanimation
     at rest.
 """
 from pathlib import Path
+from textwrap import indent
 import math
 
 import numpy as np
@@ -286,9 +287,11 @@ def dance_windows():
     return out
 
 
-def crop(alpha):
+def crop(alpha, padding=0):
     ys, xs = np.nonzero(alpha > 0)
-    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    height, width = alpha.shape
+    x0, y0 = max(0, xs.min() - padding), max(0, ys.min() - padding)
+    x1, y1 = min(width, xs.max() + 1 + padding), min(height, ys.max() + 1 + padding)
     return alpha[y0:y1, x0:x1], (int(x0), int(y0), int(x1 - x0), int(y1 - y0))
 
 
@@ -532,121 +535,101 @@ def attr(expr):
     return expr.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def hour_ink(name, shown, x_expr, resource, box=(0, 0, SIZE, SIZE)):
-    """One hour window: the hour sheet masked by a two-frame window image.
-
-    Each window is its own SOURCE/MASK group (switched by group alpha): several
-    images inside one MASK group would intersect, not alternate.
-    """
+def image(resource, box=(0, 0, SIZE, SIZE)):
     x, y, w, h = box
-    return f"""      <Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="{name}">
-        <Transform target="alpha" value="{attr(shown)} ? 255 : 0" />
-        <Group x="{-HOUR_PERIOD}" y="0" width="{SIZE + HOUR_PERIOD}" height="{SIZE}" renderMode="SOURCE" name="{name}_rules">
-          <Transform target="x" value="{attr(x_expr)}" />
-          <PartImage x="0" y="0" width="{SIZE + HOUR_PERIOD}" height="{SIZE}">
-            <Image resource="scan_sheet_hour" />
-          </PartImage>
-        </Group>
-        <Group x="0" y="0" width="{SIZE}" height="{SIZE}" renderMode="MASK" name="{name}_window">
-          <PartImage x="{x}" y="{y}" width="{w}" height="{h}">
-            <Image resource="{resource}" />
-          </PartImage>
-        </Group>
-      </Group>"""
+    return (f'<PartImage x="{x}" y="{y}" width="{w}" height="{h}">\n'
+            f'  <Image resource="{resource}" />\n'
+            '</PartImage>')
 
 
-def hour_layers(dance_boxes):
-    """Live: dance windows, then the change window. Ambient: the plain hour chain."""
-    live, still = [], []
-    for k in range(12):
-        for p, box in enumerate(dance_boxes[k]):
-            live.append(hour_ink(f"hour_dance_{k}_{p}",
-                                 f"{WINDOW} == {k} && {DANCING} && {DANCE_FRAME} == {p}",
-                                 DANCE_X, f"scan_dance_{k}_{p}", box))
-        live.append(hour_ink(f"hour_change_{k}", f"{WINDOW} == {k} && !({DANCING})",
-                             HOUR_X, f"scan_window_{k}"))
-        still.append(hour_ink(f"hour_still_{k}", f"{WINDOW} == {k}", HOUR_X, f"scan_window_{k}"))
-    nl = chr(10)
-    return f"""    <Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="hours_live">
-      <Variant mode="AMBIENT" target="alpha" value="0" />
-{nl.join(live)}
-    </Group>
-    <Group x="0" y="0" width="{SIZE}" height="{SIZE}" alpha="0" name="hours_ambient">
-      <Variant mode="AMBIENT" target="alpha" value="255" />
-{nl.join(still)}
-    </Group>"""
+def select(expression, branches):
+    """Choose a single image or a nested selector by a zero-based index."""
+    branches = list(branches)
+    return '\n'.join([
+        '<Condition>',
+        '  <Expressions>',
+        *(f'    <Expression name="frame_{i}">{attr(expression)} == {i}</Expression>'
+          for i in range(len(branches))),
+        '  </Expressions>',
+        *(f'  <Compare expression="frame_{i}">\n{indent(branch, "    ")}\n  </Compare>'
+          for i, branch in enumerate(branches)),
+        '</Condition>',
+    ])
+
+
+def masked_window(name, sheet, sheet_box, axis, offset, windows, ambient=None):
+    """All windows in a layer share one moving sheet and one mask surface."""
+    x, y, w, h = sheet_box
+    alpha = ' alpha="0"' if ambient is True else ''
+    variant = (f'\n  <Variant mode="AMBIENT" target="alpha" value="{255 if ambient else 0}" />'
+               if ambient is not None else '')
+    return f'''<Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="{name}"{alpha}>{variant}
+  <Group x="{x}" y="{y}" width="{w}" height="{h}" renderMode="SOURCE" name="{name}_rules">
+    <Transform target="{axis}" value="{attr(offset)}" />
+{indent(image(sheet, (0, 0, w, h)), '    ')}
+  </Group>
+  <Group x="0" y="0" width="{SIZE}" height="{SIZE}" renderMode="MASK" name="{name}_window">
+{indent(windows, '    ')}
+  </Group>
+</Group>'''
+
+
+def hour_layers(window_boxes, dance_boxes):
+    still = select(WINDOW, (image(f'scan_window_{hour}', box) for hour, box in enumerate(window_boxes)))
+    dance = select(WINDOW, (
+        select(DANCE_FRAME, (image(f'scan_dance_{hour}_{frame}', box)
+                             for frame, box in enumerate(boxes)))
+        for hour, boxes in enumerate(dance_boxes)))
+    live = f'''<Condition>
+  <Expressions>
+    <Expression name="dancing">{attr(DANCING)}</Expression>
+  </Expressions>
+  <Compare expression="dancing">
+{indent(dance, '    ')}
+  </Compare>
+  <Default>
+{indent(still, '    ')}
+  </Default>
+</Condition>'''
+    sheet_box = (-HOUR_PERIOD, 0, SIZE + HOUR_PERIOD, SIZE)
+    live_layer = masked_window('hours_live', 'scan_sheet_hour', sheet_box, 'x',
+                               f'({DANCING}) ? {DANCE_X} : {HOUR_X}', live, ambient=False)
+    ambient_layer = masked_window('hours_ambient', 'scan_sheet_hour', sheet_box, 'x',
+                                  HOUR_X, still, ambient=True)
+    return indent(f'{live_layer}\n{ambient_layer}', '    ')
 
 
 def hand_layers():
     """The minute hand: backing, live windows and ambient still, rotated together."""
     x, y, w, h = HAND_BOX
-    live = []
-    for p in range(HAND_FRAMES):
-        live.append(f"""        <Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="hand_{p}">
-          <Transform target="alpha" value="{attr(HAND_FRAME)} == {p} ? 255 : 0" />
-          <Group x="{x}" y="{y - MINUTE_PERIOD}" width="{w}" height="{h + MINUTE_PERIOD}" renderMode="SOURCE" name="hand_{p}_rungs">
-            <Transform target="y" value="{attr(HAND_Y)}" />
-            <PartImage x="0" y="0" width="{w}" height="{h + MINUTE_PERIOD}">
-              <Image resource="scan_sheet_hand" />
-            </PartImage>
-          </Group>
-          <Group x="0" y="0" width="{SIZE}" height="{SIZE}" renderMode="MASK" name="hand_{p}_window">
-            <PartImage x="{x}" y="{y}" width="{w}" height="{h}">
-              <Image resource="scan_hand_{p}" />
-            </PartImage>
-          </Group>
-        </Group>""")
-    nl = chr(10)
-    return f"""    <Group x="0" y="0" width="{SIZE}" height="{SIZE}" pivotX="0.5" pivotY="0.5" name="minute_hand">
+    windows = select(HAND_FRAME, (image(f'scan_hand_{frame}', HAND_BOX)
+                                  for frame in range(HAND_FRAMES)))
+    live = masked_window('hand_live', 'scan_sheet_hand', (x, y - MINUTE_PERIOD, w, h + MINUTE_PERIOD),
+                         'y', HAND_Y, windows, ambient=False)
+    return f'''    <Group x="0" y="0" width="{SIZE}" height="{SIZE}" pivotX="0.5" pivotY="0.5" name="minute_hand">
       <Transform target="angle" value="{attr(HAND_ANGLE)}" />
-      <PartImage x="{x}" y="{y}" width="{w}" height="{h}" name="minute_hand_backing">
-        <Image resource="scan_hand_backing" />
-      </PartImage>
-      <Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="hand_live">
-        <Variant mode="AMBIENT" target="alpha" value="0" />
-{nl.join(live)}
-      </Group>
+{indent(image('scan_hand_backing', HAND_BOX), '      ')}
+{indent(live, '      ')}
       <Group x="0" y="0" width="{SIZE}" height="{SIZE}" alpha="0" name="hand_ambient">
         <Variant mode="AMBIENT" target="alpha" value="255" />
-        <PartImage x="{x}" y="{y}" width="{w}" height="{h}">
-          <Image resource="scan_hand_still" />
-        </PartImage>
+{indent(image('scan_hand_still', HAND_BOX), '        ')}
       </Group>
-    </Group>"""
+    </Group>'''
 
 
 def tick_layers(tick_boxes):
     """Live: the dancing ring windows. Ambient: the ticks printed still."""
-    live = []
-    for p, (x, y, w, h) in enumerate(tick_boxes):
-        live.append(f"""      <Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="ticks_{p}">
-        <Transform target="alpha" value="{attr(TICK_FRAME)} == {p} ? 255 : 0" />
-        <Group x="{-MINUTE_PERIOD}" y="0" width="{SIZE + MINUTE_PERIOD}" height="{SIZE}" renderMode="SOURCE" name="ticks_{p}_rules">
-          <Transform target="x" value="{attr(TICK_X)}" />
-          <PartImage x="0" y="0" width="{SIZE + MINUTE_PERIOD}" height="{SIZE}">
-            <Image resource="scan_sheet_minute" />
-          </PartImage>
-        </Group>
-        <Group x="0" y="0" width="{SIZE}" height="{SIZE}" renderMode="MASK" name="ticks_{p}_window">
-          <PartImage x="{x}" y="{y}" width="{w}" height="{h}">
-            <Image resource="scan_ticks_{p}" />
-          </PartImage>
-        </Group>
-      </Group>""")
-    nl = chr(10)
-    return f"""    <Group x="0" y="0" width="{SIZE}" height="{SIZE}" name="ticks_live">
-      <Variant mode="AMBIENT" target="alpha" value="0" />
-{nl.join(live)}
-    </Group>
+    windows = select(TICK_FRAME, (image(f'scan_ticks_{frame}', box) for frame, box in enumerate(tick_boxes)))
+    live = masked_window('ticks_live', 'scan_sheet_minute', (-MINUTE_PERIOD, 0, SIZE + MINUTE_PERIOD, SIZE),
+                         'x', TICK_X, windows, ambient=False)
+    return f'''{indent(live, '    ')}
     <Group x="0" y="0" width="{SIZE}" height="{SIZE}" alpha="0" name="ticks_ambient">
       <Variant mode="AMBIENT" target="alpha" value="255" />
-      <PartImage x="0" y="0" width="{SIZE}" height="{SIZE}" name="minute_markings_print">
-        <Image resource="scan_minute_print" />
-      </PartImage>
-    </Group>"""
+{indent(image('scan_minute_print'), '      ')}
+    </Group>'''
 
 
-def xml(dance_boxes, tick_boxes):
+def xml(window_boxes, dance_boxes, tick_boxes, cap_box):
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <!-- Generated by generate_xml.py. Edit the generator, not this file. -->
 <WatchFace width="{SIZE}" height="{SIZE}">
@@ -660,11 +643,9 @@ def xml(dance_boxes, tick_boxes):
       <Image resource="scan_hour_print" />
     </PartImage>
 {tick_layers(tick_boxes)}
-{hour_layers(dance_boxes)}
+{hour_layers(window_boxes, dance_boxes)}
 {hand_layers()}
-    <PartImage x="0" y="0" width="{SIZE}" height="{SIZE}" name="minute_cap">
-      <Image resource="scan_hand_cap" />
-    </PartImage>
+{indent(image('scan_hand_cap', cap_box), '    ')}
   </Scene>
 </WatchFace>
 """
@@ -692,15 +673,19 @@ def main():
     msheet = minute_sheet()
     hwindows, hsheet_hand, hstill = hand_windows(), hand_sheet(), hand_still()
     back, cap = hand_backing(), hand_cap()
+    window_boxes = []
     for k, window in enumerate(windows):
-        save_alpha(window, f"scan_window_{k}")
+        trimmed, box = crop(window, padding=1)
+        save_alpha(trimmed, f"scan_window_{k}")
+        window_boxes.append(box)
     for p, alpha in enumerate(hwindows):
         save_alpha(alpha, f"scan_hand_{p}")
     save_alpha(hsheet_hand, "scan_sheet_hand", MINUTE_INK)
     save_alpha(hstill, "scan_hand_still", MINUTE_INK)
     save_alpha(msheet, "scan_sheet_minute", MINUTE_INK)
     save_alpha(back, "scan_hand_backing", "#FF000000")
-    save_alpha(cap, "scan_hand_cap", MINUTE_INK)
+    trimmed_cap, cap_box = crop(cap, padding=1)
+    save_alpha(trimmed_cap, "scan_hand_cap", MINUTE_INK)
     save_alpha(hsheet, "scan_sheet_hour", HOUR_INK)
     save_alpha(plate, "scan_plate", PLATE_PRINT)
     save_alpha(mprint, "scan_minute_print", MINUTE_PRINT)
@@ -712,8 +697,8 @@ def main():
     for k, row in enumerate(dances):
         for p, (alpha, _) in enumerate(row):
             save_alpha(alpha, f"scan_dance_{k}_{p}")
-    (HERE / "watchface.xml").write_text(xml([[box for _, box in row] for row in dances],
-                                            [box for _, box in twindows]))
+    (HERE / "watchface.xml").write_text(xml(window_boxes, [[box for _, box in row] for row in dances],
+                                            [box for _, box in twindows], cap_box))
 
     layers = (windows, hsheet, plate, mprint, hwindows, hsheet_hand, hstill, msheet, back, cap,
               dances, hprint, twindows)

@@ -28,21 +28,27 @@ swept angle
 
     PHI = ([HOUR_0_23] % 12) * 360 + [MINUTE_SECOND] * 6   (0..4320)
 
-The spiral is 864 chord segments, one per 5 degrees of sweep, each
-gated by a clamp() alpha transform on PHI (the Perihelion tail
-idiom). The spider's radius cannot be an expression, so she exists
+The spiral is 864 chord segments, one per 5 degrees of sweep. At the
+weaving front, each segment fades in based on PHI. A completed turn
+draws one rasterized spiral instead. The spider's radius cannot be an expression, so she exists
 12 times -- one copy per loop, parked at that loop's mid radius in
 a single group rotated by the minute angle -- and an alpha step on
-PHI shows only the current loop's copy. The face is asset-free.
+PHI shows only the current loop's copy.
 
+    python3 -m pip install CairoSVG Pillow
     python3 faces/arachne-meridian/generate_xml.py
 """
 from __future__ import annotations
 
 import math
+from io import BytesIO
 from pathlib import Path
 
+from cairosvg import svg2png
+from PIL import Image
+
 OUT = Path(__file__).with_name("watchface.xml")
+ASSETS = OUT.parent / "assets"
 
 BG = "#060A1C"
 CENTRE = 225
@@ -218,19 +224,47 @@ def woven_spiral():
     Older loops are deeper gold; the newest thread is brightest."""
     parts = ['    <Group x="0" y="0" width="450" height="450" name="woven-spiral">',
              '      <Variant mode="AMBIENT" target="alpha" value="0" />']
-    for j in range(0, SWEEP, STEP):
-        vis = f"(clamp(({PHI} - {j} + 12) / {FADE}, 0, 1) * 255)"
-        x1, y1 = spiral_pt(j)
-        x2, y2 = spiral_pt(j + STEP)
-        t = j / SWEEP
-        seg_color = argb(round(150 + 85 * t),
-                         tuple(round(a + (b - a) * t)
-                               for a, b in [(216, 246), (194, 232), (130, 186)]))
+    ASSETS.mkdir(exist_ok=True)
+    for start in range(0, SWEEP, 360):
+        resource = f'silk_turn_{start // 360}'
+        segments, live = [], []
+        for j in range(start, start + 360, STEP):
+            vis = f"(clamp(({PHI} - {j} + 12) / {FADE}, 0, 1) * 255)"
+            x1, y1 = spiral_pt(j)
+            x2, y2 = spiral_pt(j + STEP)
+            t = j / SWEEP
+            alpha = round(150 + 85 * t)
+            seg_color = argb(alpha, tuple(round(a + (b - a) * t)
+                                          for a, b in [(216, 246), (194, 232), (130, 186)]))
+            segments.append(f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" '
+                            f'stroke="#{seg_color[3:]}" stroke-opacity="{alpha / 255}" stroke-width="1.7" />')
+            live += [
+                '          <PartDraw x="0" y="0" width="450" height="450">',
+                f'            <Transform target="alpha" value="{vis}" />',
+                '            ' + line(x1, y1, x2, y2, seg_color, 1.7).strip(),
+                '          </PartDraw>']
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450">'
+        with Image.open(BytesIO(svg2png(bytestring=(svg + ''.join(segments) + '</svg>').encode()))) as image:
+            x, y, right, bottom = image.getbbox()
+            image.crop((x, y, right, bottom)).save(ASSETS / f'{resource}.png')
+        # Keep both turns eligible across the hour boundary until the
+        # last span of the previous turn has faded fully into view.
+        finished = start + 360 - STEP + FADE - 12
         parts += [
-            '      <PartDraw x="0" y="0" width="450" height="450">',
-            f'        <Transform target="alpha" value="{vis}" />',
-            '        ' + line(x1, y1, x2, y2, seg_color, 1.7).strip(),
-            '      </PartDraw>']
+            '      <Condition>',
+            '        <Expressions>',
+            f'          <Expression name="complete">{PHI} &gt;= {finished}</Expression>',
+            f'          <Expression name="weaving">{PHI} &gt; {start - 12}</Expression>',
+            '        </Expressions>',
+            '        <Compare expression="complete">',
+            f'          <PartImage x="{x}" y="{y}" width="{right - x}" height="{bottom - y}">',
+            f'            <Image resource="{resource}" />',
+            '          </PartImage>',
+            '        </Compare>',
+            '        <Compare expression="weaving">',
+            *live,
+            '        </Compare>',
+            '      </Condition>']
     parts += ['    </Group>']
     return "\n".join(parts)
 

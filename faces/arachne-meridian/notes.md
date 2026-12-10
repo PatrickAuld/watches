@@ -65,3 +65,8 @@ so long outer spans sag more), the twelve loop pitches are uneven
 degree or so off true with slightly varied lengths, and the thread
 carries a small deterministic wobble. The timekeeping stays exact —
 only the silk is imperfect.
+
+The current generator uses CairoSVG and Pillow to bake each completed turn
+into a cropped bitmap. At the weaving front, the original chord segments
+still fade in as the spider passes. At an hour boundary both turns can
+render their live segments until the previous one has reached full opacity.

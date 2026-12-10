@@ -13,8 +13,8 @@ behind. One body carries both readings.
 WFF v4 has no gradient fill, so every soft thing here is nested
 ellipses whose per-layer alphas are solved to hit a target composite
 profile (the Syzygy construction). The tail is 118 dust particles, one
-every three degrees of trail behind the head, each in its own full-dial
-Group rotated to (head angle - offset). A particle's visibility is an
+every three degrees of trail behind the head. The tail rotates with the
+head, while each particle has a fixed angular offset. Its visibility is an
 alpha transform on the minutes: clamp((minutes*6 - offset) / 8) --
 particles further back than the current minute count are simply not
 there yet, and the last eight degrees feather in. Particle size,
@@ -150,11 +150,11 @@ def starfield():
             # sparkle cross on the brightest few
             L = 6.5
             parts.append(
-                f'          <Rect x="{f(x - L)}" y="{f(y - 0.7)}" width="{f(2 * L)}" height="1.4">'
-                f'<Fill color="{argb(round(alpha * 0.8), tint)}" /></Rect>')
+                f'          <Rectangle x="{f(x - L)}" y="{f(y - 0.7)}" width="{f(2 * L)}" height="1.4">'
+                f'<Fill color="{argb(round(alpha * 0.8), tint)}" /></Rectangle>')
             parts.append(
-                f'          <Rect x="{f(x - 0.7)}" y="{f(y - L)}" width="1.4" height="{f(2 * L)}">'
-                f'<Fill color="{argb(round(alpha * 0.8), tint)}" /></Rect>')
+                f'          <Rectangle x="{f(x - 0.7)}" y="{f(y - L)}" width="1.4" height="{f(2 * L)}">'
+                f'<Fill color="{argb(round(alpha * 0.8), tint)}" /></Rectangle>')
         n += 1
     parts += ['      </PartDraw>', '    </Group>']
     return "\n".join(parts)
@@ -206,10 +206,9 @@ def tail_particle(k: int) -> str:
     peak = 0.42 + 0.22 * decay ** 0.9
     vis = f"(clamp((({TAIL_SPAN}) - {delta}) / {FEATHER}, 0, 1) * 255)"
     parts = [
-        f'      <Group x="0" y="0" width="450" height="450" name="tail-{k}">',
-        f'        <Transform target="angle" value="({HEAD_ANGLE} - {delta})" />',
-        '        <PartDraw x="0" y="0" width="450" height="450">',
-        f'          <Transform target="alpha" value="{vis}" />']
+        f'      <Group x="0" y="0" width="450" height="450" angle="{-delta}" name="tail-{k}">',
+        f'        <Transform target="alpha" value="{vis}" />',
+        '        <PartDraw x="0" y="0" width="450" height="450">']
     parts += layered_disc(px, py, r_out, 5,
                           lambda tt, p=peak: p * (1 - tt) ** 1.6,
                           ramp3(TAIL_OUTER, t), ramp3(TAIL_INNER, t),
@@ -226,7 +225,8 @@ def tail_particle(k: int) -> str:
 def tail():
     parts = [
         '    <Group x="0" y="0" width="450" height="450" name="tail">',
-        '      <Variant mode="AMBIENT" target="alpha" value="0" />']
+        '      <Variant mode="AMBIENT" target="alpha" value="0" />',
+        f'      <Transform target="angle" value="{HEAD_ANGLE}" />']
     parts += [tail_particle(k) for k in range(1, TAIL_MAX // TAIL_STEP + 1)]
     parts += ['    </Group>']
     return "\n".join(parts)
@@ -252,11 +252,11 @@ def head():
                           (255, 205, 130), (255, 252, 240), color_exp=0.6)
     # the glint: a small four-point sparkle on the nucleus
     parts.append(
-        f'          <Rect x="{f(CENTRE - 15)}" y="{f(cy - 0.9)}" width="30" height="1.8">'
-        f'<Fill color="#BFFFFFFF" /></Rect>')
+        f'          <Rectangle x="{f(CENTRE - 15)}" y="{f(cy - 0.9)}" width="30" height="1.8">'
+        f'<Fill color="#BFFFFFFF" /></Rectangle>')
     parts.append(
-        f'          <Rect x="{f(CENTRE - 0.9)}" y="{f(cy - 15)}" width="1.8" height="30">'
-        f'<Fill color="#BFFFFFFF" /></Rect>')
+        f'          <Rectangle x="{f(CENTRE - 0.9)}" y="{f(cy - 15)}" width="1.8" height="30">'
+        f'<Fill color="#BFFFFFFF" /></Rectangle>')
     parts += ['      </PartDraw>', '    </Group>']
     return "\n".join(parts)
 

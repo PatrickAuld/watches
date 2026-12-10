@@ -24,6 +24,8 @@ let input = null;
 let looping = false;
 let paused = false;
 let prepareVersion = 0;
+let lastFrame;
+let ambientTransitionEnd = 0;
 const startedAt = performance.now();
 
 async function init() {
@@ -117,23 +119,29 @@ async function render() {
     paused = false;
     if (!looping) requestAnimationFrame(loop);
   } catch (error) {
+    if (version !== prepareVersion) return;
     showPlaceholder(`Render error: ${error.message}`);
   }
 }
 
 async function loop() {
-  looping = !paused;
-  if (paused) return;
-  try {
-    await renderWatchFaceFrame(canvas, {
-      ...input,
-      width: 450,
-      height: 450,
-      ambient: ambientToggle.checked,
-    }, performance.now() - startedAt, new Date(Date.now() + offset));
-  } catch (error) {
-    looping = false;
-    return showPlaceholder(`Render error: ${error.message}`);
+  looping = !paused && Boolean(input);
+  if (!looping) return;
+  const elapsed = performance.now() - startedAt;
+  const time = new Date(Date.now() + offset);
+  const ambient = ambientToggle.checked;
+  const second = Math.floor(time.getTime() / 1000);
+  const frame = { input, ambient, offset, second };
+  if (lastFrame && lastFrame.ambient !== ambient) ambientTransitionEnd = elapsed + 1000;
+  if (input.updatesWithinSecond || elapsed <= ambientTransitionEnd || !lastFrame ||
+      lastFrame.input !== input || lastFrame.offset !== offset || lastFrame.second !== second) {
+    try {
+      await renderWatchFaceFrame(canvas, { ...input, width: 450, height: 450, ambient }, elapsed, time);
+      lastFrame = frame;
+    } catch (error) {
+      looping = false;
+      return showPlaceholder(`Render error: ${error.message}`);
+    }
   }
   // requestAnimationFrame pauses on its own while the tab is hidden.
   if (input) requestAnimationFrame(loop);

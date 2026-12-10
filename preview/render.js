@@ -18,6 +18,15 @@ function parseXml(text) {
   return new DOMParser().parseFromString(text, 'application/xml');
 }
 
+// Skip paints within a second only when the scene's inputs are known to
+// stay constant. Leave animations and unfamiliar data sources at frame rate.
+function updatesWithinSecond(doc, xml) {
+  if (doc.querySelector('Animation, AnimationController, AnalogClock, DigitalClock, Gyro, Images, PartAnimatedImage, Photos, TimeText') ||
+      /\b(?:rand|icuText|icuBestText)\s*\(/.test(xml)) return true;
+  return [...xml.matchAll(/\[([A-Z][\w.]*)\]/g)].some(([, source]) =>
+    !/^(?:SECOND|MINUTE(?:_SECOND)?|HOUR_(?:0_11|0_23|1_12|1_24)|DAY_OF_WEEK|SECONDS_SINCE_EPOCH|IS_AMBIENT|CONFIGURATION\..+|REFERENCE\..+)$/.test(source));
+}
+
 function readOptions(config, tag, labels) {
   return [...config.querySelectorAll(`:scope > ${tag}`)].map(option => {
     const id = option.getAttribute('id');
@@ -116,7 +125,8 @@ export async function prepare(face, { style, palette } = {}) {
     }
   }
 
-  return { xml: new XMLSerializer().serializeToString(doc), assets, configuration };
+  const xml = new XMLSerializer().serializeToString(doc);
+  return { xml, assets, configuration, updatesWithinSecond: updatesWithinSecond(doc, xml) };
 }
 
 async function tintImage(bytes, color) {

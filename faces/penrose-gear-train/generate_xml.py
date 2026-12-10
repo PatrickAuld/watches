@@ -459,7 +459,7 @@ HANDS = {  # length, tail, width, colour
 def gear_xml(g: Gear, indent="    ") -> str:
     box = gear_box(g)
     a = g.arbor
-    return (f'{indent}<Group x="{fmt(a.x - box)}" y="{fmt(a.y - box)}" width="{2 * box}" height="{2 * box}" '
+    return (f'{indent}<Group x="{round(a.x) - box}" y="{round(a.y) - box}" width="{2 * box}" height="{2 * box}" '
             f'pivotX="0.5" pivotY="0.5" name="{g.name}">\n'
             f'{indent}  <Transform target="angle" value="{angle_expr(a, g.offset)}" />\n'
             f'{indent}  <PartImage x="0" y="0" width="{2 * box}" height="{2 * box}"><Image resource="gear_{g.name}" /></PartImage>\n'
@@ -477,7 +477,7 @@ def hand_xml(a: Arbor) -> str:
             f'        <Ellipse x="{fmt(c - 4.5)}" y="{fmt(c - 4.5)}" width="9" height="9"><Fill color="{color}" /></Ellipse>\n'
             f'        <Ellipse x="{fmt(c - 1.6)}" y="{fmt(c - 1.6)}" width="3.2" height="3.2"><Fill color="{BG}" /></Ellipse>\n')
     ambient = '      <Variant mode="AMBIENT" target="alpha" value="0" />\n' if a.hand == "second" else ""
-    return (f'    <Group x="{fmt(a.x - box)}" y="{fmt(a.y - box)}" width="{2 * box}" height="{2 * box}" '
+    return (f'    <Group x="{round(a.x) - box}" y="{round(a.y) - box}" width="{2 * box}" height="{2 * box}" '
             f'pivotX="0.5" pivotY="0.5" name="{a.hand}_hand">\n'
             f'{ambient}'
             f'      <Transform target="angle" value="{angle_expr(a, 0)}" />\n'
