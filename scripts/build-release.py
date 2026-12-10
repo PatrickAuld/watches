@@ -10,14 +10,15 @@ import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FACE_INPUTS = {"watchface.xml", "face.yaml", "strings.xml", "preview.png"}
-SHARED_APK_INPUTS = {
+FACE_INPUTS = ("watchface.xml", "face.yaml", "strings.xml", "preview.png", "assets/")
+GRADLE_INPUTS = (
     "build.gradle.kts", "settings.gradle.kts", "gradle.properties", "gradlew",
-    "scripts/prepare-face-apk.py",
-}
+    "gradle/",
+)
+FACE_BUILD_INPUTS = (*GRADLE_INPUTS, "watchface/", "scripts/prepare-face-apk.py")
 
 
 def run(*command):
@@ -46,38 +47,80 @@ def discover_faces():
     return faces
 
 
-def release_plan(faces, base):
-    affected = set(faces)
-    if base:
-        commit = run("git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}").strip()
-        paths = os.fsdecode(subprocess.check_output(
-            ["git", "diff", "--name-only", "--no-renames", "-z", commit, "HEAD"], cwd=ROOT
-        )).split("\0")
-        shared_change = any(
-            path in SHARED_APK_INPUTS or path.startswith(("watchface/", "gradle/")) for path in paths
-        )
-        if not shared_change:
-            affected = set()
-            for path in paths:
-                parts = PurePosixPath(path).parts
-                if len(parts) == 3 and parts[0] == "faces" and parts[2] in FACE_INPUTS:
-                    affected.add(parts[1])
-                elif len(parts) > 3 and parts[0] == "faces" and parts[2] == "assets":
-                    affected.add(parts[1])
-    return [slug for slug, face in faces.items() if slug in affected and face["status"] == "promoted"]
+def release_commit(tag):
+    catalog = json.loads(subprocess.check_output(
+        ["gh", "release", "download", tag, "--pattern", "catalog.json", "--output", "-"],
+        cwd=ROOT, text=True,
+    ))
+    commit = catalog.get("commitSha")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError(f"Release {tag} has an invalid catalog commit SHA")
+    if subprocess.run(
+        ["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=ROOT, stderr=subprocess.DEVNULL
+    ).returncode:
+        run("git", "fetch", "--no-tags", "origin", commit)
+    return commit
+
+
+def published_baselines(promoted, releases):
+    remaining = set(promoted)
+    face_bases = {}
+    companion_base = None
+    for release in sorted(releases, key=lambda release: int(release["tag"].split(".")[-1]), reverse=True):
+        tag = release["tag"]
+        version = tag.split(".")[-1]
+        assets = set(release["assets"])
+        shipped_faces = {slug for slug in remaining if f"{slug}-{version}.apk" in assets}
+        shipped_companions = companion_base is None and {"phone-debug.apk", "watch-debug.apk"} <= assets
+        if shipped_faces or shipped_companions:
+            commit = release_commit(tag)
+            face_bases.update(dict.fromkeys(shipped_faces, commit))
+            remaining -= shipped_faces
+            if shipped_companions:
+                companion_base = commit
+        if not remaining and companion_base is not None:
+            break
+    return face_bases, companion_base
+
+
+def inputs_changed(base, *paths):
+    if base is None:
+        return True
+    result = subprocess.run(
+        ["git", "diff", "--quiet", "--no-ext-diff", base, "HEAD", "--", *paths], cwd=ROOT
+    )
+    if result.returncode > 1 or result.returncode < 0:
+        result.check_returncode()
+    return result.returncode == 1
+
+
+def release_plan(faces, releases):
+    promoted = [slug for slug, face in faces.items() if face["status"] == "promoted"]
+    face_bases, companion_base = published_baselines(promoted, releases)
+    return {
+        "faces": [
+            slug for slug in promoted
+            if inputs_changed(
+                face_bases.get(slug), *FACE_BUILD_INPUTS,
+                *(f"faces/{slug}/{path}" for path in FACE_INPUTS),
+            )
+        ],
+        "companions": inputs_changed(companion_base, "apps/", *GRADLE_INPUTS),
+    }
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--plan", action="store_true", help="List changed promoted faces as JSON.")
-    parser.add_argument("--base", help="Commit used to build the last published release, for --plan.")
+    parser.add_argument("--plan", action="store_true", help="List changed release targets as JSON.")
+    parser.add_argument("--releases", type=Path, help="Published releases and their asset names, for --plan.")
     parser.add_argument("--faces", nargs="*", help="Promoted faces to package. An empty list builds a companion-only catalog.")
     parser.add_argument("--validator", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "dist-release")
     args = parser.parse_args()
     discovered = discover_faces()
     if args.plan:
-        print(json.dumps(release_plan(discovered, args.base)))
+        releases = json.loads(args.releases.read_text()) if args.releases else []
+        print(json.dumps(release_plan(discovered, releases)))
         return
 
     promoted = {slug for slug, face in discovered.items() if face["status"] == "promoted"}

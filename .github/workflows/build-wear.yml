@@ -50,7 +50,7 @@ jobs:
         run: |
           echo "$WATCHES_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/watches.jks"
           echo "WATCHES_KEYSTORE=$RUNNER_TEMP/watches.jks" >> "$GITHUB_ENV"
-      - name: Select faces changed since the last release
+      - name: Select changes since publication
         id: plan
         shell: bash
         env:
@@ -61,31 +61,24 @@ jobs:
             publish=true
           fi
 
-          last_release=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-            --jq '.[] | select(.draft == false and .prerelease == false and any(.assets[]; .name == "catalog.json")) | .tag_name | select(test("^watches-build[.][1-9][0-9]*$"))' \
-            | sort -V | tail -n 1)
+          releases="$RUNNER_TEMP/published-releases.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false and any(.assets[]; .name == "catalog.json")) | select(.tag_name | test("^watches-build[.][1-9][0-9]*$")) | {tag: .tag_name, assets: [.assets[].name]}' \
+            | jq -s '.' > "$releases"
+          last_release=$(jq -r '.[].tag' "$releases" | sort -V | tail -n 1)
           if [[ "$publish" == true && -n "$last_release" && "${last_release#watches-build.}" -ge "$GITHUB_RUN_NUMBER" ]]; then
             echo "Skipping publication: $last_release already covers this run number."
             echo 'publish=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          base_args=()
-          if [[ -n "$last_release" ]]; then
-            base=$(gh release download "$last_release" --pattern catalog.json --output - | jq -er '.commitSha')
-            if [[ ! "$base" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "Release $last_release has an invalid catalog commit SHA." >&2
-              exit 1
-            fi
-            if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
-              git fetch --no-tags origin "$base"
-            fi
-            echo "Comparing with $last_release at $base"
-            base_args=(--base "$base")
-          fi
-          plan=$(python3 scripts/build-release.py --plan "${base_args[@]}")
+          plan=$(python3 scripts/build-release.py --plan --releases "$releases")
           echo "$plan"
-          echo "faces=$(jq -r 'join(" ")' <<< "$plan")" >> "$GITHUB_OUTPUT"
+          if jq -e '(.faces | length == 0) and (.companions == false)' <<< "$plan" > /dev/null; then
+            echo 'Skipping publication: face and companion inputs are unchanged.'
+            publish=false
+          fi
+          echo "faces=$(jq -r '.faces | join(" ")' <<< "$plan")" >> "$GITHUB_OUTPUT"
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - name: Build paired apps
         run: ./gradlew :apps:phone:assembleDebug :apps:watch:assembleDebug

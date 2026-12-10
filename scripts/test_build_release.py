@@ -26,6 +26,10 @@ class ReleaseTest(unittest.TestCase):
             self.write(f"faces/{slug}/face.yaml", f"id: {slug}\nname: {slug}\nstatus: {status}\n")
             self.write(f"faces/{slug}/watchface.xml", "<WatchFace />")
         self.base = self.commit("Published faces")
+        self.releases = []
+        self.release_commits = {}
+        self.record_release(120, self.base, "moons", "sundial")
+        self.enterContext(patch.object(BUILD, "release_commit", side_effect=self.release_commits.__getitem__))
 
     def git(self, *args):
         return subprocess.check_output(("git", *args), cwd=self.repo, text=True).strip()
@@ -41,11 +45,21 @@ class ReleaseTest(unittest.TestCase):
         self.git("commit", "--quiet", "-m", message)
         return self.git("rev-parse", "HEAD")
 
-    def plan(self, base):
-        return BUILD.release_plan(BUILD.discover_faces(), base)
+    def record_release(self, version, commit, *faces):
+        tag = f"watches-build.{version}"
+        self.releases.append({
+            "tag": tag,
+            "assets": ["catalog.json", "phone-debug.apk", "watch-debug.apk",
+                       *(f"{slug}-{version}.apk" for slug in faces)],
+        })
+        self.release_commits[tag] = commit
+
+    def plan(self):
+        return BUILD.release_plan(BUILD.discover_faces(), self.releases)
 
     def test_bootstrap_includes_all_promoted_faces(self):
-        self.assertEqual(self.plan(None), ["moons", "sundial"])
+        self.releases.clear()
+        self.assertEqual(self.plan(), {"faces": ["moons", "sundial"], "companions": True})
 
     def test_only_apk_inputs_select_faces_across_multiple_commits(self):
         self.write("faces/moons/notes.md", "Design notes")
@@ -55,26 +69,53 @@ class ReleaseTest(unittest.TestCase):
         self.commit("Asset changed after publication")
         self.write("faces/sundial-ii/watchface.xml", "<WatchFace width='450' />")
         self.commit("Changed draft")
-        self.assertEqual(self.plan(self.base), ["sundial"])
+        self.assertEqual(self.plan(), {"faces": ["sundial"], "companions": True})
 
     def test_promotion_and_rename_are_discovered(self):
         self.write("faces/sundial-ii/face.yaml", "id: sundial-ii\nname: Sundial II\nstatus: promoted\n")
         (self.repo / "faces/moons").rename(self.repo / "faces/phases")
         self.write("faces/phases/face.yaml", "id: phases\nname: Phases\nstatus: promoted\n")
         self.commit("Promote and rename")
-        self.assertEqual(self.plan(self.base), ["phases", "sundial-ii"])
+        self.assertEqual(self.plan(), {"faces": ["phases", "sundial-ii"], "companions": False})
 
     def test_shared_apk_changes_select_all_promoted_faces(self):
         self.write("watchface/build.gradle.kts", "Shared build change")
         self.commit("Changed shared build")
-        self.assertEqual(self.plan(self.base), ["moons", "sundial"])
+        self.assertEqual(self.plan(), {"faces": ["moons", "sundial"], "companions": False})
 
-    def test_workflow_only_changes_leave_the_face_catalog_empty(self):
+    def test_workflow_only_changes_need_no_release(self):
         self.write(".github/workflows/build-wear.yml", "Workflow change")
         self.commit("Changed workflow")
-        self.assertEqual(self.plan(self.base), [])
+        self.assertEqual(self.plan(), {"faces": [], "companions": False})
+
+    def test_companion_only_release_does_not_advance_face_baselines(self):
+        self.write("apps/phone/build.gradle.kts", "Companion change")
+        self.write("faces/moons/watchface.xml", "<WatchFace width='450' />")
+        self.record_release(121, self.commit("Published companions only"))
+        self.assertEqual(self.plan(), {"faces": ["moons"], "companions": False})
+
+        self.record_release(122, self.git("rev-parse", "HEAD"), "moons")
+        self.assertEqual(self.plan(), {"faces": [], "companions": False})
+
+    def test_revert_to_last_shipped_face_needs_no_release(self):
+        self.write("faces/moons/watchface.xml", "<WatchFace width='450' />")
+        self.write("faces/sundial/watchface.xml", "<WatchFace height='450' />")
+        self.record_release(121, self.commit("Published sundial only"), "sundial")
+        self.write("faces/moons/watchface.xml", "<WatchFace />")
+        self.commit("Revert unpublished moons change")
+        self.assertEqual(self.plan(), {"faces": [], "companions": False})
+
+    def test_promoted_face_missing_from_release_history_gets_first_release(self):
+        self.releases.clear()
+        self.record_release(121, self.base, "sundial")
+        self.assertEqual(self.plan(), {"faces": ["moons"], "companions": False})
+
+    def test_companion_changes_leave_the_face_catalog_empty(self):
+        self.write("apps/phone/build.gradle.kts", "Companion change")
+        commit = self.commit("Changed companions")
+        self.assertEqual(self.plan(), {"faces": [], "companions": True})
         out = self.repo / "output"
-        environment = {"WATCHES_KEYSTORE": "test-key", "GITHUB_RUN_NUMBER": "122", "GITHUB_SHA": self.base}
+        environment = {"WATCHES_KEYSTORE": "test-key", "GITHUB_RUN_NUMBER": "122", "GITHUB_SHA": commit}
         with patch.dict("os.environ", environment), patch("sys.argv", ["build-release", "--output", str(out), "--faces"]):
             BUILD.main()
         self.assertEqual(json.loads((out / "catalog.json").read_text())["faces"], [])
