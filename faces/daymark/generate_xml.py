@@ -111,8 +111,7 @@ def image(parent, resource, height, y, opacity=None, scale=None):
     return part
 
 
-def text(parent, label, width, x, y, size, color, *, parameters=(), opacity=None,
-         family='monospace', spacing=0, weight='NORMAL'):
+def text(parent, label, width, x, y, size, color, *, parameters=(), opacity=None, spacing=0):
     part = element(parent, 'PartText', x=0 if isinstance(x, str) else x,
                    y=0 if isinstance(y, str) else y, width=width, height=size + 8)
     if isinstance(x, str):
@@ -121,8 +120,8 @@ def text(parent, label, width, x, y, size, color, *, parameters=(), opacity=None
         transform(part, 'y', y)
     if opacity is not None:
         transform(part, 'alpha', opacity)
-    font = element(element(part, 'Text', align='CENTER'), 'Font', family=family,
-                   size=size, color=color, weight=weight, letterSpacing=spacing)
+    font = element(element(part, 'Text', align='CENTER'), 'Font', family='monospace',
+                   size=size, color=color, letterSpacing=spacing)
     if parameters:
         template = element(font, 'Template')
         template.text = label
@@ -180,10 +179,8 @@ def build():
              f'{y} - 10', 11, '#ADCFD5', parameters=(f'([HOUR_0_23] + {delta + 24}) % 24',),
              opacity=f'({visible}) ? {105 if delta < 0 else 190} * clamp(({spacing} - 28) / 65, 0, 1) : 0')
 
-    title = group(scene, 'dialTitle')
-    ambient(title, 0)
-    text(title, 'DAYMARK', 216, 117, 55, 27, '#E2EFED', family='serif', spacing=0.22)
-    text(title, 'ALAMEDA', 180, 135, 94, 10, '#9DB5BD', spacing=0.28)
+    location = text(scene, 'ALAMEDA', 180, 135, 88, 10, '#9DB5BD', spacing=0.28)
+    ambient(location, 0)
 
     # The horizon remains fixed while the day/night label identifies its event.
     horizon = draw(scene, name='horizon')

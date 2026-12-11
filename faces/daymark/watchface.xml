@@ -628,7 +628,7 @@
         <Transform target="y" value="[REFERENCE.hour0Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-900)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-900)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour0Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 9) % 24" />
             </Template>
           </Font>
@@ -645,7 +645,7 @@
         <Transform target="y" value="[REFERENCE.hour1Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-840)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-840)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour1Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 10) % 24" />
             </Template>
           </Font>
@@ -662,7 +662,7 @@
         <Transform target="y" value="[REFERENCE.hour2Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-780)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-780)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour2Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 11) % 24" />
             </Template>
           </Font>
@@ -679,7 +679,7 @@
         <Transform target="y" value="[REFERENCE.hour3Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-720)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-720)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour3Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 12) % 24" />
             </Template>
           </Font>
@@ -696,7 +696,7 @@
         <Transform target="y" value="[REFERENCE.hour4Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-660)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-660)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour4Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 13) % 24" />
             </Template>
           </Font>
@@ -713,7 +713,7 @@
         <Transform target="y" value="[REFERENCE.hour5Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-600)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-600)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour5Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 14) % 24" />
             </Template>
           </Font>
@@ -730,7 +730,7 @@
         <Transform target="y" value="[REFERENCE.hour6Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-540)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-540)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour6Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 15) % 24" />
             </Template>
           </Font>
@@ -747,7 +747,7 @@
         <Transform target="y" value="[REFERENCE.hour7Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-480)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-480)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour7Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 16) % 24" />
             </Template>
           </Font>
@@ -764,7 +764,7 @@
         <Transform target="y" value="[REFERENCE.hour8Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-420)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-420)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour8Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 17) % 24" />
             </Template>
           </Font>
@@ -781,7 +781,7 @@
         <Transform target="y" value="[REFERENCE.hour9Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-360)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-360)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour9Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 18) % 24" />
             </Template>
           </Font>
@@ -798,7 +798,7 @@
         <Transform target="y" value="[REFERENCE.hour10Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-300)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-300)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour10Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 19) % 24" />
             </Template>
           </Font>
@@ -815,7 +815,7 @@
         <Transform target="y" value="[REFERENCE.hour11Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-240)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-240)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour11Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 20) % 24" />
             </Template>
           </Font>
@@ -832,7 +832,7 @@
         <Transform target="y" value="[REFERENCE.hour12Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-180)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-180)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour12Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 21) % 24" />
             </Template>
           </Font>
@@ -849,7 +849,7 @@
         <Transform target="y" value="[REFERENCE.hour13Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-120)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-120)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour13Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 22) % 24" />
             </Template>
           </Font>
@@ -866,7 +866,7 @@
         <Transform target="y" value="[REFERENCE.hour14Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-60)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-60)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour14Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 23) % 24" />
             </Template>
           </Font>
@@ -883,7 +883,7 @@
         <Transform target="y" value="[REFERENCE.hour16Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (60)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (60)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour16Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 25) % 24" />
             </Template>
           </Font>
@@ -900,7 +900,7 @@
         <Transform target="y" value="[REFERENCE.hour17Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (120)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (120)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour17Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 26) % 24" />
             </Template>
           </Font>
@@ -917,7 +917,7 @@
         <Transform target="y" value="[REFERENCE.hour18Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (180)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (180)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour18Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 27) % 24" />
             </Template>
           </Font>
@@ -934,7 +934,7 @@
         <Transform target="y" value="[REFERENCE.hour19Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (240)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (240)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour19Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 28) % 24" />
             </Template>
           </Font>
@@ -951,7 +951,7 @@
         <Transform target="y" value="[REFERENCE.hour20Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (300)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (300)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour20Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 29) % 24" />
             </Template>
           </Font>
@@ -968,7 +968,7 @@
         <Transform target="y" value="[REFERENCE.hour21Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (360)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (360)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour21Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 30) % 24" />
             </Template>
           </Font>
@@ -985,7 +985,7 @@
         <Transform target="y" value="[REFERENCE.hour22Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (420)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (420)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour22Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 31) % 24" />
             </Template>
           </Font>
@@ -1002,7 +1002,7 @@
         <Transform target="y" value="[REFERENCE.hour23Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (480)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (480)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour23Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 32) % 24" />
             </Template>
           </Font>
@@ -1019,7 +1019,7 @@
         <Transform target="y" value="[REFERENCE.hour24Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (540)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (540)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour24Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 33) % 24" />
             </Template>
           </Font>
@@ -1036,7 +1036,7 @@
         <Transform target="y" value="[REFERENCE.hour25Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (600)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (600)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour25Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 34) % 24" />
             </Template>
           </Font>
@@ -1053,7 +1053,7 @@
         <Transform target="y" value="[REFERENCE.hour26Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (660)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (660)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour26Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 35) % 24" />
             </Template>
           </Font>
@@ -1070,7 +1070,7 @@
         <Transform target="y" value="[REFERENCE.hour27Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (720)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (720)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour27Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 36) % 24" />
             </Template>
           </Font>
@@ -1087,7 +1087,7 @@
         <Transform target="y" value="[REFERENCE.hour28Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (780)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (780)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour28Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 37) % 24" />
             </Template>
           </Font>
@@ -1104,7 +1104,7 @@
         <Transform target="y" value="[REFERENCE.hour29Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (840)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (840)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour29Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 38) % 24" />
             </Template>
           </Font>
@@ -1121,26 +1121,19 @@
         <Transform target="y" value="[REFERENCE.hour30Y] - 10" />
         <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (900)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (900)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour30Y] - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
-          <Font family="monospace" size="11" color="#ADCFD5" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 39) % 24" />
             </Template>
           </Font>
         </Text>
       </PartText>
     </Group>
-    <Group name="dialTitle" x="0" y="0" width="450" height="450">
+    <PartText x="135" y="88" width="180" height="18">
+      <Text align="CENTER">
+        <Font family="monospace" size="10" color="#9DB5BD" letterSpacing="0.28">ALAMEDA</Font>
+      </Text>
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <PartText x="117" y="55" width="216" height="35">
-        <Text align="CENTER">
-          <Font family="serif" size="27" color="#E2EFED" weight="NORMAL" letterSpacing="0.22">DAYMARK</Font>
-        </Text>
-      </PartText>
-      <PartText x="135" y="94" width="180" height="18">
-        <Text align="CENTER">
-          <Font family="monospace" size="10" color="#9DB5BD" weight="NORMAL" letterSpacing="0.28">ALAMEDA</Font>
-        </Text>
-      </PartText>
-    </Group>
+    </PartText>
     <PartDraw x="0" y="0" width="450" height="450" name="horizon">
       <Variant mode="AMBIENT" target="alpha" value="120" />
       <Line startX="41" startY="151" endX="409" endY="151">
@@ -1156,13 +1149,13 @@
     <PartText x="170" y="122" width="110" height="20">
       <Transform target="alpha" value="[REFERENCE.daylight] ? 255 : 0" />
       <Text align="CENTER">
-        <Font family="monospace" size="12" color="#F2BA78" weight="NORMAL" letterSpacing="0.25">SUNSET</Font>
+        <Font family="monospace" size="12" color="#F2BA78" letterSpacing="0.25">SUNSET</Font>
       </Text>
     </PartText>
     <PartText x="170" y="122" width="110" height="20">
       <Transform target="alpha" value="[REFERENCE.daylight] ? 0 : 255" />
       <Text align="CENTER">
-        <Font family="monospace" size="12" color="#F2BA78" weight="NORMAL" letterSpacing="0.25">SUNRISE</Font>
+        <Font family="monospace" size="12" color="#F2BA78" letterSpacing="0.25">SUNRISE</Font>
       </Text>
     </PartText>
     <Group name="currentHourAndMinuteSpan" x="0" y="0" width="450" height="450">
@@ -1213,7 +1206,7 @@
         <Transform target="x" value="123 + clamp(([REFERENCE.crossedHourY] - 330) * 0.58, 0, 50)" />
         <Transform target="y" value="clamp([REFERENCE.crossedHourY] + 4, 0, 397)" />
         <Text align="CENTER">
-          <Font family="monospace" size="30" color="#DCEBEA" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="30" color="#DCEBEA" letterSpacing="0">
             <Template>%02d<Parameter expression="[HOUR_0_23]" />
             </Template>
           </Font>
@@ -1223,7 +1216,7 @@
         <Transform target="x" value="275 - clamp(([REFERENCE.waterlineY] - 330) * 0.55, 0, 47)" />
         <Transform target="y" value="[REFERENCE.waterlineY] - 37" />
         <Text align="CENTER">
-          <Font family="monospace" size="30" color="#A9FFF4" weight="NORMAL" letterSpacing="0">
+          <Font family="monospace" size="30" color="#A9FFF4" letterSpacing="0">
             <Template>%02d<Parameter expression="[MINUTE]" />
             </Template>
           </Font>
