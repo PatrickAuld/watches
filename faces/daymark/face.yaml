@@ -1,0 +1,38 @@
+id: daymark
+name: Daymark
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 20
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: solar-seascape
+  background: "#081626"
+  accent: "#F2BA78"
+
+description: >
+  A luminous waterline travels across a perspective sea toward an amber
+  horizon. The last contour crossed marks the hour. The waterline's position
+  within the band marks the minute. Short winter days crowd the contours at
+  sunset, while summer light gives them more room. After dark, the horizon
+  marks the next sunrise.
+
+implementationNotes: >
+  The solar calculation uses Alameda, California. The hour contours and minute
+  readout follow the watch's local clock. Ambient mode keeps the horizon and
+  the hour and minute markers on black.
+
+location:
+  latitude: 37.7652
+  longitude: -122.2416
+  name: Alameda, California
