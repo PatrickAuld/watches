@@ -18,5 +18,10 @@ and tomorrow's sunrise after dusk. The contours label civil hours in the watch's
 local timezone. The projection blends linear and cubic depth according to the
 phase length, increasing the compression toward the horizon on shorter days.
 
+The same solar coordinates drive the clear-sky colors. The sky shifts gradually
+with the Sun's elevation, with a peach horizon at dawn, a warmer coral horizon
+at dusk, and cooler colors through twilight. The lighting crossfades through
+sunrise and sunset as the waterline resets for the next solar phase.
+
 The canonical XML is generated with `python3 faces/daymark/generate_xml.py`.
 The picker image shows 10:09 on December 11, 2026 in Alameda.

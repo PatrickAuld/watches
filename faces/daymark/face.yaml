@@ -29,8 +29,9 @@ description: >
 
 implementationNotes: >
   The solar calculation uses Alameda, California. The hour contours and minute
-  readout follow the watch's local clock. Ambient mode keeps the horizon and
-  the hour and minute markers on black.
+  readout follow the watch's local clock. Solar elevation colors the clear sky
+  from blue daylight through dawn, dusk, and twilight. Ambient mode keeps the
+  horizon and the hour and minute markers on black.
 
 location:
   latitude: 37.7652

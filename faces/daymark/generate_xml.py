@@ -60,7 +60,7 @@ def solar_events(parent, day, offset):
     hour_angle = (f'deg(acos(({math.sin(math.radians(-0.833)):.9f} - '
                   f'{math.sin(LATITUDE):.9f} * sin({declination})) / '
                   f'({math.cos(LATITUDE):.9f} * cos({declination}))))')
-    return noon, hour_angle
+    return noon, hour_angle, declination
 
 
 def solar_phase(parent):
@@ -68,9 +68,14 @@ def solar_phase(parent):
     # keeps the same solar day on both sides of midnight UTC and across DST.
     day = reference(parent, 'observingDay', 'floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)')
     now = reference(parent, 'utcMinute', f'floor([SECONDS_SINCE_EPOCH] / 60) - 1440 * {day}')
-    previous_noon, previous_angle = solar_events(parent, day, -1)
-    noon, angle = solar_events(parent, day, 0)
-    next_noon, next_angle = solar_events(parent, day, 1)
+    previous_noon, previous_angle, _ = solar_events(parent, day, -1)
+    noon, angle, declination = solar_events(parent, day, 0)
+    next_noon, next_angle, _ = solar_events(parent, day, 1)
+    noon = reference(parent, 'solarNoon', noon)
+    elevation = reference(parent, 'sunElevation',
+                          f'deg(asin({math.sin(LATITUDE):.9f} * sin({declination}) + '
+                          f'{math.cos(LATITUDE):.9f} * cos({declination}) * cos(rad(({now} - {noon}) / 4))))')
+    rising = f'({now} < {noon})'
     sunrise = reference(parent, 'sunrise', f'round({noon} - 4 * {angle})')
     sunset = reference(parent, 'sunset', f'round({noon} + 4 * {angle})')
     last_sunset = f'round({previous_noon} + 4 * {previous_angle})'
@@ -83,7 +88,7 @@ def solar_phase(parent):
     # The short season gives more weight to the cubic term, crowding distant
     # bands while leaving more room between the near, elapsed hour contours.
     curve = reference(parent, 'perspective', f'clamp((930 - {length}) / 360, 0.24, 0.9)')
-    return daylight, start, now, remaining, length, curve
+    return daylight, start, now, remaining, length, curve, elevation, rising
 
 
 def line(part, x1, y1, x2, y2, color, thickness):
@@ -109,6 +114,27 @@ def image(parent, resource, height, y, opacity=None, scale=None):
         transform(part, 'scaleX', scale)
     element(part, 'Image', resource=resource)
     return part
+
+
+def sky(parent, elevation, rising):
+    # The clear-sky palette follows elevation through the twilight thresholds.
+    # Crossfades leave some of the underlying cloud texture visible.
+    twilight = f'clamp(({elevation} + 18) / 12, 0, 1)'
+    low_sun = f'clamp(({elevation} + 8) / 8, 0, 1)'
+    daylight = f'clamp(({elevation} - 2) / 24, 0, 1)'
+    layers = (
+        ('blueHour', '#0D1733 #29385A #645172 #A66C78', f'235 * {twilight}'),
+        ('dawnLight', '#182947 #4F5978 #AF7981 #F7B874', f'{rising} ? 237 * {low_sun} : 0'),
+        ('duskLight', '#19263F #4D3F65 #A45265 #F39255', f'{rising} ? 0 : 237 * {low_sun}'),
+        ('daylightBlue', '#153853 #245B88 #3A81A6 #6DA9BF', f'242 * {daylight}'),
+    )
+    for name, colors, opacity in layers:
+        layer = draw(parent, name=name)
+        transform(layer, 'alpha', opacity)
+        rect = element(layer, 'Rectangle', x=0, y=0, width=SIZE, height=HORIZON)
+        fill = element(rect, 'Fill', color=colors.split()[0])
+        element(fill, 'LinearGradient', startX=0, startY=24, endX=0, endY=HORIZON,
+                colors=colors, positions='0 0.5 0.82 1')
 
 
 def text(parent, label, width, x, y, size, color, *, parameters=(), opacity=None, spacing=0):
@@ -138,7 +164,7 @@ def build():
     element(root, 'Metadata', key='PREVIEW_TIME', value='10:09:00')
     scene = element(root, 'Scene', backgroundColor='#000000')
     data = group(scene, 'solarGeometry')
-    day, start, now, remaining, length, curve = solar_phase(data)
+    day, start, now, remaining, length, curve, elevation, rising = solar_phase(data)
 
     def project(name, minutes):
         ratio = reference(data, name + 'Ratio', f'clamp(({minutes}) / {length}, 0, 1)')
@@ -151,8 +177,9 @@ def build():
 
     active = group(scene, 'seaAndHourBands')
     ambient(active, 0)
-    image(active, 'daymark_sea', SIZE, 0)
-    image(active, 'daymark_night', SIZE, 0, f'{day} ? 0 : 255')
+    image(active, 'daymark_night', SIZE, 0)
+    image(active, 'daymark_sea', SIZE, 0, f'255 * clamp(({elevation} + 12) / 24, 0, 1)')
+    sky(active, elevation, rising)
 
     # Dark water in the wake. The next hour and previous hour use the same
     # projection as the water, including the partial hours at phase boundaries.
@@ -179,7 +206,7 @@ def build():
              f'{y} - 10', 11, '#ADCFD5', parameters=(f'([HOUR_0_23] + {delta + 24}) % 24',),
              opacity=f'({visible}) ? {105 if delta < 0 else 190} * clamp(({spacing} - 28) / 65, 0, 1) : 0')
 
-    location = text(scene, 'ALAMEDA', 180, 135, 88, 10, '#9DB5BD', spacing=0.28)
+    location = text(scene, 'ALAMEDA', 180, 135, 88, 10, '#D2E3EA', spacing=0.28)
     ambient(location, 0)
 
     # The horizon remains fixed while the day/night label identifies its event.

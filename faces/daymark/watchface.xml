@@ -82,15 +82,29 @@
           <Fill color="#00000000" />
         </Ellipse>
       </PartDraw>
+      <PartDraw name="solarNoon" x="0" y="0" width="1" height="1">
+        <Transform target="x" value="(1208.9664 - 4 * (([REFERENCE.meanLongitudeToday] - deg(atan2(cos(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 0.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeToday]), cos([REFERENCE.eclipticLongitudeToday]))) + 540) % 360 - 180) + 0)" />
+        <Reference name="solarNoon" source="x" defaultValue="0" />
+        <Ellipse x="0.0" y="0.0" width="1" height="1">
+          <Fill color="#00000000" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw name="sunElevation" x="0" y="0" width="1" height="1">
+        <Transform target="x" value="deg(asin(0.612427021 * sin([REFERENCE.declinationToday]) + 0.790527131 * cos([REFERENCE.declinationToday]) * cos(rad(([REFERENCE.utcMinute] - [REFERENCE.solarNoon]) / 4))))" />
+        <Reference name="sunElevation" source="x" defaultValue="0" />
+        <Ellipse x="0.0" y="0.0" width="1" height="1">
+          <Fill color="#00000000" />
+        </Ellipse>
+      </PartDraw>
       <PartDraw name="sunrise" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="round((1208.9664 - 4 * (([REFERENCE.meanLongitudeToday] - deg(atan2(cos(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 0.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeToday]), cos([REFERENCE.eclipticLongitudeToday]))) + 540) % 360 - 180) + 0) - 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationToday])) / (0.790527131 * cos([REFERENCE.declinationToday])))))" />
+        <Transform target="x" value="round([REFERENCE.solarNoon] - 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationToday])) / (0.790527131 * cos([REFERENCE.declinationToday])))))" />
         <Reference name="sunrise" source="x" defaultValue="0" />
         <Ellipse x="0.0" y="0.0" width="1" height="1">
           <Fill color="#00000000" />
         </Ellipse>
       </PartDraw>
       <PartDraw name="sunset" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="round((1208.9664 - 4 * (([REFERENCE.meanLongitudeToday] - deg(atan2(cos(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 0.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeToday]), cos([REFERENCE.eclipticLongitudeToday]))) + 540) % 360 - 180) + 0) + 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationToday])) / (0.790527131 * cos([REFERENCE.declinationToday])))))" />
+        <Transform target="x" value="round([REFERENCE.solarNoon] + 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationToday])) / (0.790527131 * cos([REFERENCE.declinationToday])))))" />
         <Reference name="sunset" source="x" defaultValue="0" />
         <Ellipse x="0.0" y="0.0" width="1" height="1">
           <Fill color="#00000000" />
@@ -604,12 +618,44 @@
     <Group name="seaAndHourBands" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <PartImage x="0" y="0" width="450" height="450">
-        <Image resource="daymark_sea" />
-      </PartImage>
-      <PartImage x="0" y="0" width="450" height="450">
-        <Transform target="alpha" value="[REFERENCE.daylight] ? 0 : 255" />
         <Image resource="daymark_night" />
       </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] + 12) / 24, 0, 1)" />
+        <Image resource="daymark_sea" />
+      </PartImage>
+      <PartDraw x="0" y="0" width="450" height="450" name="blueHour">
+        <Transform target="alpha" value="235 * clamp(([REFERENCE.sunElevation] + 18) / 12, 0, 1)" />
+        <Rectangle x="0" y="0" width="450" height="151">
+          <Fill color="#0D1733">
+            <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#0D1733 #29385A #645172 #A66C78" positions="0 0.5 0.82 1" />
+          </Fill>
+        </Rectangle>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450" name="dawnLight">
+        <Transform target="alpha" value="([REFERENCE.utcMinute] &lt; [REFERENCE.solarNoon]) ? 237 * clamp(([REFERENCE.sunElevation] + 8) / 8, 0, 1) : 0" />
+        <Rectangle x="0" y="0" width="450" height="151">
+          <Fill color="#182947">
+            <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#182947 #4F5978 #AF7981 #F7B874" positions="0 0.5 0.82 1" />
+          </Fill>
+        </Rectangle>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450" name="duskLight">
+        <Transform target="alpha" value="([REFERENCE.utcMinute] &lt; [REFERENCE.solarNoon]) ? 0 : 237 * clamp(([REFERENCE.sunElevation] + 8) / 8, 0, 1)" />
+        <Rectangle x="0" y="0" width="450" height="151">
+          <Fill color="#19263F">
+            <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#19263F #4D3F65 #A45265 #F39255" positions="0 0.5 0.82 1" />
+          </Fill>
+        </Rectangle>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450" name="daylightBlue">
+        <Transform target="alpha" value="242 * clamp(([REFERENCE.sunElevation] - 2) / 24, 0, 1)" />
+        <Rectangle x="0" y="0" width="450" height="151">
+          <Fill color="#153853">
+            <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#153853 #245B88 #3A81A6 #6DA9BF" positions="0 0.5 0.82 1" />
+          </Fill>
+        </Rectangle>
+      </PartDraw>
       <PartDraw x="0" y="0" width="450" height="450">
         <Rectangle x="0" y="151" width="450" height="299">
           <Transform target="y" value="[REFERENCE.waterlineY]" />
@@ -1130,7 +1176,7 @@
     </Group>
     <PartText x="135" y="88" width="180" height="18">
       <Text align="CENTER">
-        <Font family="monospace" size="10" color="#9DB5BD" letterSpacing="0.28">ALAMEDA</Font>
+        <Font family="monospace" size="10" color="#D2E3EA" letterSpacing="0.28">ALAMEDA</Font>
       </Text>
       <Variant mode="AMBIENT" target="alpha" value="0" />
     </PartText>
