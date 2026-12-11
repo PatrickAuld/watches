@@ -84,6 +84,12 @@ class ReleaseTest(unittest.TestCase):
         self.commit("Changed shared build")
         self.assertEqual(self.plan(), {"faces": ["moons", "sundial"], "companions": False})
 
+    def test_metadata_and_notes_changes_need_no_release(self):
+        self.write("faces/moons/face.yaml", "id: moons\nname: Moons\ndescription: Renamed\n")
+        self.write("faces/sundial/notes.md", "More design history")
+        self.commit("Site-only face changes")
+        self.assertEqual(self.plan(), {"faces": [], "companions": False})
+
     def test_workflow_only_changes_need_no_release(self):
         self.write(".github/workflows/build-wear.yml", "Workflow change")
         self.commit("Changed workflow")

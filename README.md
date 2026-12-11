@@ -12,7 +12,7 @@ faces/<slug>/
   notes.md         Design history
 ```
 
-The browser and Android build read `watchface.xml` directly. Faces have no status: every face with a `watchface.xml` appears in the preview and is packaged and published by CI. No per-face Gradle module or manually edited face list is needed.
+The browser and Android build read `watchface.xml` directly. Faces have no status: every face with a `watchface.xml` appears in the preview, and CI packages and publishes a face only when its APK inputs change. No per-face Gradle module or manually edited face list is needed.
 
 ```bash
 python3 scripts/build-site.py

@@ -13,7 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FACE_INPUTS = ("watchface.xml", "face.yaml", "strings.xml", "preview.png", "assets/")
+# Only files that end up in a face APK. face.yaml and notes.md are site-only, so
+# editing them never triggers a new release.
+FACE_INPUTS = ("watchface.xml", "strings.xml", "preview.png", "assets/")
 GRADLE_INPUTS = (
     "build.gradle.kts", "settings.gradle.kts", "gradle.properties", "gradlew",
     "gradle/",
