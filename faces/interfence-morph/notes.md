@@ -25,14 +25,12 @@ does the same:
   clean pattern six times a minute.
 - **Hour bead** (large) rides the dark rim track with twelve dots.
 
-Compositing: each wheel is a colour fill seen through its own pattern. The
-wheel layer's `renderMode="SOURCE"` is a disc of the palette colour (dim grey
-in ambient), and its `renderMode="MASK"` is the rotating pattern drawn in
-opaque white. The pattern is flattened in a masked group of its own, so
-overlapping round caps where polygon sides meet can't double. Both wheel
-layers sit inside an outer masked group clipped to the pattern window. All
-masks are opaque white, so masking by alpha or by luminance gives the same
-result. No blend modes are used:
+Compositing: both wheels share one `renderMode="MASK"` group, with the rotating
+patterns drawn in opaque white. The `renderMode="SOURCE"` disc fills their
+combined silhouette with the palette colour (dim grey in ambient) and clips
+it to the pattern window. Overlapping round caps and crossings merge into a
+single colour. Earlier revisions used individual wheel masks and a separate
+window mask. No blend modes are used:
 
 - SCREEN, and colour alpha on the arcs themselves, doubled at the overlapping
   caps.
@@ -43,7 +41,9 @@ result. No blend modes are used:
 
 ## Pattern (revision 2)
 
-Each disc is 13 nested **6-fold polygons** whose sides are arcs. One
+Each disc starts from 13 nested **6-fold polygons** whose sides are arcs. The
+outermost two never reach the pattern window, even at the strongest inward
+bend, so the generator emits only the inner 11. One
 parameter, the angle each side subtends at its own arc centre, sweeps the
 whole family:
 
@@ -137,7 +137,7 @@ the 240-minute radial loop don't line up, so the same colours keep returning
 on different shapes.
 
 How it works: WFF colours can't be expressions, so each coloured element
-(ground, both wheels' colour fills, beads, rim line, rim dots) gets a gated
+(ground, the shared wheel colour fill, beads, rim line, rim dots) gets a gated
 overlay on top. That is a masked group whose SOURCE is a stack of the six
 keyframe colours, each layer an alpha expression that fades in over the one
 below it and drops out once the next layer covers it; the top layer fades out
@@ -161,7 +161,7 @@ pattern that starts at the centre: curved, fractal lines emitted outward.
 
 Both discs now carry a second pattern family on top of the rings. Six curved
 trunks leave the centre, and every segment forks into a mirrored pair of
-smaller segments, four levels deep (6 × 15 = 90 arcs per disc). Each child is
+smaller segments, three levels deep (6 × 7 = 42 arcs per disc). Each child is
 its parent's frame moved to the parent's tip, turned on by the parent's curl,
 then turned ± the fork angle and scaled by 0.7. The figure is therefore
 self-similar, and the strokes taper from 15 px at the trunk to about 5 px at
@@ -192,12 +192,11 @@ branching core inside the outer rings) are some of the best moments.
 `previews/radial.png` runs 09:30–10:58: rings, the crossing, then three
 branch states.
 
-The rings and the radial root each switch off entirely (alpha 0) when their
-mode isn't showing, so only one family is drawn outside crossings. Hidden
-segments are alpha 0 too, so no stray round caps sit at unreached tips.
-
-Cost: the XML grew from about 510 KB to 925 KB (336 arcs per face, 180 of
-them radial). Pairs of forks share one tip frame to keep it there.
+The rings and branches use separate WFF conditions so only the visible family
+is drawn outside crossings. Forks share one tip frame and only enter the
+scene when the front reaches that tip. The fourth branch level was removed
+to reduce stutter on the watch. The generated face now contains 216 arcs,
+down from 336.
 
 ## Ambient and markers (2026-10-08)
 
@@ -205,8 +204,7 @@ Feedback: ambient should be the stationary current pattern, and the hour and
 minute markers needed to be more visible in both modes.
 
 - **Ambient** shows only the seconds wheel's pattern, in dim grey (#2E2E2E) on
-  black. Ambient renders on the minute, when `[SECOND]` is 0, so that disc
-  sits at 0° on every update and never turns; only the slow morph changes it.
+  black. An ambient variant holds the disc at 0°, so only the slow morph changes it.
   (The minute wheel would step 6° each minute.) Both wheels at #4A4A4A were
   tried first and lit too much. The ground, colour fields, rim track, minute
   wheel and seconds bead are hidden. The hour and minute beads are solid
@@ -228,20 +226,14 @@ Drift at six moments in its cycle (including a mid-fade at 08:14). `previews/mor
 
 ## Device checks still needed
 
-- Confirm that the nested masked layers render (each pattern mask inside a
-  wheel layer inside the window layer).
 - Confirm that Drift's gated overlays show on the watch and stay hidden in
   the static palettes: a palette-coloured MASK fill (slot 4), with masks
-  nested inside the wheel layers' SOURCE. Also check that alpha-0 palette
+  nested inside the shared wheel colour SOURCE. Also check that alpha-0 palette
   colours are accepted.
-- Confirm that the ambient disc holds still (it relies on ambient updates
-  landing at second 0) and that its lit-pixel load is acceptable.
+- Confirm that the ambient disc holds still and that its lit-pixel load is acceptable.
 - Confirm that the scaled groups keep their stroke widths.
-- Check that the expression-driven arcs hold the frame rate while the seconds
-  wheel turns, and that the XML loads promptly. There are 336 arcs, though no
-  more than about 156 rings or 180 branches are drawn outside a crossing. At
-  about 925 KB the XML is one of the largest faces in the repo. If it's too heavy,
-  drop the fourth branch level first (BRANCH_DEPTH = 3, 42 arcs per disc).
+- Check frame pacing while the seconds wheel turns in rings, branches and
+  crossings, and check how quickly the face loads.
 - Confirm that the nested child groups (move, turn, then negative scaleX)
   place the forks as they do in wff-web.
 

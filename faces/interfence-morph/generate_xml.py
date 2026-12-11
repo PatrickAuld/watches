@@ -8,8 +8,8 @@ The mechanism (after the Humism dials)
 --------------------------------------
 Two discs carry the same pattern. The lower disc is the minute wheel: it turns
 once an hour and carries the minute bead. The upper disc is the seconds wheel
-(6 deg/s). Each disc is flattened in its own masked layer, and both discs are
-always one bold colour, so their crossings merge into a single figure. The
+(6 deg/s). Both discs share one colour layer and mask, so their crossings
+merge into a single bold figure. The
 Drift palette shifts that colour and the ground together through the day.
 With 6-fold discs the two come into register every 10 s.
 
@@ -191,7 +191,7 @@ CURL_MAG = f'(abs{_CURL}+{EPS})'
 CURL_SIGN = f'({_CURL}>=0?1:-1)'
 CURL_RANGE = (round(math.degrees(0.42 - 1.18)), round(math.degrees(0.42 + 1.18)))
 FORK, FORK_RANGE = drift(34, (12, 80, 1.4))                       # deg each child leaves its parent
-BRANCH_DEPTH = 4
+BRANCH_DEPTH = 3
 RATIO = 0.7
 TRUNK = 80.0       # disc units
 TRUNK_W = 15.0
@@ -216,6 +216,13 @@ def ambient(parent, value=0):
 
 def group(parent, name, **attrs):
     return element(parent, 'Group', x=0, y=0, width=SIZE, height=SIZE, name=name, **attrs)
+
+
+def when(parent, name, value):
+    condition = element(parent, 'Condition')
+    expressions = element(condition, 'Expressions')
+    element(expressions, 'Expression', name=name).text = value
+    return element(condition, 'Compare', expression=name)
 
 
 def draw(parent, **attrs):
@@ -247,7 +254,7 @@ def ring_curvature(k):
     return compact(f'({BEND}*(1+{f:.4f}*{SPREAD})*0.0174533)')
 
 
-def side(parent, k, color, **part_attrs):
+def side(parent, k, color):
     """One side of ring k, drawn at 12 o'clock; sector groups rotate copies.
 
     With half-chord c and subtended angle |T|, the arc radius is
@@ -262,7 +269,7 @@ def side(parent, k, color, **part_attrs):
     mag = f'clamp(abs({x}),{EPS},3.1)'
     mirror = group(parent, f'r{k}m', pivotX=0.5, pivotY=round((C - a) / SIZE, 6))
     transform(mirror, 'scaleY', f'({x}>=0?2:0)-1')
-    part = draw(mirror, **part_attrs)
+    part = draw(mirror)
     arc = element(part, 'Arc', centerX=C, centerY=round(C - a + c / EPS * 2, 2),
                   width=round(4 * c / EPS, 1), height=round(4 * c / EPS, 1), startAngle=0, endAngle=0)
     transform(arc, 'centerY', f'{C - a:g}+{c:.4f}/tan({mag}/2)')
@@ -273,10 +280,17 @@ def side(parent, k, color, **part_attrs):
     element(arc, 'Stroke', color=color, thickness=f'{P0 * DUTY:g}', cap='ROUND')
 
 
-def pattern(parent, color, **part_attrs):
-    rings = group(parent, 'rings')
-    transform(rings, 'alpha', f'({MODE}<1?255:0)')
+def pattern(parent, color):
+    rings = when(parent, 'show_rings', f'{MODE}<1')
+    # At maximum inward bend, the sagitta is c*tan(|T|/4). Even the
+    # innermost edge of a stroke beyond the window can never be seen.
+    max_inward_bend = math.radians(-BEND_RANGE[0] * (1 + SPREAD_RANGE[1] / 2))
+    inward_fraction = math.tan(math.pi / SIDES) * math.tan(max_inward_bend / 4)
     for k in range(1, N_RINGS + 1):
+        apothem = (k - 0.5) * P0
+        inner_edge = (apothem * (1 - inward_fraction) - P0 * DUTY / 2) * SCALE_RANGE[0]
+        if inner_edge > WINDOW_R + 2:
+            continue
         ring = group(rings, f'ring_{k}', pivotX=0.5, pivotY=0.5)
         turn = f'{k} * {TWIST}' + (f' + {STAGGER}' if k % 2 else '')
         transform(ring, 'angle', compact(turn))
@@ -286,11 +300,11 @@ def pattern(parent, color, **part_attrs):
         transform(ring, 'alpha', f'255*(1-clamp(({MODE}*{MODE}*{N_RINGS * P0:g}-{(k - 1) * P0:g})/{P0:g},0,1))')
         for i in range(SIDES):
             sector = group(ring, f'r{k}s{i}', pivotX=0.5, pivotY=0.5, angle=f'{360 * i / SIDES:g}')
-            side(sector, k, color, **part_attrs)
-    radial(parent, color, **part_attrs)
+            side(sector, k, color)
+    radial(parent, color)
 
 
-def branch(parent, d, tag, color, **part_attrs):
+def branch(parent, d, tag, color):
     """Segment at depth d drawn from the box centre heading up, plus its forks.
 
     A segment of length L that turns by T (signed radians) is an arc of radius
@@ -306,7 +320,7 @@ def branch(parent, d, tag, color, **part_attrs):
     mirror = group(parent, f'{tag}m', pivotX=0.5, pivotY=0.5)
     transform(mirror, 'scaleX', sign)
     transform(mirror, 'alpha', f'({grow}>0?255:0)')
-    part = draw(mirror, **part_attrs)
+    part = draw(mirror)
     arc = element(part, 'Arc', centerX=round(C + TRUNK / EPS, 1), centerY=C,
                   width=round(2 * TRUNK / EPS, 1), height=round(2 * TRUNK / EPS, 1),
                   startAngle=270, endAngle=270)
@@ -319,7 +333,8 @@ def branch(parent, d, tag, color, **part_attrs):
     if d + 1 < BRANCH_DEPTH:
         # One frame at the tip, heading on round the curl; the mirrored pair
         # of children fork either side of it.
-        tip = group(parent, f'{tag}t', pivotX=0.5, pivotY=0.5)
+        grown = when(parent, f'{tag}_grown', f'{grow}>=1')
+        tip = group(grown, f'{tag}t', pivotX=0.5, pivotY=0.5)
         transform(tip, 'x', f'{sign}*{TRUNK:g}*(1-cos({mag}))/{mag}')
         transform(tip, 'y', f'0-{TRUNK:g}*sin({mag})/{mag}')
         transform(tip, 'angle', f'{sign}*57.2958*{mag}')
@@ -327,23 +342,22 @@ def branch(parent, d, tag, color, **part_attrs):
             child = group(tip, tag + side_tag, pivotX=0.5, pivotY=0.5,
                           scaleX=f'{s * RATIO:g}', scaleY=f'{RATIO:g}')
             transform(child, 'angle', f'{"" if s > 0 else "0-"}{FORK}')
-            branch(child, d + 1, tag + side_tag, color, **part_attrs)
+            branch(child, d + 1, tag + side_tag, color)
 
 
-def radial(parent, color, **part_attrs):
-    root = group(parent, 'radial')
-    transform(root, 'alpha', f'({MODE}>0?255:0)')
+def radial(parent, color):
+    root = when(parent, 'show_radial', f'{MODE}>0')
     for i in range(SIDES):
         arm = group(root, f'arm{i}', pivotX=0.5, pivotY=0.5, angle=f'{360 * i / SIDES:g}')
-        branch(arm, 0, f'a{i}', color, **part_attrs)
+        branch(arm, 0, f'a{i}', color)
 
 
-def disc(parent, name, angle, color, **part_attrs):
-    g = group(parent, name, pivotX=0.5, pivotY=0.5, renderMode='SOURCE')
+def disc(parent, name, angle):
+    g = group(parent, name, pivotX=0.5, pivotY=0.5)
     transform(g, 'angle', compact(angle))
     transform(g, 'scaleX', SCALE)
     transform(g, 'scaleY', SCALE)
-    pattern(g, color, **part_attrs)
+    pattern(g, '#FFFFFFFF')
     return g
 
 
@@ -368,14 +382,14 @@ def shift_alpha(j):
     return f'255*{rise}*(1-clamp(({_P}-{_N - f:g})/{f:g},0,1))'
 
 
-def shifted(parent, name, which, paint, role=None):
+def shifted(parent, name, which, paint):
     """Overlay of the shifting palette, shown only where the gate is on.
 
     which: 0 paints keyframe ground colours, 1 disc colours. paint(part,
     colour) draws the shape. The gate mask is a full-dial disc in the palette's
     gate colour: opaque white for Drift, transparent for static palettes.
     """
-    box = group(parent, name, **({'renderMode': role} if role else {}))
+    box = group(parent, name)
     src = group(box, name + '_src', renderMode='SOURCE')
     for j, pair in enumerate(SHIFT):
         layer = group(src, f'{name}_{j}')
@@ -419,35 +433,21 @@ def build():
         element(part, 'Image', resource='glow')
     shifted(ground, 'ground_shift', 0, lambda part, c: dot(part, C, C, SIZE, fill=c))
 
-    # Minute wheel below, seconds wheel above.
-    # Both wheels share one masked layer clipped to the pattern window.
-    # Each wheel is a colour fill seen through its own pattern: the wheel
-    # layer's SOURCE is a disc of colour (the palette colour, or the shifting
-    # overlay; dim grey in ambient) and its MASK is the
-    # rotating pattern drawn opaque white, flattened in a masked group of its
-    # own so overlapping round caps can't double. The masks are opaque white,
-    # so alpha or luminance masking give the same result. In ambient only
-    # the seconds wheel remains, in dim grey. Ambient renders on the minute,
-    # when [SECOND] is 0, so that disc sits at 0 deg every update and does
-    # not turn; only the slow morph changes it.
+    # The shared colour fill doubles as the clip to the pattern window.
+    # Compositing both opaque white wheels into one mask merges their crossings.
+    # In ambient, only the seconds pattern remains, held at zero rotation.
     discs = group(scene, 'discs')
-    for name, angle, color in (('minute_wheel', MINUTE_WHEEL, DISC),
-                               ('seconds_wheel', SECONDS_WHEEL, DISC)):
-        layer = group(discs, name + '_layer', renderMode='SOURCE')
-        live = group(layer, name + '_colour', renderMode='SOURCE')
-        ambient(live)
-        dot(draw(live), C, C, 2 * WINDOW_R + 2, fill=color)
-        ambient(shifted(layer, name + '_shift', 1,
-                        lambda part, c: dot(part, C, C, 2 * WINDOW_R + 2, fill=c), role='SOURCE'))
-        if name == 'seconds_wheel':     # ambient shows this disc only
-            dim = group(layer, name + '_ambient', renderMode='SOURCE', alpha=0)
-            element(dim, 'Variant', mode='AMBIENT', target='alpha', value=255)
-            dot(draw(dim), C, C, 2 * WINDOW_R + 2, fill=AMBIENT_DISC)
-        shape = group(layer, name + '_shape', renderMode='MASK')
-        disc(shape, name, angle, '#FFFFFFFF')
-        dot(draw(shape, renderMode='MASK'), C, C, 2 * WINDOW_R + 2, fill='#FFFFFFFF')
-    window = draw(discs, renderMode='MASK')
-    dot(window, C, C, 2 * WINDOW_R + 2, fill='#FFFFFFFF')
+    live = group(discs, 'disc_colour', renderMode='SOURCE')
+    ambient(live)
+    dot(draw(live), C, C, 2 * WINDOW_R + 2, fill=DISC)
+    shifted(live, 'disc_shift', 1, lambda part, c: dot(part, C, C, 2 * WINDOW_R + 2, fill=c))
+    dim = draw(discs, renderMode='SOURCE', alpha=0)
+    ambient(dim, 255)
+    dot(dim, C, C, 2 * WINDOW_R + 2, fill=AMBIENT_DISC)
+    shape = group(discs, 'disc_shapes', renderMode='MASK')
+    ambient(disc(shape, 'minute_wheel', MINUTE_WHEEL))
+    seconds = disc(shape, 'seconds_wheel', SECONDS_WHEEL)
+    element(seconds, 'Variant', mode='AMBIENT', target='angle', value=0)
 
     # Bead track: a dark band that frames the pattern window.
     track = group(scene, 'track')
