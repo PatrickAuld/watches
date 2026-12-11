@@ -105,8 +105,7 @@ palettes from it. Edit the generators, then rerun both.
 - **Second worms** are chained round-capped `Line`s (dark sheath, lit core)
   with transformed endpoints.
 - Every moving sprite is a `PartImage` inside a `Group` that carries the
-  transforms. Group transforms are what the promoted faces already run on
-  the watch; the first preview renderer did not apply transforms on `PartImage`.
+  transforms. Group transforms are what faces already proven on the watch use; the first preview renderer did not apply transforms on `PartImage`.
   wff-web also treats a scale of exactly 0 as unset, so the collapsing
   void never goes below 0.02. A `ListOption` may hold only one child.
 - Layout attributes are integers and the XML validates against the official
@@ -118,7 +117,7 @@ Previews are wff-web renders of the canonical XML (headless Chrome, UTC).
 
 ## Device checks still needed
 
-It stays `draft` until it has run on the watch.
+It has not run on the watch yet.
 
 - **Frame rate.** About 360 segment groups each carry x, y and alpha
   expressions. If it stutters, reduce in this order: drop the halos

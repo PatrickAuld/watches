@@ -240,7 +240,7 @@ Drift at six moments in its cycle (including a mid-fade at 08:14). `previews/mor
 - Check that the expression-driven arcs hold the frame rate while the seconds
   wheel turns, and that the XML loads promptly. There are 336 arcs, though no
   more than about 156 rings or 180 branches are drawn outside a crossing. At
-  about 925 KB the XML is the largest of the promoted faces. If it's too heavy,
+  about 925 KB the XML is one of the largest faces in the repo. If it's too heavy,
   drop the fourth branch level first (BRANCH_DEPTH = 3, 42 arcs per disc).
 - Confirm that the nested child groups (move, turn, then negative scaleX)
   place the forks as they do in wff-web.

@@ -46,7 +46,7 @@ def face_metadata(path):
             result[key] = joiner.join(line for line in block if line)
         elif value:
             result[key] = value.strip('"\'')
-    for key in ("id", "name", "status"):
+    for key in ("id", "name"):
         if key not in result:
             raise ValueError(f"{path}: missing {key}")
     return result
@@ -57,7 +57,7 @@ def check_picker_preview(directory):
     placeholder, long-pressing them on a Pixel Watch hangs at "Starting"."""
     preview = directory / "preview.png"
     if not preview.is_file():
-        raise ValueError(f"{directory.name}: editable promoted faces need a 450x450 preview.png")
+        raise ValueError(f"{directory.name}: editable faces need a 450x450 preview.png")
     header = preview.read_bytes()[:24]
     if header[:8] != b"\x89PNG\r\n\x1a\n" or (
             int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")) != (450, 450):
@@ -105,7 +105,7 @@ def discover():
                 if len(matches) != 1:
                     raise ValueError(f"{xml_file}: resource {resource} must resolve to exactly one image")
                 assets[resource] = matches[0]
-            if metadata["status"] == "promoted" and root.find("UserConfigurations") is not None:
+            if root.find("UserConfigurations") is not None:
                 check_picker_preview(directory)
         previews = sorted(p for p in (directory / "previews").glob("*") if p.suffix.lower() in EXTENSIONS) \
             if (directory / "previews").is_dir() else []
@@ -127,11 +127,6 @@ def summary(face):
     return face["meta"].get("description") or f"{face['meta']['name']} watch face."
 
 
-def status_badge(face):
-    """Only drafts are tagged; promoted faces carry no badge."""
-    return '<span class="badge status-draft">draft</span>' if face["meta"]["status"] == "draft" else ""
-
-
 def pager_link(face, rel, label):
     if face is None:
         return f'<span class="disabled">{label}</span>'
@@ -146,7 +141,7 @@ def face_page(face, base_url, script_version, prev_face=None, next_face=None):
         chosen = next((n for n in ("day.png", "default.png") if n in names), names[0])
         og_image = f'    <meta property="og:image" content="{html.escape(url)}previews/{html.escape(chosen)}" />'
     return render("face.html", name=html.escape(face["meta"]["name"]), slug=face["slug"],
-                  script_version=script_version, badge=status_badge(face), description=html.escape(summary(face)),
+                  script_version=script_version, description=html.escape(summary(face)),
                   url=html.escape(url), og_image=og_image,
                   pager=pager_link(prev_face, "prev", "&lsaquo; Prev") + pager_link(next_face, "next", "Next &rsaquo;"))
 
@@ -160,7 +155,7 @@ def gallery_card(face):
     return (f'        <a class="face-card" href="faces/{face["slug"]}/">\n'
             f'          <div class="thumb">{thumb}</div>\n'
             f'          <div>\n'
-            f'            <h2>{name}{status_badge(face)}</h2>\n'
+            f'            <h2>{name}</h2>\n'
             f'            <p>{html.escape(summary(face))}</p>\n'
             f'          </div>\n'
             f'        </a>')
@@ -226,7 +221,7 @@ def main():
         for path in resources:
             if path.is_file():
                 revision.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
-        catalog.append({"slug": slug, "name": face["meta"]["name"], "status": face["meta"]["status"],
+        catalog.append({"slug": slug, "name": face["meta"]["name"],
                         "revision": revision.hexdigest()[:16], "xml": face["xml"], "description": summary(face),
                         "added": datetime.fromtimestamp(face["added"], timezone.utc).strftime("%Y-%m-%d") if face["added"] else None,
                         "strings": (directory / "strings.xml").exists(),

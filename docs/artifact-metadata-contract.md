@@ -1,8 +1,8 @@
 # Validated release contract
 
-Each signed GitHub Release contains `catalog.json`, `phone-debug.apk`, `watch-debug.apk`, and one APK per changed promoted face. A companion-only release has an empty `faces` array. The phone app finds face APKs by the exact filename in the release catalog and keeps older builds from earlier releases.
+Each signed GitHub Release contains `catalog.json`, `phone-debug.apk`, `watch-debug.apk`, and one APK per changed face. A companion-only release has an empty `faces` array. The phone app finds face APKs by the exact filename in the release catalog and keeps older builds from earlier releases.
 
-For each promoted face, the workflow compares the current checkout with the catalog's `commitSha` from the newest numbered release containing that face's APK. It packages faces with changes to their XML, assets, strings, preview image, metadata, or shared APK build inputs. A promoted face gets its first release when no published APK exists for it. Companion inputs are compared with the last release containing both companion APKs. If neither the faces nor the companions need a build, CI skips publishing a GitHub Release. The GitHub Actions run number supplies the tag, APK filename, and `versionCode`.
+For each face with canonical XML, the workflow compares the current checkout with the catalog's `commitSha` from the newest numbered release containing that face's APK. It packages faces with changes to their XML, assets, strings, preview image, metadata, or shared APK build inputs. A face gets its first release when no published APK exists for it. Companion inputs are compared with the last release containing both companion APKs. If neither the faces nor the companions need a build, CI skips publishing a GitHub Release. The GitHub Actions run number supplies the tag, APK filename, and `versionCode`.
 
 ```json
 {

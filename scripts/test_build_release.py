@@ -22,9 +22,10 @@ class ReleaseTest(unittest.TestCase):
         self.git("init", "--quiet")
         self.git("config", "user.name", "Release Test")
         self.git("config", "user.email", "release-test@example.invalid")
-        for slug, status in (("moons", "promoted"), ("sundial", "promoted"), ("sundial-ii", "draft")):
-            self.write(f"faces/{slug}/face.yaml", f"id: {slug}\nname: {slug}\nstatus: {status}\n")
+        for slug in ("moons", "sundial"):
+            self.write(f"faces/{slug}/face.yaml", f"id: {slug}\nname: {slug}\n")
             self.write(f"faces/{slug}/watchface.xml", "<WatchFace />")
+        self.write("faces/sketch/face.yaml", "id: sketch\nname: Sketch\n")
         self.base = self.commit("Published faces")
         self.releases = []
         self.release_commits = {}
@@ -57,7 +58,7 @@ class ReleaseTest(unittest.TestCase):
     def plan(self):
         return BUILD.release_plan(BUILD.discover_faces(), self.releases)
 
-    def test_bootstrap_includes_all_promoted_faces(self):
+    def test_bootstrap_includes_all_faces_with_xml(self):
         self.releases.clear()
         self.assertEqual(self.plan(), {"faces": ["moons", "sundial"], "companions": True})
 
@@ -67,18 +68,18 @@ class ReleaseTest(unittest.TestCase):
         self.commit("Notes and companion")
         self.write("faces/sundial/assets/tick.png", "Changed asset")
         self.commit("Asset changed after publication")
-        self.write("faces/sundial-ii/watchface.xml", "<WatchFace width='450' />")
-        self.commit("Changed draft")
+        self.write("faces/sketch/notes.md", "Still sketching")
+        self.commit("Face without XML")
         self.assertEqual(self.plan(), {"faces": ["sundial"], "companions": True})
 
-    def test_promotion_and_rename_are_discovered(self):
-        self.write("faces/sundial-ii/face.yaml", "id: sundial-ii\nname: Sundial II\nstatus: promoted\n")
+    def test_new_xml_and_rename_are_discovered(self):
+        self.write("faces/sketch/watchface.xml", "<WatchFace />")
         (self.repo / "faces/moons").rename(self.repo / "faces/phases")
-        self.write("faces/phases/face.yaml", "id: phases\nname: Phases\nstatus: promoted\n")
-        self.commit("Promote and rename")
-        self.assertEqual(self.plan(), {"faces": ["phases", "sundial-ii"], "companions": False})
+        self.write("faces/phases/face.yaml", "id: phases\nname: Phases\n")
+        self.commit("Add XML and rename")
+        self.assertEqual(self.plan(), {"faces": ["phases", "sketch"], "companions": False})
 
-    def test_shared_apk_changes_select_all_promoted_faces(self):
+    def test_shared_apk_changes_select_all_faces(self):
         self.write("watchface/build.gradle.kts", "Shared build change")
         self.commit("Changed shared build")
         self.assertEqual(self.plan(), {"faces": ["moons", "sundial"], "companions": False})
@@ -105,7 +106,7 @@ class ReleaseTest(unittest.TestCase):
         self.commit("Revert unpublished moons change")
         self.assertEqual(self.plan(), {"faces": [], "companions": False})
 
-    def test_promoted_face_missing_from_release_history_gets_first_release(self):
+    def test_face_missing_from_release_history_gets_first_release(self):
         self.releases.clear()
         self.record_release(121, self.base, "sundial")
         self.assertEqual(self.plan(), {"faces": ["moons"], "companions": False})

@@ -77,4 +77,4 @@ Unverified on the watch:
 - Redraw cost: the envelope follows `MINUTE_SECOND`, so it changes every second
   while active.
 
-The face stays `draft` until it has been checked on the watch.
+It has not been checked on the watch yet.

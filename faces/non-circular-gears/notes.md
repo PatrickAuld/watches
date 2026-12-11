@@ -77,4 +77,4 @@ the fast and slow ends.
 The face uses `atan`, `sin`, `cos`, `deg` and `rad` in transforms (Sundial II
 uses `sin`/`cos`/`rad` on device; `atan` and `deg` are standard WFF functions
 not yet used by another face here) and Group rotations about off-centre pivots.
-It stays `draft` until checked on the watch.
+It has not been checked on the watch yet.

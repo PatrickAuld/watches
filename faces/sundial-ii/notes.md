@@ -65,7 +65,7 @@ and the sweep naturally narrows when sunlight runs parallel to the wall.
 
 ## Pixel Watch rendering constraints
 
-The first promoted build rendered on the watch with **no shadows or rim shading**,
+The first watch build rendered on the watch with **no shadows or rim shading**,
 although the dial colour and sun dot (which share the solar math) were correct.
 Everything missing used constructs no other installed face used: a ~31,000-character
 SVD rotation/scale expression for the solid shadow, a shadow-style `ListConfiguration`
@@ -95,7 +95,7 @@ visibility, and independent NOAA solar comparisons across seasons, leap day,
 year rollover, and both DST changes. Solid-shadow layer checks cover another
 618 positions across equinox, summer, and winter. Rim translation is also checked
 against the independent solar calculation. CI builds, signs, and validates this
-face alongside the other promoted faces, then includes it in the installation catalog.
+face alongside the other faces, then includes it in the installation catalog.
 
 Local Gradle compilation was blocked by unavailable network access to the Gradle
 distribution host. Nine canonical-XML WFF Web renders were inspected, including

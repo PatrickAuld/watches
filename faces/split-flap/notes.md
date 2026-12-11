@@ -99,7 +99,7 @@ official WFF v4 XSD. Regenerate with `python3 faces/split-flap/generate_xml.py`.
 ## Watch risks to check first
 
 - `scaleY` transforms on `Group` (the flaps) and `height` transforms on
-  `RoundRectangle` have not been used by a promoted face yet. If `scaleY`
+  `RoundRectangle` had not been used by an earlier face. If `scaleY`
   fails, the digits still read correctly once the flaps are hidden, but the
   flip will not show.
 - About 110 animated cells. The old top and bottom cover are eligible only

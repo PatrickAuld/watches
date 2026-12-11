@@ -46,7 +46,7 @@ keyed to the swept angle PHI = [HOUR_0_23] * 360 + [MINUTE_SECOND] *
 and emitted as absolute coordinates — the spiral as 1440 gated chord
 segments, the spider as 24 copies (one per loop) in a group rotated
 by the minute angle, an alpha step on PHI showing only the current
-loop's copy. Status: draft until device validation.
+loop's copy. Not yet validated on a device.
 
 v1 was locally rendered and verified 2026-11-30 at 00:00, 06:15,
 12:00, 17:42, 23:55 and ambient before the redesign. (Its render

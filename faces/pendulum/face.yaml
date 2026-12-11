@@ -1,6 +1,5 @@
 id: pendulum
 name: Pendulum
-status: draft
 platformTarget: pixel-watch
 
 display:

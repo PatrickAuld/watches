@@ -1,6 +1,5 @@
 id: radar
 name: Radar
-status: draft
 platformTarget: pixel-watch
 
 display:

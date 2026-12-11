@@ -21,7 +21,6 @@
 ```yaml
 id: crosshatch
 name: Crosshatch
-status: draft
 platformTarget: pixel-watch
 
 display:
@@ -396,9 +395,9 @@ Add the new entry to the array:
 
 ```json
 [
-  { "slug": "sundial", "name": "Sundial", "status": "promoted" },
-  { "slug": "pendulum", "name": "Pendulum", "status": "draft" },
-  { "slug": "crosshatch", "name": "Crosshatch", "status": "draft" }
+  { "slug": "sundial", "name": "Sundial" },
+  { "slug": "pendulum", "name": "Pendulum" },
+  { "slug": "crosshatch", "name": "Crosshatch" }
 ]
 ```
 

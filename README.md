@@ -8,11 +8,11 @@ Design Wear OS 6 watch faces in one XML file per face, preview that same XML on 
 faces/<slug>/
   watchface.xml    Canonical WFF v4 source
   assets/          Android drawable resources referenced by the XML
-  face.yaml        Name, status, and design context
+  face.yaml        Name and design context
   notes.md         Design history
 ```
 
-The browser and Android build read `watchface.xml` directly. A face with `status: draft` appears in the preview; changing it to `status: promoted` enables CI packaging and publication. No per-face Gradle module or manually edited face list is needed.
+The browser and Android build read `watchface.xml` directly. Faces have no status: every face with a `watchface.xml` appears in the preview and is packaged and published by CI. No per-face Gradle module or manually edited face list is needed.
 
 ```bash
 python3 scripts/build-site.py
@@ -40,7 +40,7 @@ Wear OS 6 (API 36) is required for WFF v4 and Watch Face Push. The build uses a 
 
 ## Publishing
 
-CI builds the paired apps and validates promoted faces. An immutable GitHub Release is published when these four repository secrets are configured:
+CI builds the paired apps and validates every face with canonical XML. An immutable GitHub Release is published when these four repository secrets are configured:
 
 - `WATCHES_KEYSTORE_B64`: base64 encoded stable Android keystore
 - `WATCHES_KEYSTORE_PASSWORD`

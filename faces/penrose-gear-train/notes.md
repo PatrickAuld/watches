@@ -74,9 +74,8 @@ and `python3 faces/penrose-gear-train/test_train.py`. All PNGs in `assets/`
 are generated: the tribar, its top corner block, its ambient outline, the tick
 rings, and one image per gear. The face uses constructs already used on the
 watch by other faces: rotating Groups with PartImage, Group alpha Variants for
-ambient, and PartDraw lines and ellipses. It stays `draft` until it has been
-checked on a Pixel Watch, especially frame rate with five smoothly animated
-arbors.
+ambient, and PartDraw lines and ellipses. It still needs checking on a Pixel
+Watch, especially frame rate with five smoothly animated arbors.
 
 Previews are WFF Web renders of the canonical XML.
 

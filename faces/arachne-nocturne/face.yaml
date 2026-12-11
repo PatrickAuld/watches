@@ -1,6 +1,5 @@
 id: arachne-nocturne
 name: Arachne Nocturne
-status: draft
 platformTarget: pixel-watch
 display:
   shape: round

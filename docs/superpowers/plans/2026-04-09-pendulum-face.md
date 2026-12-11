@@ -77,7 +77,6 @@ Brightest when sway is at center, dimmest at edges:
 ```yaml
 id: pendulum
 name: Pendulum
-status: draft
 platformTarget: pixel-watch
 
 display:
@@ -457,8 +456,8 @@ Update `preview/faces.json` to:
 
 ```json
 [
-  { "slug": "sundial", "name": "Sundial", "status": "promoted" },
-  { "slug": "pendulum", "name": "Pendulum", "status": "draft" }
+  { "slug": "sundial", "name": "Sundial" },
+  { "slug": "pendulum", "name": "Pendulum" }
 ]
 ```
 

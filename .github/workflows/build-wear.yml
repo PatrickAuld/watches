@@ -91,10 +91,10 @@ jobs:
       - name: Validate selected face builds outside the signed release
         if: steps.plan.outputs.publish != 'true' && steps.plan.outputs.faces != ''
         env:
-          PROMOTED_FACES: ${{ steps.plan.outputs.faces }}
+          FACES: ${{ steps.plan.outputs.faces }}
         run: |
           mkdir -p dist-debug
-          read -r -a slugs <<< "$PROMOTED_FACES"
+          read -r -a slugs <<< "$FACES"
           for slug in "${slugs[@]}"; do
             ./gradlew :watchface:assembleDebug -PfaceSlug="$slug"
             python3 scripts/prepare-face-apk.py \
@@ -109,9 +109,9 @@ jobs:
       - name: Package signed validated release
         if: steps.plan.outputs.publish == 'true'
         env:
-          PROMOTED_FACES: ${{ steps.plan.outputs.faces }}
+          FACES: ${{ steps.plan.outputs.faces }}
         run: |
-          read -r -a slugs <<< "$PROMOTED_FACES"
+          read -r -a slugs <<< "$FACES"
           python3 scripts/build-release.py --validator "$RUNNER_TEMP/validator-push-cli.jar" --faces "${slugs[@]}"
           mkdir -p dist-debug
           for slug in "${slugs[@]}"; do

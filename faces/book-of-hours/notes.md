@@ -79,7 +79,7 @@ are under 5,000 characters, and that layout attributes are integers (the XSD req
 
 ## Watch risks to check first
 
-Validates against the official WFF v4 XSD. It uses three things no promoted face has used yet:
+Validates against the official WFF v4 XSD. It uses three things no earlier face had used yet:
 
 1. `Transform` on `Arc` `startAngle`/`endAngle` (enamel band, progress, road).
 2. `Transform target="alpha"` on `Group` (lettering, digit selection, numeral

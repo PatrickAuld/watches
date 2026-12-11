@@ -1,6 +1,5 @@
 id: radial-moire
 name: Radial Moiré
-status: promoted
 platformTarget: pixel-watch
 
 display:

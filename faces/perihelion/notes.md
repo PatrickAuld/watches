@@ -41,4 +41,4 @@ alpha transforms, but not expressions in x/y attributes, probed
 2026-11-27, so every moving part rides in a rotated group parked at a
 fixed offset). Deterministic jitter in the layers and particles melts
 the steps into grain instead of ringing. Edit the generator, then
-rerun it. It stays `draft` until it has been checked on the watch.
+rerun it. It has not been checked on the watch yet.

@@ -59,5 +59,5 @@ positions with the rotating masks above.
 `preview.png` and `previews/` are rendered from the canonical XML by the vendored
 renderer at 2026-03-13 10:10:31.65, just after the line pinged the hour hand.
 The live preview with **Animate** on measured about 53 distinct frames per
-second in headless Chromium. The face needs watch validation
-before `status: promoted`.
+second in headless Chromium. The face still needs
+validation on a watch.

@@ -1,6 +1,6 @@
 # Watch face performance audit
 
-The audit covers all 23 canonical WFF v4 faces, including drafts. The baseline is `watches` commit `a9ac6a4`. The source profiler, Chromium workload replay, and signed resource-only APK preflight come from the same `wff_web` revision that the gallery vendors. [Pinned tool version](https://github.com/PatrickAuld/wff_web/tree/9201d2af6749cd39230c777e7e822da5c199cbae)
+The audit covers all 23 canonical WFF v4 faces. The baseline is `watches` commit `a9ac6a4`. The source profiler, Chromium workload replay, and signed resource-only APK preflight come from the same `wff_web` revision that the gallery vendors. [Pinned tool version](https://github.com/PatrickAuld/wff_web/tree/9201d2af6749cd39230c777e7e822da5c199cbae)
 
 ## Changes
 

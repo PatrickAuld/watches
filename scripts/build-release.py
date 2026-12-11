@@ -32,7 +32,7 @@ def metadata(file):
     text = file.read_text()
     return {
         key: re.search(rf"^{key}:\s*(.+?)\s*$", text, re.MULTILINE).group(1).strip("'\"")
-        for key in ("id", "name", "status")
+        for key in ("id", "name")
     }
 
 
@@ -62,8 +62,8 @@ def release_commit(tag):
     return commit
 
 
-def published_baselines(promoted, releases):
-    remaining = set(promoted)
+def published_baselines(slugs, releases):
+    remaining = set(slugs)
     face_bases = {}
     companion_base = None
     for release in sorted(releases, key=lambda release: int(release["tag"].split(".")[-1]), reverse=True):
@@ -95,11 +95,10 @@ def inputs_changed(base, *paths):
 
 
 def release_plan(faces, releases):
-    promoted = [slug for slug, face in faces.items() if face["status"] == "promoted"]
-    face_bases, companion_base = published_baselines(promoted, releases)
+    face_bases, companion_base = published_baselines(faces, releases)
     return {
         "faces": [
-            slug for slug in promoted
+            slug for slug in faces
             if inputs_changed(
                 face_bases.get(slug), *FACE_BUILD_INPUTS,
                 *(f"faces/{slug}/{path}" for path in FACE_INPUTS),
@@ -113,7 +112,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", action="store_true", help="List changed release targets as JSON.")
     parser.add_argument("--releases", type=Path, help="Published releases and their asset names, for --plan.")
-    parser.add_argument("--faces", nargs="*", help="Promoted faces to package. An empty list builds a companion-only catalog.")
+    parser.add_argument("--faces", nargs="*", help="Faces to package. An empty list builds a companion-only catalog.")
     parser.add_argument("--validator", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "dist-release")
     args = parser.parse_args()
@@ -123,12 +122,12 @@ def main():
         print(json.dumps(release_plan(discovered, releases)))
         return
 
-    promoted = {slug for slug, face in discovered.items() if face["status"] == "promoted"}
-    if args.faces is None and not promoted:
-        raise ValueError("No promoted faces with canonical XML")
-    selected = promoted if args.faces is None else set(args.faces)
-    if selected - promoted:
-        raise ValueError(f"Not promoted: {', '.join(sorted(selected - promoted))}")
+    available = set(discovered)
+    if args.faces is None and not available:
+        raise ValueError("No faces with canonical XML")
+    selected = available if args.faces is None else set(args.faces)
+    if selected - available:
+        raise ValueError(f"No canonical XML for: {', '.join(sorted(selected - available))}")
     validator = args.validator.resolve() if args.validator else None
     if selected and (validator is None or not validator.is_file()):
         raise ValueError(f"Missing official Watch Face Push validator: {validator}")

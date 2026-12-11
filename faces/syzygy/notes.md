@@ -54,4 +54,4 @@ iterating locally with a downloaded Chrome headless shell: wff-web
 does not evaluate expressions in x/y attributes -- the part lands at
 0,0 -- so the exact midpoint cannot be positioned directly; angle
 and alpha transforms only.) Edit the generator, then rerun it. It
-stays `draft` until it has been checked on the watch.
+has not been checked on the watch yet.

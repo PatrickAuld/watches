@@ -36,4 +36,4 @@ crossing it.
 ambient spiral into its own 450×450 PNG. The canonical XML retains the
 hour and minute rotations, lunar brightness, and live flare positions.
 Regenerate the XML and assets together after editing the generator.
-The face stays `draft` pending testing on a physical watch.
+The face has not been tested on a physical watch yet.

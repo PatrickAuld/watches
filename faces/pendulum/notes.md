@@ -46,5 +46,5 @@ renders of the canonical XML.
 
 The face uses only constructs already proven on a Pixel Watch: Group `Variant`
 alpha for ambient, PartDraw alpha transforms, shape size and position transforms
-(Split-Flap), and Arc start/end angle transforms (Book of Hours). It stays `draft` until it
-has been checked on the watch.
+(Split-Flap), and Arc start/end angle transforms (Book of Hours). It has not
+been checked on the watch yet.
