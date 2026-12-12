@@ -1,0 +1,903 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="PREVIEW_TIME" value="10:27:35" />
+  <Scene backgroundColor="#000000">
+    <Group name="evening" x="0" y="0" width="450" height="450" alpha="255">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="evening" />
+      </PartImage>
+      <PartImage x="52" y="243" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(1 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="68" y="244" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(2 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_2" />
+      </PartImage>
+      <PartImage x="84" y="245" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(3 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="100" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(4 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="116" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(5 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="140" y="247" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(6 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="156" y="247" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(7 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="172" y="247" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(8 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="188" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(9 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="204" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(10 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="230" y="244" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(11 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="246" y="243" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(12 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="262" y="241" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(13 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="278" y="240" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(14 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="294" y="238" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(15 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="318" y="235" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(16 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="334" y="232" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(17 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="350" y="230" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(18 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="366" y="227" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(19 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="382" y="224" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(20 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="61" y="282" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(21 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="76" y="283" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(22 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="91" y="284" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(23 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="106" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(24 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="121" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(25 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="145" y="286" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(26 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="160" y="286" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(27 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="175" y="286" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(28 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="190" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(29 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_2" />
+      </PartImage>
+      <PartImage x="205" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(30 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="229" y="283" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(31 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="244" y="282" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(32 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="259" y="281" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(33 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="274" y="279" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(34 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="289" y="277" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(35 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="313" y="274" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(36 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="328" y="272" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(37 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_2" />
+      </PartImage>
+      <PartImage x="343" y="270" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(38 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="358" y="267" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(39 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="373" y="264" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(40 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="70" y="322" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(41 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="84" y="323" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(42 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="98" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(43 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="112" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(44 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="126" y="325" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(45 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="150" y="325" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(46 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_2" />
+      </PartImage>
+      <PartImage x="164" y="325" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(47 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="178" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(48 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="192" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(49 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="206" y="323" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(50 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+      <PartImage x="228" y="322" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(51 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_5" />
+      </PartImage>
+      <PartImage x="242" y="321" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(52 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="256" y="320" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(53 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="270" y="319" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(54 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="284" y="317" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(55 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_1" />
+      </PartImage>
+      <PartImage x="308" y="314" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(56 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="322" y="312" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(57 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="336" y="310" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(58 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_4" />
+      </PartImage>
+      <PartImage x="350" y="308" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(59 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_0" />
+      </PartImage>
+      <PartImage x="364" y="305" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(60 - [MINUTE], 0, 1)" />
+        <Image resource="perch_0_3" />
+      </PartImage>
+    </Group>
+    <Group name="night" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="night" />
+      </PartImage>
+      <PartImage x="52" y="243" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(1 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="68" y="244" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(2 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_2" />
+      </PartImage>
+      <PartImage x="84" y="245" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(3 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="100" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(4 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="116" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(5 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="140" y="247" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(6 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="156" y="247" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(7 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="172" y="247" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(8 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="188" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(9 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="204" y="246" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(10 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="230" y="244" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(11 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="246" y="243" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(12 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="262" y="241" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(13 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="278" y="240" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(14 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="294" y="238" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(15 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="318" y="235" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(16 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="334" y="232" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(17 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="350" y="230" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(18 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="366" y="227" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(19 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="382" y="224" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(20 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="61" y="282" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(21 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="76" y="283" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(22 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="91" y="284" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(23 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="106" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(24 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="121" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(25 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="145" y="286" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(26 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="160" y="286" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(27 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="175" y="286" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(28 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="190" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(29 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_2" />
+      </PartImage>
+      <PartImage x="205" y="285" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(30 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="229" y="283" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(31 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="244" y="282" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(32 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="259" y="281" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(33 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="274" y="279" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(34 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="289" y="277" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(35 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="313" y="274" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(36 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="328" y="272" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(37 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_2" />
+      </PartImage>
+      <PartImage x="343" y="270" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(38 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="358" y="267" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(39 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="373" y="264" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(40 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="70" y="322" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(41 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="84" y="323" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(42 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="98" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(43 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="112" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(44 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="126" y="325" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(45 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="150" y="325" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(46 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_2" />
+      </PartImage>
+      <PartImage x="164" y="325" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(47 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="178" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(48 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="192" y="324" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(49 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="206" y="323" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(50 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+      <PartImage x="228" y="322" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(51 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_5" />
+      </PartImage>
+      <PartImage x="242" y="321" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(52 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="256" y="320" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(53 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="270" y="319" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(54 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="284" y="317" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(55 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_1" />
+      </PartImage>
+      <PartImage x="308" y="314" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(56 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="322" y="312" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(57 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="336" y="310" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(58 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_4" />
+      </PartImage>
+      <PartImage x="350" y="308" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(59 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_0" />
+      </PartImage>
+      <PartImage x="364" y="305" width="16" height="22">
+        <Transform target="alpha" value="255 * clamp(60 - [MINUTE], 0, 1)" />
+        <Image resource="perch_1_3" />
+      </PartImage>
+    </Group>
+    <PartImage x="186" y="113" width="43" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 1), 0, 1))" />
+      <Image resource="hour_1" />
+    </PartImage>
+    <PartImage x="174" y="113" width="67" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 2), 0, 1))" />
+      <Image resource="hour_2" />
+    </PartImage>
+    <PartImage x="178" y="113" width="58" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 3), 0, 1))" />
+      <Image resource="hour_3" />
+    </PartImage>
+    <PartImage x="173" y="113" width="69" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 4), 0, 1))" />
+      <Image resource="hour_4" />
+    </PartImage>
+    <PartImage x="177" y="113" width="60" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 5), 0, 1))" />
+      <Image resource="hour_5" />
+    </PartImage>
+    <PartImage x="175" y="113" width="64" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 6), 0, 1))" />
+      <Image resource="hour_6" />
+    </PartImage>
+    <PartImage x="175" y="113" width="65" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 7), 0, 1))" />
+      <Image resource="hour_7" />
+    </PartImage>
+    <PartImage x="178" y="113" width="58" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 8), 0, 1))" />
+      <Image resource="hour_8" />
+    </PartImage>
+    <PartImage x="176" y="113" width="63" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 9), 0, 1))" />
+      <Image resource="hour_9" />
+    </PartImage>
+    <PartImage x="144" y="113" width="127" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 10), 0, 1))" />
+      <Image resource="hour_10" />
+    </PartImage>
+    <PartImage x="148" y="113" width="118" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 11), 0, 1))" />
+      <Image resource="hour_11" />
+    </PartImage>
+    <PartImage x="142" y="113" width="130" height="102">
+      <Transform target="alpha" value="255 * (1 - clamp(abs([HOUR_1_12] - 12), 0, 1))" />
+      <Image resource="hour_12" />
+    </PartImage>
+    <Group name="flight" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartImage x="30" y="153" width="32" height="24">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 0, 0, 1)" />
+        <Transform target="x" value="30 + (14) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 1), 0, 1), 2)" />
+        <Transform target="y" value="153 + (84) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 1), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="270" y="36" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 1, 0, 1)" />
+        <Transform target="x" value="270 + (-201) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 2), 0, 1), 2)" />
+        <Transform target="y" value="36 + (209) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 2), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="224" y="15" width="12" height="9">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 2, 0, 1)" />
+        <Transform target="x" value="224 + (-138) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 3), 0, 1), 2)" />
+        <Transform target="y" value="15 + (232) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 3), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="337" y="88" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 3, 0, 1)" />
+        <Transform target="x" value="337 + (-234) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 4), 0, 1), 2)" />
+        <Transform target="y" value="88 + (160) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 4), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="195" y="33" width="15" height="11">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 4, 0, 1)" />
+        <Transform target="x" value="195 + (-78) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 5), 0, 1), 2)" />
+        <Transform target="y" value="33 + (214) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 5), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="340" y="110" width="17" height="13">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 5, 0, 1)" />
+        <Transform target="x" value="340 + (-200) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 6), 0, 1), 2)" />
+        <Transform target="y" value="110 + (137) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 6), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="251" y="26" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 6, 0, 1)" />
+        <Transform target="x" value="251 + (-92) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 7), 0, 1), 2)" />
+        <Transform target="y" value="26 + (223) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 7), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="319" y="99" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 7, 0, 1)" />
+        <Transform target="x" value="319 + (-145) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 8), 0, 1), 2)" />
+        <Transform target="y" value="99 + (149) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 8), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="71" y="96" width="22" height="16">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 8, 0, 1)" />
+        <Transform target="x" value="71 + (114) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 9), 0, 1), 2)" />
+        <Transform target="y" value="96 + (148) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 9), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="44" y="129" width="30" height="22">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 9, 0, 1)" />
+        <Transform target="x" value="44 + (153) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 10), 0, 1), 2)" />
+        <Transform target="y" value="129 + (112) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 10), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="306" y="84" width="15" height="11">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 10, 0, 1)" />
+        <Transform target="x" value="306 + (-75) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 11), 0, 1), 2)" />
+        <Transform target="y" value="84 + (161) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 11), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="79" y="115" width="24" height="18">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 11, 0, 1)" />
+        <Transform target="x" value="79 + (163) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 12), 0, 1), 2)" />
+        <Transform target="y" value="115 + (125) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 12), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="356" y="99" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 12, 0, 1)" />
+        <Transform target="x" value="356 + (-94) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 13), 0, 1), 2)" />
+        <Transform target="y" value="99 + (142) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 13), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="325" y="132" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 13, 0, 1)" />
+        <Transform target="x" value="325 + (-44) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 14), 0, 1), 2)" />
+        <Transform target="y" value="132 + (110) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 14), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="105" y="103" width="22" height="16">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 14, 0, 1)" />
+        <Transform target="x" value="105 + (186) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 15), 0, 1), 2)" />
+        <Transform target="y" value="103 + (133) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 15), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="230" y="56" width="18" height="14">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 15, 0, 1)" />
+        <Transform target="x" value="230 + (87) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 16), 0, 1), 2)" />
+        <Transform target="y" value="56 + (178) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 16), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="141" y="81" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 16, 0, 1)" />
+        <Transform target="x" value="141 + (194) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 17), 0, 1), 2)" />
+        <Transform target="y" value="81 + (152) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 17), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="317" y="47" width="15" height="11">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 17, 0, 1)" />
+        <Transform target="x" value="317 + (34) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 18), 0, 1), 2)" />
+        <Transform target="y" value="47 + (184) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 18), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="170" y="55" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 18, 0, 1)" />
+        <Transform target="x" value="170 + (196) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 19), 0, 1), 2)" />
+        <Transform target="y" value="55 + (172) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 19), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="233" y="43" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 19, 0, 1)" />
+        <Transform target="x" value="233 + (149) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 20), 0, 1), 2)" />
+        <Transform target="y" value="43 + (181) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 20), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="255" y="63" width="10" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 20, 0, 1)" />
+        <Transform target="x" value="255 + (-191) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 21), 0, 1), 2)" />
+        <Transform target="y" value="63 + (221) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 21), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="159" y="68" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 21, 0, 1)" />
+        <Transform target="x" value="159 + (-81) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 22), 0, 1), 2)" />
+        <Transform target="y" value="68 + (216) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 22), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="233" y="25" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 22, 0, 1)" />
+        <Transform target="x" value="233 + (-139) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 23), 0, 1), 2)" />
+        <Transform target="y" value="25 + (261) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 23), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="118" y="82" width="20" height="15">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 23, 0, 1)" />
+        <Transform target="x" value="118 + (-14) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 24), 0, 1), 2)" />
+        <Transform target="y" value="82 + (202) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 24), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="276" y="80" width="12" height="9">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 24, 0, 1)" />
+        <Transform target="x" value="276 + (-153) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 25), 0, 1), 2)" />
+        <Transform target="y" value="80 + (207) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 25), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="353" y="85" width="17" height="13">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 25, 0, 1)" />
+        <Transform target="x" value="353 + (-208) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 26), 0, 1), 2)" />
+        <Transform target="y" value="85 + (201) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 26), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="294" y="43" width="12" height="9">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 26, 0, 1)" />
+        <Transform target="x" value="294 + (-132) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 27), 0, 1), 2)" />
+        <Transform target="y" value="43 + (245) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 27), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="309" y="111" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 27, 0, 1)" />
+        <Transform target="x" value="309 + (-134) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 28), 0, 1), 2)" />
+        <Transform target="y" value="111 + (175) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 28), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="88" y="133" width="25" height="19">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 28, 0, 1)" />
+        <Transform target="x" value="88 + (98) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 29), 0, 1), 2)" />
+        <Transform target="y" value="133 + (149) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 29), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="297" y="94" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 29, 0, 1)" />
+        <Transform target="x" value="297 + (-92) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 30), 0, 1), 2)" />
+        <Transform target="y" value="94 + (191) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 30), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="203" y="21" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 30, 0, 1)" />
+        <Transform target="x" value="203 + (26) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 31), 0, 1), 2)" />
+        <Transform target="y" value="21 + (262) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 31), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="161" y="79" width="20" height="15">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 31, 0, 1)" />
+        <Transform target="x" value="161 + (81) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 32), 0, 1), 2)" />
+        <Transform target="y" value="79 + (202) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 32), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="188" y="56" width="12" height="9">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 32, 0, 1)" />
+        <Transform target="x" value="188 + (73) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 33), 0, 1), 2)" />
+        <Transform target="y" value="56 + (227) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 33), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="161" y="28" width="17" height="13">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 33, 0, 1)" />
+        <Transform target="x" value="161 + (113) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 34), 0, 1), 2)" />
+        <Transform target="y" value="28 + (251) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 34), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="252" y="73" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 34, 0, 1)" />
+        <Transform target="x" value="252 + (38) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 35), 0, 1), 2)" />
+        <Transform target="y" value="73 + (205) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 35), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="218" y="35" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 35, 0, 1)" />
+        <Transform target="x" value="218 + (96) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 36), 0, 1), 2)" />
+        <Transform target="y" value="35 + (240) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 36), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="342" y="129" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 36, 0, 1)" />
+        <Transform target="x" value="342 + (-12) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 37), 0, 1), 2)" />
+        <Transform target="y" value="129 + (144) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 37), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="156" y="57" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 37, 0, 1)" />
+        <Transform target="x" value="156 + (189) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 38), 0, 1), 2)" />
+        <Transform target="y" value="57 + (214) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 38), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="139" y="69" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 38, 0, 1)" />
+        <Transform target="x" value="139 + (220) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 39), 0, 1), 2)" />
+        <Transform target="y" value="69 + (199) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 39), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="175" y="37" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 39, 0, 1)" />
+        <Transform target="x" value="175 + (200) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 40), 0, 1), 2)" />
+        <Transform target="y" value="37 + (228) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 40), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="376" y="123" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 40, 0, 1)" />
+        <Transform target="x" value="376 + (-303) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 41), 0, 1), 2)" />
+        <Transform target="y" value="123 + (201) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 41), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="305" y="152" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 41, 0, 1)" />
+        <Transform target="x" value="305 + (-219) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 42), 0, 1), 2)" />
+        <Transform target="y" value="152 + (172) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 42), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="316" y="72" width="16" height="12">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 42, 0, 1)" />
+        <Transform target="x" value="316 + (-218) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 43), 0, 1), 2)" />
+        <Transform target="y" value="72 + (252) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 43), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="313" y="61" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 43, 0, 1)" />
+        <Transform target="x" value="313 + (-200) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 44), 0, 1), 2)" />
+        <Transform target="y" value="61 + (264) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 44), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="205" y="54" width="12" height="9">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 44, 0, 1)" />
+        <Transform target="x" value="205 + (-77) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 45), 0, 1), 2)" />
+        <Transform target="y" value="54 + (273) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 45), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="253" y="45" width="14" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 45, 0, 1)" />
+        <Transform target="x" value="253 + (-102) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 46), 0, 1), 2)" />
+        <Transform target="y" value="45 + (281) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 46), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="388" y="104" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 46, 0, 1)" />
+        <Transform target="x" value="388 + (-222) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 47), 0, 1), 2)" />
+        <Transform target="y" value="104 + (222) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 47), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="366" y="131" width="15" height="11">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 47, 0, 1)" />
+        <Transform target="x" value="366 + (-187) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 48), 0, 1), 2)" />
+        <Transform target="y" value="131 + (194) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 48), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="273" y="48" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 48, 0, 1)" />
+        <Transform target="x" value="273 + (-78) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 49), 0, 1), 2)" />
+        <Transform target="y" value="48 + (278) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 49), 0, 1), 2)" />
+        <Image resource="wing_0_1" />
+      </PartImage>
+      <PartImage x="27" y="178" width="35" height="26">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 49, 0, 1)" />
+        <Transform target="x" value="27 + (170) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 50), 0, 1), 2)" />
+        <Transform target="y" value="178 + (138) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 50), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="294" y="60" width="15" height="11">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 50, 0, 1)" />
+        <Transform target="x" value="294 + (-65) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 51), 0, 1), 2)" />
+        <Transform target="y" value="60 + (263) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 51), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="273" y="65" width="10" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 51, 0, 1)" />
+        <Transform target="x" value="273 + (-28) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 52), 0, 1), 2)" />
+        <Transform target="y" value="65 + (258) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 52), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="323" y="164" width="12" height="9">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 52, 0, 1)" />
+        <Transform target="x" value="323 + (-65) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 53), 0, 1), 2)" />
+        <Transform target="y" value="164 + (158) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 53), 0, 1), 2)" />
+        <Image resource="wing_0_3" />
+      </PartImage>
+      <PartImage x="321" y="140" width="10" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 53, 0, 1)" />
+        <Transform target="x" value="321 + (-48) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 54), 0, 1), 2)" />
+        <Transform target="y" value="140 + (181) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 54), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="65" y="148" width="27" height="20">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 54, 0, 1)" />
+        <Transform target="x" value="65 + (214) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 55), 0, 1), 2)" />
+        <Transform target="y" value="148 + (165) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 55), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="188" y="67" width="13" height="10">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 55, 0, 1)" />
+        <Transform target="x" value="188 + (122) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 56), 0, 1), 2)" />
+        <Transform target="y" value="67 + (248) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 56), 0, 1), 2)" />
+        <Image resource="wing_0_2" />
+      </PartImage>
+      <PartImage x="203" y="8" width="17" height="13">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 56, 0, 1)" />
+        <Transform target="x" value="203 + (119) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 57), 0, 1), 2)" />
+        <Transform target="y" value="8 + (304) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 57), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="296" y="73" width="15" height="11">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 57, 0, 1)" />
+        <Transform target="x" value="296 + (41) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 58), 0, 1), 2)" />
+        <Transform target="y" value="73 + (238) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 58), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+      <PartImage x="188" y="16" width="11" height="8">
+        <Transform target="alpha" value="255 * clamp([MINUTE] - 58, 0, 1)" />
+        <Transform target="x" value="188 + (165) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 59), 0, 1), 2)" />
+        <Transform target="y" value="16 + (294) * pow(clamp(1 - 3 * ([MINUTE_SECOND] - 59), 0, 1), 2)" />
+        <Image resource="wing_0_0" />
+      </PartImage>
+    </Group>
+  </Scene>
+</WatchFace>

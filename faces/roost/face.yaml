@@ -1,0 +1,30 @@
+id: roost
+name: Roost
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 20
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: woodcut
+  background: "#171120"
+  accent: "#ef4023"
+
+description: >
+  The hour begins with sixty starlings. One takes flight each minute.
+  By the time the sky is full, the hour is almost gone.
+
+designNotes: >
+  Read the hour in the sun. Count empty places from the top left,
+  twenty per wire in groups of five. Or count the birds still perched
+  to see how many minutes you have left.
