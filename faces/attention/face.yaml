@@ -1,0 +1,31 @@
+id: attention
+name: Attention
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 20
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: gestural
+  background: "#000000"
+  accent: "#ff3817"
+
+description: >
+  How long does it take to tell the time? The first second costs you
+  a digit. By the fifth, the only time you can read is the time you
+  just gave the watch.
+
+designNotes: >
+  Raise your wrist. Four figures of local time give way to four
+  strokes of vermilion. A fifth crosses them. At six seconds the
+  clock comes back. Tap to spend another five seconds.

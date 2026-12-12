@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="18:42:00" />
+  <Scene backgroundColor="#000000">
+    <Group name="clock" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="54" />
+      <PartImage x="54" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([HOUR_0_23] / 10) - 0), 0, 1)" />
+        <Image resource="figure_0" />
+      </PartImage>
+      <PartImage x="54" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([HOUR_0_23] / 10) - 1), 0, 1)" />
+        <Image resource="figure_1" />
+      </PartImage>
+      <PartImage x="54" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([HOUR_0_23] / 10) - 2), 0, 1)" />
+        <Image resource="figure_2" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 0), 0, 1)" />
+        <Image resource="figure_0" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 1), 0, 1)" />
+        <Image resource="figure_1" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 2), 0, 1)" />
+        <Image resource="figure_2" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 3), 0, 1)" />
+        <Image resource="figure_3" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 4), 0, 1)" />
+        <Image resource="figure_4" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 5), 0, 1)" />
+        <Image resource="figure_5" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 6), 0, 1)" />
+        <Image resource="figure_6" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 7), 0, 1)" />
+        <Image resource="figure_7" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 8), 0, 1)" />
+        <Image resource="figure_8" />
+      </PartImage>
+      <PartImage x="137" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([HOUR_0_23] % 10 - 9), 0, 1)" />
+        <Image resource="figure_9" />
+      </PartImage>
+      <PartImage x="235" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([MINUTE] / 10) - 0), 0, 1)" />
+        <Image resource="figure_0" />
+      </PartImage>
+      <PartImage x="235" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([MINUTE] / 10) - 1), 0, 1)" />
+        <Image resource="figure_1" />
+      </PartImage>
+      <PartImage x="235" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([MINUTE] / 10) - 2), 0, 1)" />
+        <Image resource="figure_2" />
+      </PartImage>
+      <PartImage x="235" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([MINUTE] / 10) - 3), 0, 1)" />
+        <Image resource="figure_3" />
+      </PartImage>
+      <PartImage x="235" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([MINUTE] / 10) - 4), 0, 1)" />
+        <Image resource="figure_4" />
+      </PartImage>
+      <PartImage x="235" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs(floor([MINUTE] / 10) - 5), 0, 1)" />
+        <Image resource="figure_5" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 0), 0, 1)" />
+        <Image resource="figure_0" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 1), 0, 1)" />
+        <Image resource="figure_1" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 2), 0, 1)" />
+        <Image resource="figure_2" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 3), 0, 1)" />
+        <Image resource="figure_3" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 4), 0, 1)" />
+        <Image resource="figure_4" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 5), 0, 1)" />
+        <Image resource="figure_5" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 6), 0, 1)" />
+        <Image resource="figure_6" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 7), 0, 1)" />
+        <Image resource="figure_7" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 8), 0, 1)" />
+        <Image resource="figure_8" />
+      </PartImage>
+      <PartImage x="318" y="113" width="78" height="224">
+        <Transform target="alpha" value="255 * clamp(1 - abs([MINUTE] % 10 - 9), 0, 1)" />
+        <Image resource="figure_9" />
+      </PartImage>
+      <PartDraw x="218" y="170" width="14" height="110">
+        <Ellipse x="0" y="0" width="14" height="14">
+          <Fill color="#f1e8d2" />
+        </Ellipse>
+        <Ellipse x="0" y="96" width="14" height="14">
+          <Fill color="#f1e8d2" />
+        </Ellipse>
+      </PartDraw>
+    </Group>
+    <Group name="attention" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartAnimatedImage x="0" y="0" width="450" height="450">
+        <AnimationController play="ON_VISIBLE TAP" beforePlaying="HIDE" afterPlaying="HIDE" />
+        <AnimatedImage resource="glance" format="WEBP" />
+        <Thumbnail resource="clear" />
+      </PartAnimatedImage>
+    </Group>
+  </Scene>
+</WatchFace>
