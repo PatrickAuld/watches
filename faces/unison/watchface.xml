@@ -1,545 +1,565 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450" clipShape="CIRCLE">
   <Metadata key="CLOCK_TYPE" value="ANALOG"/>
-  <Metadata key="PREVIEW_TIME" value="10:42:00"/>
+  <Metadata key="PREVIEW_TIME" value="10:42:36"/>
   <Scene backgroundColor="#000000">
     <Group name="meadow" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <PartImage x="0" y="0" width="450" height="450">
         <Transform target="alpha" value="132 - 82 * clamp(([HOUR_0_23] + 11) % 12 - 10, 0, 1) * pow(0.5 - 0.5 * cos([SECOND_MILLISECOND] * 0.52359878), 2)"/>
         <Image resource="dusk"/></PartImage>
-      <PartImage x="13" y="292" width="79" height="79">
-        <Transform target="alpha" value="156 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.080) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.4503) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.080))), 2)"/>
+      <PartImage x="70" y="102" width="46" height="46">
+        <Transform target="alpha" value="113 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.080) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.7728) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.55508))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.080))), 2)"/>
         <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="20" y="343" width="85" height="85">
-        <Transform target="alpha" value="194 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 4.354) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.1965) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 4.354))), 2)"/>
+      <PartImage x="81" y="148" width="52" height="52">
+        <Transform target="alpha" value="151 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 4.354) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.6322) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.40040))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 4.354))), 2)"/>
         <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="17" y="246" width="87" height="87">
-        <Transform target="alpha" value="227 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.931) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.6883) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.931))), 2)"/>
+      <PartImage x="84" y="73" width="54" height="54">
+        <Transform target="alpha" value="158 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.821) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.5942) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.35860))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.821))), 2)"/>
         <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="27" y="280" width="76" height="76">
-        <Transform target="alpha" value="208 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 0.207) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.3571) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 0.207))), 2)"/>
+      <PartImage x="103" y="94" width="53" height="53">
+        <Transform target="alpha" value="106 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 2.950) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.4014) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.14656))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 2.950))), 2)"/>
         <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="30" y="249" width="91" height="91">
-        <Transform target="alpha" value="231 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 0.081) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.3834) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 0.081))), 2)"/>
+      <PartImage x="106" y="97" width="62" height="62">
+        <Transform target="alpha" value="138 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.753) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.3271) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.06478))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.753))), 2)"/>
         <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="40" y="209" width="90" height="90">
-        <Transform target="alpha" value="167 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 6.066) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.5987) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 6.066))), 2)"/>
+      <PartImage x="112" y="64" width="59" height="59">
+        <Transform target="alpha" value="145 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.082) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.2801) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.01307))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.082))), 2)"/>
         <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="38" y="230" width="85" height="85">
-        <Transform target="alpha" value="215 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.282) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.5031) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.282))), 2)"/>
+      <PartImage x="129" y="70" width="54" height="54">
+        <Transform target="alpha" value="168 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 2.936) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.1369) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.85562))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 2.936))), 2)"/>
         <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="49" y="236" width="84" height="84">
-        <Transform target="alpha" value="165 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.664) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.2778) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.664))), 2)"/>
+      <PartImage x="139" y="85" width="46" height="46">
+        <Transform target="alpha" value="168 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.379) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.0754) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.78799))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.379))), 2)"/>
         <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="55" y="233" width="88" height="88">
-        <Transform target="alpha" value="163 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.250) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.1505) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.250))), 2)"/>
+      <PartImage x="154" y="78" width="52" height="52">
+        <Transform target="alpha" value="170 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.237) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.9049) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.60034))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.237))), 2)"/>
         <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="74" y="229" width="72" height="72">
-        <Transform target="alpha" value="196 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.938) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.0558) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.938))), 2)"/>
+      <PartImage x="160" y="76" width="52" height="52">
+        <Transform target="alpha" value="174 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 4.256) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.8380) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.52681))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 4.256))), 2)"/>
         <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="70" y="203" width="81" height="81">
-        <Transform target="alpha" value="165 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 6.086) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.2482) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 6.086))), 2)"/>
+      <PartImage x="166" y="63" width="62" height="62">
+        <Transform target="alpha" value="174 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.167) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.7262) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.40380))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.167))), 2)"/>
         <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="80" y="178" width="86" height="86">
-        <Transform target="alpha" value="189 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 3.448) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.2549) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 3.448))), 2)"/>
+      <PartImage x="180" y="63" width="58" height="58">
+        <Transform target="alpha" value="106 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.360) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.6111) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.27726))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.360))), 2)"/>
         <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="92" y="223" width="66" height="66">
-        <Transform target="alpha" value="199 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 3.125) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.8895) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 3.125))), 2)"/>
+      <PartImage x="189" y="62" width="59" height="59">
+        <Transform target="alpha" value="165 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.150) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.5188) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.17563))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.150))), 2)"/>
         <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="90" y="173" width="85" height="85">
-        <Transform target="alpha" value="222 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 5.205) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.1308) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 5.205))), 2)"/>
+      <PartImage x="207" y="74" width="45" height="45">
+        <Transform target="alpha" value="136 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.355) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.4044) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.04979))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.355))), 2)"/>
         <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="87" y="152" width="80" height="80">
-        <Transform target="alpha" value="156 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.920) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.3975) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.920))), 2)"/>
+      <PartImage x="210" y="78" width="53" height="53">
+        <Transform target="alpha" value="135 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 1.657) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.3311) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.96916))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 1.657))), 2)"/>
         <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="100" y="153" width="77" height="77">
-        <Transform target="alpha" value="206 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.657) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.2371) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.657))), 2)"/>
+      <PartImage x="226" y="77" width="52" height="52">
+        <Transform target="alpha" value="115 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 1.526) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.1805) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.80358))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 1.526))), 2)"/>
         <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="108" y="180" width="66" height="66">
-        <Transform target="alpha" value="176 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 1.876) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.0154) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 1.876))), 2)"/>
+      <PartImage x="234" y="80" width="48" height="48">
+        <Transform target="alpha" value="158 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.211) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.1171) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.73383))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.211))), 2)"/>
         <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="107" y="168" width="80" height="80">
-        <Transform target="alpha" value="176 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 4.686) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.9571) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 4.686))), 2)"/>
+      <PartImage x="247" y="118" width="57" height="57">
+        <Transform target="alpha" value="148 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.851) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0530) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.54667))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.851))), 2)"/>
         <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="126" y="183" width="66" height="66">
-        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.726) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.6787) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.726))), 2)"/>
+      <PartImage x="255" y="108" width="54" height="54">
+        <Transform target="alpha" value="109 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 2.719) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1151) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.47836))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 2.719))), 2)"/>
         <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="135" y="194" width="62" height="62">
-        <Transform target="alpha" value="176 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.779) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.4712) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.779))), 2)"/>
+      <PartImage x="261" y="104" width="53" height="53">
+        <Transform target="alpha" value="160 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.474) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1709) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.41701))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.474))), 2)"/>
         <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="137" y="202" width="64" height="64">
-        <Transform target="alpha" value="203 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.474) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.3448) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.474))), 2)"/>
+      <PartImage x="276" y="118" width="43" height="43">
+        <Transform target="alpha" value="145 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.333) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.2737) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.30398))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.333))), 2)"/>
         <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="129" y="189" width="76" height="76">
-        <Transform target="alpha" value="221 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.831) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.4457) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.831))), 2)"/>
+      <PartImage x="288" y="89" width="50" height="50">
+        <Transform target="alpha" value="120 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.011) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.4280) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.13422))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.011))), 2)"/>
         <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="145" y="174" width="62" height="62">
-        <Transform target="alpha" value="163 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.011) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.4928) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.011))), 2)"/>
+      <PartImage x="298" y="104" width="56" height="56">
+        <Transform target="alpha" value="115 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 6.112) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.5564) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (0.99299))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 6.112))), 2)"/>
         <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="152" y="180" width="68" height="68">
-        <Transform target="alpha" value="235 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.085) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.2264) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.085))), 2)"/>
+      <PartImage x="316" y="151" width="48" height="48">
+        <Transform target="alpha" value="122 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.680) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.6978) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (0.83745))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.680))), 2)"/>
         <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="146" y="178" width="76" height="76">
-        <Transform target="alpha" value="217 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 3.593) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.2443) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 3.593))), 2)"/>
+      <PartImage x="312" y="164" width="58" height="58">
+        <Transform target="alpha" value="171 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.646) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.7055) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (0.82892))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.646))), 2)"/>
         <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="165" y="193" width="72" height="72">
-        <Transform target="alpha" value="223 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 4.703) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.1143) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 4.703))), 2)"/>
+      <PartImage x="326" y="136" width="50" height="50">
+        <Transform target="alpha" value="153 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.334) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.8096) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (0.71441))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.334))), 2)"/>
         <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="178" y="202" width="58" height="58">
-        <Transform target="alpha" value="229 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.136) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.2229) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.136))), 2)"/>
+      <PartImage x="333" y="157" width="57" height="57">
+        <Transform target="alpha" value="122 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.112) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.9139) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (0.59969))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.112))), 2)"/>
         <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="175" y="204" width="72" height="72">
-        <Transform target="alpha" value="214 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.137) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.3187) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.137))), 2)"/>
+      <PartImage x="356" y="172" width="49" height="49">
+        <Transform target="alpha" value="141 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 2.677) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.1091) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (0.38494))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 2.677))), 2)"/>
         <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="186" y="208" width="57" height="57">
-        <Transform target="alpha" value="150 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 3.512) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.3483) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 3.512))), 2)"/>
-        <Image resource="cloud_8"/>
-      </PartImage>
-      <PartImage x="180" y="205" width="66" height="66">
-        <Transform target="alpha" value="231 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.131) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.3353) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.131))), 2)"/>
-        <Image resource="cloud_9"/>
-      </PartImage>
-      <PartImage x="200" y="229" width="58" height="58">
-        <Transform target="alpha" value="147 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 3.905) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.5328) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 3.905))), 2)"/>
+      <PartImage x="7" y="285" width="83" height="83">
+        <Transform target="alpha" value="170 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.278) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.4988) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.62044))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.278))), 2)"/>
         <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="199" y="215" width="69" height="69">
-        <Transform target="alpha" value="188 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 0.321) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.5881) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 0.321))), 2)"/>
+      <PartImage x="18" y="322" width="78" height="78">
+        <Transform target="alpha" value="223 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 2.121) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.1898) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.54109))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 2.121))), 2)"/>
         <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="209" y="250" width="53" height="53">
-        <Transform target="alpha" value="231 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.984) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.5100) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.984))), 2)"/>
+      <PartImage x="17" y="297" width="91" height="91">
+        <Transform target="alpha" value="177 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.175) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.1957) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.49871))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.175))), 2)"/>
         <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="209" y="219" width="56" height="56">
-        <Transform target="alpha" value="196 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 3.915) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6180) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 3.915))), 2)"/>
+      <PartImage x="31" y="259" width="84" height="84">
+        <Transform target="alpha" value="192 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.514) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.3225) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.39844))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.514))), 2)"/>
         <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="208" y="226" width="69" height="69">
-        <Transform target="alpha" value="207 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.209) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6351) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.209))), 2)"/>
+      <PartImage x="47" y="262" width="79" height="79">
+        <Transform target="alpha" value="220 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.209) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.1020) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.27661))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.209))), 2)"/>
         <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="223" y="219" width="62" height="62">
-        <Transform target="alpha" value="206 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.209) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.7581) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.209))), 2)"/>
+      <PartImage x="51" y="272" width="86" height="86">
+        <Transform target="alpha" value="219 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.209) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.8976) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.20319))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.209))), 2)"/>
         <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="220" y="219" width="66" height="66">
-        <Transform target="alpha" value="200 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 0.467) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.7442) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 0.467))), 2)"/>
+      <PartImage x="53" y="222" width="89" height="89">
+        <Transform target="alpha" value="213 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 0.467) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.2314) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.17638))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 0.467))), 2)"/>
         <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="242" y="209" width="55" height="55">
-        <Transform target="alpha" value="191 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.999) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.9271) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.999))), 2)"/>
+      <PartImage x="75" y="189" width="79" height="79">
+        <Transform target="alpha" value="204 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.999) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.2896) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.01527))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.999))), 2)"/>
         <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="249" y="227" width="47" height="47">
-        <Transform target="alpha" value="206 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.537) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.8834) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.537))), 2)"/>
+      <PartImage x="85" y="202" width="71" height="71">
+        <Transform target="alpha" value="219 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.537) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.0983) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.95761))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.537))), 2)"/>
         <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="243" y="225" width="53" height="53">
-        <Transform target="alpha" value="196 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 3.527) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.8634) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 3.527))), 2)"/>
+      <PartImage x="84" y="198" width="76" height="76">
+        <Transform target="alpha" value="209 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 3.527) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.0945) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.94600))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 3.527))), 2)"/>
         <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="254" y="226" width="61" height="61">
-        <Transform target="alpha" value="215 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.970) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.9075) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.970))), 2)"/>
+      <PartImage x="97" y="191" width="82" height="82">
+        <Transform target="alpha" value="228 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.970) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.8594) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.79907))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.970))), 2)"/>
         <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="264" y="217" width="57" height="57">
-        <Transform target="alpha" value="149 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.512) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.0302) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.512))), 2)"/>
+      <PartImage x="109" y="183" width="79" height="79">
+        <Transform target="alpha" value="162 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 5.512) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.7741) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.70367))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 5.512))), 2)"/>
         <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="258" y="230" width="55" height="55">
-        <Transform target="alpha" value="149 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 6.206) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.9090) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 6.206))), 2)"/>
+      <PartImage x="108" y="189" width="77" height="77">
+        <Transform target="alpha" value="162 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 6.206) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.7610) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.72361))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 6.206))), 2)"/>
         <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="279" y="200" width="52" height="52">
-        <Transform target="alpha" value="216 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.352) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.2241) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.352))), 2)"/>
+      <PartImage x="130" y="181" width="73" height="73">
+        <Transform target="alpha" value="229 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.352) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.5212) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.53705))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.352))), 2)"/>
         <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="281" y="210" width="48" height="48">
-        <Transform target="alpha" value="203 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.731) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1714) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.731))), 2)"/>
+      <PartImage x="135" y="186" width="69" height="69">
+        <Transform target="alpha" value="216 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.731) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.4341) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.50817))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.731))), 2)"/>
         <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="281" y="187" width="57" height="57">
-        <Transform target="alpha" value="189 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.460) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.3082) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.460))), 2)"/>
+      <PartImage x="139" y="179" width="77" height="77">
+        <Transform target="alpha" value="202 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.460) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.3320) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.43571))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.460))), 2)"/>
         <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="278" y="216" width="61" height="61">
-        <Transform target="alpha" value="204 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.763) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.0971) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.763))), 2)"/>
+      <PartImage x="141" y="191" width="80" height="80">
+        <Transform target="alpha" value="217 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.763) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1710) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.40778))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.763))), 2)"/>
         <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="297" y="224" width="39" height="39">
-        <Transform target="alpha" value="234 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 1.519) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1541) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 1.519))), 2)"/>
+      <PartImage x="161" y="208" width="59" height="59">
+        <Transform target="alpha" value="177 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.768) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.0320) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.31394))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.768))), 2)"/>
         <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="306" y="161" width="39" height="39">
-        <Transform target="alpha" value="159 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 5.162) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.5379) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 5.162))), 2)"/>
+      <PartImage x="168" y="186" width="60" height="60">
+        <Transform target="alpha" value="176 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 3.616) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0185) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.25103))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 3.616))), 2)"/>
         <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="307" y="199" width="38" height="38">
-        <Transform target="alpha" value="162 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 0.122) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.3900) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 0.122))), 2)"/>
+      <PartImage x="187" y="212" width="58" height="58">
+        <Transform target="alpha" value="160 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.193) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.3869) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.08328))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.193))), 2)"/>
         <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="311" y="185" width="49" height="49">
-        <Transform target="alpha" value="157 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 1.731) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.5042) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 1.731))), 2)"/>
+      <PartImage x="197" y="212" width="56" height="56">
+        <Transform target="alpha" value="193 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 1.766) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.4868) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.00291))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 1.766))), 2)"/>
         <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="322" y="130" width="41" height="41">
-        <Transform target="alpha" value="171 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 3.665) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.6925) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 3.665))), 2)"/>
+      <PartImage x="198" y="208" width="63" height="63">
+        <Transform target="alpha" value="232 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 2.969) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.5354) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.03816))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 2.969))), 2)"/>
         <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="333" y="117" width="44" height="44">
-        <Transform target="alpha" value="152 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 4.392) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.8177) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 4.392))), 2)"/>
+      <PartImage x="207" y="223" width="70" height="70">
+        <Transform target="alpha" value="189 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.906) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.6353) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.15517))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.906))), 2)"/>
         <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="340" y="143" width="38" height="38">
-        <Transform target="alpha" value="204 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 5.089) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.8727) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 5.089))), 2)"/>
+      <PartImage x="213" y="210" width="71" height="71">
+        <Transform target="alpha" value="220 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 1.161) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.7236) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.21916))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 1.161))), 2)"/>
         <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="350" y="125" width="36" height="36">
-        <Transform target="alpha" value="180 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 4.089) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.9690) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 4.089))), 2)"/>
+      <PartImage x="224" y="238" width="53" height="53">
+        <Transform target="alpha" value="211 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.306) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.6641) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.23753))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.306))), 2)"/>
         <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="342" y="82" width="52" height="52">
-        <Transform target="alpha" value="177 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 1.272) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.8523) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 1.272))), 2)"/>
+      <PartImage x="232" y="233" width="60" height="60">
+        <Transform target="alpha" value="223 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.965) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.7353) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.33631))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.965))), 2)"/>
         <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="343" y="135" width="46" height="46">
-        <Transform target="alpha" value="170 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.545) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.9462) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.545))), 2)"/>
+      <PartImage x="239" y="220" width="63" height="63">
+        <Transform target="alpha" value="194 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 5.514) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.8586) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.42313))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 5.514))), 2)"/>
         <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="349" y="103" width="50" height="50">
-        <Transform target="alpha" value="181 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 5.514) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (2.0188) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 5.514))), 2)"/>
+      <PartImage x="244" y="226" width="63" height="63">
+        <Transform target="alpha" value="232 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.752) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.8458) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.46662))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.752))), 2)"/>
         <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="355" y="97" width="50" height="50">
-        <Transform target="alpha" value="178 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 0.958) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (2.0775) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 0.958))), 2)"/>
+      <PartImage x="268" y="216" width="48" height="48">
+        <Transform target="alpha" value="234 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.906) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.0430) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.61606))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.906))), 2)"/>
         <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="359" y="61" width="50" height="50">
-        <Transform target="alpha" value="205 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 0.118) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.9546) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 0.118))), 2)"/>
+      <PartImage x="265" y="213" width="64" height="64">
+        <Transform target="alpha" value="194 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.395) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.0308) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.66347))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.395))), 2)"/>
         <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="293" y="287" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 6.034) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6190) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 6.034))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="277" y="210" width="45" height="45">
+        <Transform target="alpha" value="201 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 1.791) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.1287) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.68192))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 1.791))), 2)"/>
+        <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="189" y="337" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 2.149) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.2702) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 2.149))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="286" y="160" width="60" height="60">
+        <Transform target="alpha" value="232 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.778) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.4099) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.84106))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.778))), 2)"/>
+        <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="182" y="294" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 3.359) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.0676) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 3.359))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="291" y="158" width="60" height="60">
+        <Transform target="alpha" value="214 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.884) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.4580) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.88749))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.884))), 2)"/>
+        <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="159" y="179" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.884) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.5062) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.884))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="296" y="182" width="60" height="60">
+        <Transform target="alpha" value="231 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 5.437) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.4027) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.92825))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 5.437))), 2)"/>
+        <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="252" y="312" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 3.821) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.2162) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 3.821))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="308" y="148" width="50" height="50">
+        <Transform target="alpha" value="215 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 0.277) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.5754) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.98953))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 0.277))), 2)"/>
+        <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="127" y="214" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.011) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.7280) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.011))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="320" y="137" width="45" height="45">
+        <Transform target="alpha" value="176 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.682) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.6709) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.07915))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.682))), 2)"/>
+        <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="146" y="82" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 6.226) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.0601) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 6.226))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="331" y="122" width="55" height="55">
+        <Transform target="alpha" value="192 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 4.072) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.8382) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.23174))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 4.072))), 2)"/>
+        <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="222" y="234" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 0.164) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6151) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 0.164))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="343" y="105" width="43" height="43">
+        <Transform target="alpha" value="202 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.347) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.8503) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.27929))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.347))), 2)"/>
+        <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="181" y="238" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 4.540) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.1702) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 4.540))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="354" y="102" width="41" height="41">
+        <Transform target="alpha" value="199 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 0.262) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.9652) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.37409))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 0.262))), 2)"/>
+        <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="297" y="222" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 0.262) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1723) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 0.262))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="355" y="75" width="43" height="43">
+        <Transform target="alpha" value="228 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.240) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.8648) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.39424))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.240))), 2)"/>
+        <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="92" y="182" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 0.088) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.4499) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 0.088))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="368" y="102" width="37" height="37">
+        <Transform target="alpha" value="174 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 1.030) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((2.1058) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.48776))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 1.030))), 2)"/>
+        <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="268" y="59" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.670) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.4004) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.670))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="377" y="110" width="34" height="34">
+        <Transform target="alpha" value="218 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 3.460) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((2.1899) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.55474))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 3.460))), 2)"/>
+        <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="109" y="120" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.985) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.4914) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.985))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="26" y="301" width="96" height="96">
+        <Transform target="alpha" value="110 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 3.076) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.7592) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.05004))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 3.076))), 2)"/>
+        <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="128" y="370" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.376) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.7279) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.376))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="38" y="334" width="92" height="92">
+        <Transform target="alpha" value="151 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 6.137) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.6886) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.12663))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 6.137))), 2)"/>
+        <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="224" y="293" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 2.664) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.2650) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 2.664))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="53" y="294" width="96" height="96">
+        <Transform target="alpha" value="166 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.332) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.5667) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.25901))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.332))), 2)"/>
+        <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="190" y="91" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.332) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.6424) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.332))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="70" y="308" width="85" height="85">
+        <Transform target="alpha" value="133 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 2.953) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.4864) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.34624))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 2.953))), 2)"/>
+        <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="139" y="107" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.937) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.2345) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.937))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="91" y="288" width="82" height="82">
+        <Transform target="alpha" value="151 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 3.830) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.3527) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.49133))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 3.830))), 2)"/>
+        <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="72" y="86" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.430) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.4716) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.430))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="97" y="268" width="98" height="98">
+        <Transform target="alpha" value="141 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.887) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.2541) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.59839))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.887))), 2)"/>
+        <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="250" y="332" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 3.289) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.0529) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 3.289))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="112" y="271" width="85" height="85">
+        <Transform target="alpha" value="169 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.998) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.1930) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.66473))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.998))), 2)"/>
+        <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="278" y="116" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 0.045) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.7318) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 0.045))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="126" y="254" width="88" height="88">
+        <Transform target="alpha" value="112 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.380) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.0822) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.78507))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.380))), 2)"/>
+        <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="388" y="192" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.762) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.8335) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.762))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="139" y="252" width="84" height="84">
+        <Transform target="alpha" value="138 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.048) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.0059) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.86790))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.048))), 2)"/>
+        <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="261" y="272" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.790) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6282) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.790))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="141" y="240" width="97" height="97">
+        <Transform target="alpha" value="129 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.036) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.9496) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.92896))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.036))), 2)"/>
+        <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="262" y="88" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.036) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.3022) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.036))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="153" y="223" width="98" height="98">
+        <Transform target="alpha" value="116 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.550) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.8583) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.02816))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.550))), 2)"/>
+        <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="82" y="219" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 3.422) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.4501) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 3.422))), 2)"/>
-        <Image resource="gold"/>
+      <PartImage x="182" y="222" width="87" height="87">
+        <Transform target="alpha" value="142 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 2.262) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.6999) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.20012))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 2.262))), 2)"/>
+        <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="74" y="284" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.966) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.2526) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.966))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="184" y="233" width="87" height="87">
+        <Transform target="alpha" value="173 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 2.493) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.6846) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.21674))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 2.493))), 2)"/>
+        <Image resource="cloud_2"/>
       </PartImage>
-      <PartImage x="165" y="57" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.310) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.7785) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.310))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="201" y="225" width="87" height="87">
+        <Transform target="alpha" value="109 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 3.439) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.5642) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.34743))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 3.439))), 2)"/>
+        <Image resource="cloud_3"/>
       </PartImage>
-      <PartImage x="374" y="217" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.170) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.4934) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.170))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="213" y="202" width="90" height="90">
+        <Transform target="alpha" value="164 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 5.160) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.4718) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.44771))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 5.160))), 2)"/>
+        <Image resource="cloud_4"/>
       </PartImage>
-      <PartImage x="340" y="184" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.969) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.6641) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.969))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="228" y="226" width="90" height="90">
+        <Transform target="alpha" value="129 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 4.437) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.3672) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.56137))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 4.437))), 2)"/>
+        <Image resource="cloud_5"/>
       </PartImage>
-      <PartImage x="264" y="169" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 5.160) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1511) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 5.160))), 2)"/>
-        <Image resource="sun"/>
+      <PartImage x="247" y="233" width="84" height="84">
+        <Transform target="alpha" value="177 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 2.034) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.2543) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.68395))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 2.034))), 2)"/>
+        <Image resource="cloud_6"/>
       </PartImage>
-      <PartImage x="239" y="182" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.147) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6312) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.147))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="253" y="241" width="97" height="97">
+        <Transform target="alpha" value="148 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 1.720) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1646) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.78128))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 1.720))), 2)"/>
+        <Image resource="cloud_7"/>
       </PartImage>
-      <PartImage x="255" y="192" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 2.034) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.9038) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 2.034))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="271" y="308" width="84" height="84">
+        <Transform target="alpha" value="161 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 6.208) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0870) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.86551))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 6.208))), 2)"/>
+        <Image resource="cloud_8"/>
       </PartImage>
-      <PartImage x="311" y="295" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.961) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6648) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.961))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="275" y="269" width="98" height="98">
+        <Transform target="alpha" value="147 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.068) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0064) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.95303))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.068))), 2)"/>
+        <Image resource="cloud_9"/>
       </PartImage>
-      <PartImage x="133" y="52" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 4.195) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.9358) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 4.195))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="286" y="262" width="99" height="99">
+        <Transform target="alpha" value="130 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.587) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.0714) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (5.03750))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.587))), 2)"/>
+        <Image resource="cloud_0"/>
       </PartImage>
-      <PartImage x="358" y="179" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.296) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.8161) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.296))), 2)"/>
-        <Image resource="lime"/>
+      <PartImage x="301" y="255" width="101" height="101">
+        <Transform target="alpha" value="123 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 4.388) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.1865) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (5.16252))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 4.388))), 2)"/>
+        <Image resource="cloud_1"/>
       </PartImage>
-      <PartImage x="340" y="243" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.587) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1907) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.587))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="263" y="367" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.430) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.0126) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.430))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="136" y="115" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 1.400) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.1542) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 1.400))), 2)"/>
+      <PartImage x="209" y="235" width="50" height="50">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 1.400) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.5683) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.08430))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 1.400))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="156" y="90" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.156) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.9491) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.156))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.156) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.8858) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.57937))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.156))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="277" y="130" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 3.772) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.9366) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 3.772))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 3.772) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.2309) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.70929))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 3.772))), 2)"/>
         <Image resource="sun"/>
       </PartImage>
       <PartImage x="208" y="372" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 4.016) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.4379) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 4.016))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 4.016) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.4362) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.05073))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 4.016))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
-      <PartImage x="280" y="358" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 1.751) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.2869) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 1.751))), 2)"/>
-        <Image resource="sun"/>
-      </PartImage>
-      <PartImage x="96" y="157" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 4.094) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.6175) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 4.094))), 2)"/>
-        <Image resource="sun"/>
-      </PartImage>
-      <PartImage x="71" y="127" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 5.785) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.7720) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 5.785))), 2)"/>
+      <PartImage x="99" y="211" width="19" height="19">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.430) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.6115) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.37770))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.430))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
-      <PartImage x="50" y="296" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.232) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.1807) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.232))), 2)"/>
+      <PartImage x="194" y="99" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.107) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.8358) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.05257))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.107))), 2)"/>
+        <Image resource="sun"/>
+      </PartImage>
+      <PartImage x="186" y="257" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 2.107) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.2274) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.25047))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 2.107))), 2)"/>
+        <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="273" y="344" width="30" height="30">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 0.543) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1844) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.40217))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 0.543))), 2)"/>
+        <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="321" y="205" width="30" height="30">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 0.225) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.0748) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (5.04122))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 0.225))), 2)"/>
+        <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="46" y="169" width="39" height="39">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.769) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-2.0830) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.47075))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.769))), 2)"/>
+        <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="170" y="271" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 2.001) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.8893) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.58327))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 2.001))), 2)"/>
+        <Image resource="sun"/>
+      </PartImage>
+      <PartImage x="287" y="158" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.710) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1824) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.76196))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.710))), 2)"/>
+        <Image resource="sun"/>
+      </PartImage>
+      <PartImage x="366" y="190" width="30" height="30">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 2.475) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.6933) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.43172))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 2.475))), 2)"/>
+        <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="234" y="212" width="50" height="50">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 2.736) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.1129) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.72918))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 2.736))), 2)"/>
+        <Image resource="sun"/>
+      </PartImage>
+      <PartImage x="244" y="297" width="39" height="39">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.312) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.4325) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.49041))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.312))), 2)"/>
         <Image resource="gold"/>
       </PartImage>
-      <PartImage x="182" y="336" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.355) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.2300) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.355))), 2)"/>
+      <PartImage x="226" y="193" width="19" height="19">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 1.456) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.4673) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.09756))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 1.456))), 2)"/>
         <Image resource="sun"/>
       </PartImage>
-      <PartImage x="144" y="271" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.385) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.1908) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.385))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="128" y="48" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.313) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.8599) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.313))), 2)"/>
-        <Image resource="lime"/>
-      </PartImage>
-      <PartImage x="142" y="256" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 3.506) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.3882) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 3.506))), 2)"/>
-        <Image resource="lime"/>
-      </PartImage>
-      <PartImage x="240" y="213" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 3.886) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.7439) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 3.886))), 2)"/>
-        <Image resource="sun"/>
-      </PartImage>
-      <PartImage x="331" y="208" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 2.115) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.4245) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 2.115))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="103" y="222" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 0.711) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.9241) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 0.711))), 2)"/>
+      <PartImage x="232" y="275" width="50" height="50">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 0.711) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.1334) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.75169))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 0.711))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="53" y="217" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.731) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.8164) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.731))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.731) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.7307) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (3.08093))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.731))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="190" y="174" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.825) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.2283) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.825))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.825) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.2211) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.21344))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.825))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="177" y="359" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.657) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.4598) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.657))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 1.657) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 5 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.8330) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.52135))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 1.657))), 2)"/>
         <Image resource="sun"/>
       </PartImage>
       <PartImage x="49" y="292" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 2.065) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-1.4724) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 2.065))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 1.04719755 + 2.065) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.8290) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (2.97427))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 1.04719755 + 2.065))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
-      <PartImage x="371" y="307" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.729) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1155) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.729))), 2)"/>
+      <PartImage x="137" y="285" width="19" height="19">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 4.983) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.3069) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.72640))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 4.983))), 2)"/>
+        <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="94" y="116" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 0.084) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 9 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.6486) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (3.41841))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 0.084))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
-      <PartImage x="318" y="323" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.052) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.6698) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.052))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="339" y="81" width="39" height="39">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.863) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.6542) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.863))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="266" y="245" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 3.894) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.8704) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 3.894))), 2)"/>
-        <Image resource="sun"/>
-      </PartImage>
-      <PartImage x="294" y="127" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 0.057) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.1929) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 0.057))), 2)"/>
-        <Image resource="gold"/>
-      </PartImage>
-      <PartImage x="189" y="74" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.654) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.7067) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.654))), 2)"/>
+      <PartImage x="373" y="178" width="50" height="50">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.873) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.5082) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (5.51176))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.873))), 2)"/>
         <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="116" y="54" width="50" height="50">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 4.605) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.9856) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-0.76921))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 4.605))), 2)"/>
+        <Image resource="lime"/>
+      </PartImage>
+      <PartImage x="135" y="131" width="19" height="19">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 0.102) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.2571) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.98782))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 0.102))), 2)"/>
+        <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="286" y="294" width="39" height="39">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.776) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.1386) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.80956))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.776))), 2)"/>
+        <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="316" y="222" width="39" height="39">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 1.825) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.2059) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.01553))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 1.825))), 2)"/>
+        <Image resource="gold"/>
       </PartImage>
       <PartImage x="304" y="319" width="30" height="30">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 3.776) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (0.4831) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 3.776))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.83775804 + 3.776) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 4 + clamp(([MINUTE] - 24) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.4867) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.06968))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.83775804 + 3.776))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="218" y="40" width="50" height="50">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.785) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.3072) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.785))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.785) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 28) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.5710) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.34007))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.785))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="336" y="122" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 0.682) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.6931) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 0.682))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 0.682) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 32) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.6553) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.12368))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 0.682))), 2)"/>
         <Image resource="sun"/>
       </PartImage>
       <PartImage x="219" y="133" width="23" height="23">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.506) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.1236) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.506))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 4.506) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 11 + clamp(([MINUTE] - 36) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.3974) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.04211))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 4.506))), 2)"/>
         <Image resource="lime"/>
       </PartImage>
       <PartImage x="312" y="164" width="19" height="19">
-        <Transform target="alpha" value="245 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.698) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.4920) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.698))), 2)"/>
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.698) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 40) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0242) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.93377))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.698))), 2)"/>
         <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="303" y="66" width="19" height="19">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 1.605) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 0 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.6229) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (0.80281))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 1.605))), 2)"/>
+        <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="167" y="318" width="19" height="19">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.588) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.9371) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.63584))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.588))), 2)"/>
+        <Image resource="sun"/>
+      </PartImage>
+      <PartImage x="33" y="224" width="39" height="39">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 3.599) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 8 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.9053) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (2.89136))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 3.599))), 2)"/>
+        <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="81" y="263" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 2.163) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-1.2430) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.22139))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 2.163))), 2)"/>
+        <Image resource="sun"/>
+      </PartImage>
+      <PartImage x="260" y="196" width="39" height="39">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 3.922) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 2 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0996) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (1.49540))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 3.922))), 2)"/>
+        <Image resource="gold"/>
+      </PartImage>
+      <PartImage x="321" y="274" width="23" height="23">
+        <Transform target="alpha" value="224 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 4.768) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 20) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.0539) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (5.01851))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 4.768))), 2)"/>
+        <Image resource="sun"/>
       </PartImage>
       <PartImage x="0" y="0" width="120" height="120">
         <Transform target="x" value="38.0 + 14 * sin([SECOND_MILLISECOND] * 0.20943951 + 0.00)"/>
         <Transform target="y" value="241.0 + 9 * cos([SECOND_MILLISECOND] * 0.31415927 + 0.00)"/>
-        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.94247780 + 1.979) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.9658) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.94247780 + 1.979))), 2)"/>
+        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 5.463) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 7 + clamp(([MINUTE] - 0) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.9266) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (-1.16840))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 5.463))), 2)"/>
         <Image resource="drift"/>
       </PartImage>
       <PartImage x="0" y="0" width="77" height="77">
         <Transform target="x" value="106.5 + 14 * sin([SECOND_MILLISECOND] * 0.20943951 + 1.70)"/>
         <Transform target="y" value="303.5 + 9 * cos([SECOND_MILLISECOND] * 0.31415927 + 1.70)"/>
-        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 0.741) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.4157) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 0.741))), 2)"/>
+        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.52359878 + 5.193) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 6 + clamp(([MINUTE] - 4) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.2500) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.98000))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.52359878 + 5.193))), 2)"/>
         <Image resource="drift"/>
       </PartImage>
       <PartImage x="0" y="0" width="102" height="102">
         <Transform target="x" value="261.0 + 14 * sin([SECOND_MILLISECOND] * 0.20943951 + 3.40)"/>
         <Transform target="y" value="202.0 + 9 * cos([SECOND_MILLISECOND] * 0.31415927 + 3.40)"/>
-        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 1.605) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.0532) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 1.605))), 2)"/>
+        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 3.547) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 3 + clamp(([MINUTE] - 8) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((-0.0910) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0925024504 + (4.86120))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 3.547))), 2)"/>
         <Image resource="drift"/>
       </PartImage>
       <PartImage x="0" y="0" width="65" height="65">
         <Transform target="x" value="327.5 + 14 * sin([SECOND_MILLISECOND] * 0.20943951 + 5.10)"/>
         <Transform target="y" value="150.5 + 9 * cos([SECOND_MILLISECOND] * 0.31415927 + 5.10)"/>
-        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 5.385) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (1.8047) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 5.385))), 2)"/>
+        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.73303829 + 2.132) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 1 + clamp(([MINUTE] - 12) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((1.7630) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0750491578 + (1.24200))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.73303829 + 2.132))), 2)"/>
         <Image resource="drift"/>
       </PartImage>
       <PartImage x="0" y="0" width="62" height="62">
         <Transform target="x" value="164.0 + 14 * sin([SECOND_MILLISECOND] * 0.20943951 + 6.80)"/>
         <Transform target="y" value="118.0 + 9 * cos([SECOND_MILLISECOND] * 0.31415927 + 6.80)"/>
-        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.62831853 + 5.258) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + (-0.6550) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.62831853 + 5.258))), 2)"/>
+        <Transform target="alpha" value="210 * (0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1))) * pow(0.5 + 0.5 * (cos([SECOND_MILLISECOND] * 0.41887902 + 0.150) + clamp((([HOUR_0_23] + 11) % 12 + 1) - 10 + clamp(([MINUTE] - 16) / 20.0, 0, 1), 0, 1) * (cos([SECOND_MILLISECOND] * 0.52359878 + ((0.7500) + 1.55 * sin(([MINUTE] * 60 + [SECOND_MILLISECOND]) * 0.0506145483 + (2.43000))) * clamp(12 - (([HOUR_0_23] + 11) % 12 + 1) - [MINUTE] / 60.0, 0, 1)) - cos([SECOND_MILLISECOND] * 0.41887902 + 0.150))), 2)"/>
         <Image resource="drift"/>
       </PartImage>
     </Group>

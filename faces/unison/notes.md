@@ -17,10 +17,11 @@ integer number of cycles per minute.
 
 Run python generate.py with Pillow and NumPy to rebuild the XML and
 particle textures. Keep the illustrated dusk.png as a source asset.
-Render the picker at 10:42:00 from the canonical XML.
+Render the picker at 10:42:36 from the canonical XML.
 
-Keep this quiet. A narrow winding band of sixty distant clusters leaves
-open mist between sixty-six individual lights. Five soft foreground
-lights drift on twenty- and thirty-second cycles. During the twelve
-o’clock hour the field goes dark between swells and the meadow itself
-dims. Keep both rim cues visible through that pause.
+Preserve the layered, less predictable motion without speeding up the
+twelve-second breath. Three winding currents share that beat. Their
+phase offsets oscillate 43, 29 and 53 times per hour so the crests
+meet in different places. The offsets fade away during eleven.
+At twelve the meadow dims between synchronized swells. The rim
+stays legible throughout the pause.
