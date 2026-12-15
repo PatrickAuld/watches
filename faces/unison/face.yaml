@@ -1,0 +1,27 @@
+id: unison
+name: Unison
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: dusk
+  background: "#031719"
+  accent: "#EAF779"
+
+description: >
+  A meadow at dusk. Starting at one o’clock, a new patch of fireflies
+  joins the rolling chorus each hour. At twelve they blink together.
+  The light swells until minute 42, then fades. Follow the bright
+  firefly along the rim for the exact minute.
