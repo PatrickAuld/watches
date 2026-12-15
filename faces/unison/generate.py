@@ -32,6 +32,10 @@ for name,tint in [('lime',(181,255,54)),('gold',(255,173,26)),('sun',(255,230,76
     rgb = np.array(tint)*(1-white)+np.array([255,255,211])*white
     Image.fromarray(np.dstack((rgb,255*np.minimum(alpha,1))).astype('uint8')).save(assets/(name+'.png'))
 
+blur = .62*np.exp(-(d/4.8)**2)+.24*np.exp(-(d/11)**2)+.13*np.exp(-(d/21)**2)
+rgb = np.array([164,229,63])+np.exp(-(d/4)**2)[:,:,None]*[91,26,131]
+Image.fromarray(np.dstack((rgb,255*blur)).astype('uint8')).save(assets/'drift.png')
+
 xml = ['''<?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450" clipShape="CIRCLE">
   <Metadata key="CLOCK_TYPE" value="ANALOG"/>
@@ -39,7 +43,9 @@ xml = ['''<?xml version="1.0" encoding="utf-8"?>
   <Scene backgroundColor="#000000">
     <Group name="meadow" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <PartImage x="0" y="0" width="450" height="450"><Image resource="dusk"/></PartImage>''']
+      <PartImage x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="132 - 82 * clamp(([HOUR_0_23] + 11) % 12 - 10, 0, 1) * pow(0.5 - 0.5 * cos([SECOND_MILLISECOND] * 0.52359878), 2)"/>
+        <Image resource="dusk"/></PartImage>''']
 add = xml.append
 def spark(a,b,size,name,alpha):
     add(f'''      <PartImage x="{round(a-size/2)}" y="{round(b-size/2)}" width="{size}" height="{size}">
@@ -50,28 +56,42 @@ def spark(a,b,size,name,alpha):
 hour = '(([HOUR_0_23] + 11) % 12 + 1)'
 minute = '[MINUTE]'
 swell = '(0.45 + 0.55 * (clamp([MINUTE] / 42.0, 0, 1) - clamp(([MINUTE] - 42) / 18.0, 0, 1)))'
+# Three depths share a curved phase front. Every period divides a minute.
+def pulse(a,b,index,peak):
+    h = round(np.arctan2(a-225,225-b)*6/pi) % 12 or 12
+    delay = (a-225)/97 + .5*sin(b/53+a/72)
+    wave = f'cos([SECOND_MILLISECOND] * 0.52359878 + ({delay:.4f}) * clamp(12 - {hour} - [MINUTE] / 60.0, 0, 1))'
+    solo = f'cos([SECOND_MILLISECOND] * {rng.randint(4,10)*pi/30:.8f} + {u(0,6.28):.3f})'
+    lock = f'clamp({hour} - {h-1} + clamp(([MINUTE] - {index%11*4}) / 20.0, 0, 1), 0, 1)'
+    beat = f'({solo} + {lock} * ({wave} - {solo}))'
+    return f'{peak} * {swell} * pow(0.5 + 0.5 * {beat}, 2)'
+
+def valley(a):
+    return 230 - .48*(a-225) + 47*sin((a-210)/41)
+
+for i in range(60):
+    a = 53 + 5.7*i + u(-7,7)
+    b = valley(a) + rng.gauss(0,16+8*sin(a/43))
+    size = round(94 - .14*a + u(-11,11))
+    spark(a,b,size,f'cloud_{i%10}',pulse(a,b,i,rng.randint(145,235)))
+
 points = []
-for h in range(1,13):
-    for i in range(11):
-        for attempt in range(500):
-            angle = (h+u(-.49,.49))*pi/6
-            r = u(16**2,188**2)**.5
-            a,b = 225+r*sin(angle),225-r*cos(angle)
-            crest = 225 - .38*(a-225) + 49*sin((a-160)/55)
-            offset = b-crest
-            distance = min(abs(offset),abs(offset+100),abs(offset-105))
-            if u(0,1) < .12+.88*np.exp(-(distance/24)**2) and all(hypot(a-c,b-e)>14 for c,e in points):
-                break
-        points.append((a,b))
-        delay = 1.65*sin(offset/35) + (a-225)/130
-        wave = f'cos([SECOND_MILLISECOND] * 1.5707963 + ({delay:.4f}) * clamp(12 - {hour} - [MINUTE] / 60.0, 0, 1))'
-        solo = f'cos([SECOND_MILLISECOND] * {rng.randint(9,27)*pi/30:.7f} + {u(0,6.28):.3f})'
-        lock = f'clamp({hour} - {h-1} + clamp(([MINUTE] - {i*4}) / 20.0, 0, 1), 0, 1)'
-        beat = f'({solo} + {lock} * ({wave} - {solo}))'
-        alpha = f'14 + 241 * {swell} * (0.5 + 0.5 * {beat})'
-        if i == 5:
-            spark(a,b,76,"lime",alpha)
-        spark(a,b,rng.choice([66,82,98,112,120]),f'cloud_{rng.randrange(10)}',alpha)
+for i in range(66):
+    while True:
+        a,b = u(44,406),u(49,386)
+        if hypot(a-225,b-225) < 183 and all(hypot(a-c,b-e)>17 for c,e in points):
+            break
+    points.append((a,b))
+    spark(a,b,rng.choice([19,23,30,39,50]),rng.choice(['gold','sun','lime']),pulse(a,b,i,245))
+
+for i,(a,b,size) in enumerate([(98,301,120),(145,342,77),(312,253,102),(360,183,65),(195,149,62)]):
+    phase = i*1.7
+    add(f'''      <PartImage x="0" y="0" width="{size}" height="{size}">
+        <Transform target="x" value="{a-size/2} + 14 * sin([SECOND_MILLISECOND] * 0.20943951 + {phase:.2f})"/>
+        <Transform target="y" value="{b-size/2} + 9 * cos([SECOND_MILLISECOND] * 0.31415927 + {phase:.2f})"/>
+        <Transform target="alpha" value="{pulse(a,b,i,210)}"/>
+        <Image resource="drift"/>
+      </PartImage>''')
 add('    </Group>')
 for ambient in (False,True):
     add(f'''    <Group name="{"rest" if ambient else "rim"}" x="0" y="0" width="450" height="450" alpha="{0 if ambient else 255}">
