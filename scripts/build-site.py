@@ -95,6 +95,8 @@ def discover():
             if root.tag != "WatchFace":
                 raise ValueError(f"{xml_file}: expected WatchFace root")
             for element in root.iter():
+                if element.tag == "Group" and not element.get("name", "").strip():
+                    raise ValueError(f"{xml_file}: every Group requires a name")
                 resource = element.get("resource")
                 if not resource:
                     continue

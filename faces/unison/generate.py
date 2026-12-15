@@ -95,7 +95,7 @@ for ambient in (False,True):
     for h in range(1,13):
         a,b = 225+199*sin(h*pi/6),225-199*cos(h*pi/6)
         spark(a,b,34 if ambient else 36,'gold',f'34 + {158 if ambient else 211} * clamp({hour} - {h-1}, 0, 1)')
-    add(f'''      <Group x="0" y="0" width="450" height="450">
+    add(f'''      <Group name="minute-{"rest" if ambient else "awake"}" x="0" y="0" width="450" height="450">
         <Transform target="angle" value="{minute} * 6"/>''')
     spark(225,12,58 if ambient else 86,'sun',180 if ambient else 255)
     add('      </Group>\n    </Group>')

@@ -585,7 +585,7 @@
         <Transform target="alpha" value="34 + 211 * clamp((([HOUR_0_23] + 11) % 12 + 1) - 11, 0, 1)"/>
         <Image resource="gold"/>
       </PartImage>
-      <Group x="0" y="0" width="450" height="450">
+      <Group name="minute-awake" x="0" y="0" width="450" height="450">
         <Transform target="angle" value="[MINUTE] * 6"/>
       <PartImage x="182" y="-31" width="86" height="86">
         <Transform target="alpha" value="255"/>
@@ -643,7 +643,7 @@
         <Transform target="alpha" value="34 + 158 * clamp((([HOUR_0_23] + 11) % 12 + 1) - 11, 0, 1)"/>
         <Image resource="gold"/>
       </PartImage>
-      <Group x="0" y="0" width="450" height="450">
+      <Group name="minute-rest" x="0" y="0" width="450" height="450">
         <Transform target="angle" value="[MINUTE] * 6"/>
       <PartImage x="196" y="-17" width="58" height="58">
         <Transform target="alpha" value="180"/>
