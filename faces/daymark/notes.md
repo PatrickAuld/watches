@@ -24,4 +24,7 @@ at dusk, and cooler colors through twilight. The lighting crossfades through
 sunrise and sunset as the waterline resets for the next solar phase.
 
 The canonical XML is generated with `python3 faces/daymark/generate_xml.py`.
+Solar calculations use on-screen reference sources behind the seascape, so the
+watch does not discard offscreen intermediate values. Run
+`node faces/daymark/test_solar.mjs` to check transitions and reference ranges.
 The picker image shows 10:09 on December 11, 2026 in Alameda.

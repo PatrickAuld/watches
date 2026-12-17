@@ -44,6 +44,7 @@ jobs:
         run: |
           python3 scripts/build-site.py --check
           python3 faces/sundial-ii/test_geometry.py
+          node faces/daymark/test_solar.mjs
           python3 scripts/test_build_release.py
       - name: Configure stable signing
         if: env.WATCHES_KEYSTORE_B64 != ''

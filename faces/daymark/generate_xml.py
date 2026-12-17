@@ -35,12 +35,33 @@ def draw(parent, **attributes):
 
 
 def reference(parent, name, formula):
-    # A draw part with no ink shares a computed scalar through a v4 reference.
-    part = element(parent, 'PartDraw', name=name, x=0, y=0, width=1, height=1)
-    transform(part, 'x', formula)
-    element(part, 'Reference', name=name, source='x', defaultValue=0)
-    dot(part, 0.5, 0.5, 1, '#00000000')
-    return f'[REFERENCE.{name}]'
+    # Keep the reference source on screen, behind the seascape. Encoding in a
+    # rotation preserves fractional values without moving the source offscreen.
+    if name == 'observingDay':
+        return f'({formula})'
+    if name.startswith('meanLongitude'):
+        origin, scale = 20, 0.5
+    elif name.startswith('eclipticLongitude'):
+        origin, scale = 20, 25
+    elif name.startswith('declination'):
+        origin, scale = 100, 180
+    elif name == 'sunElevation':
+        origin, scale = 100, 1
+    elif name == 'daylight' or name == 'perspective' or name.endswith('Ratio'):
+        origin, scale = 50, 100
+    elif name.endswith('Y'):
+        origin, scale = 20, 0.5
+    else:
+        origin, scale = 100, 1 / 15
+    part = element(parent, 'PartDraw', name=name, x=224, y=224, width=2, height=2)
+    transform(part, 'angle', f'{origin} + ({formula}) * {scale:.12g}')
+    element(part, 'Reference', name=name, source='angle', defaultValue=origin)
+    dot(part, 1, 1, 1, '#000000')
+    decoded = f'(([REFERENCE.{name}] - {origin}) / {scale:.12g})'
+    if name in {'utcMinute', 'sunrise', 'sunset', 'daylight', 'phaseStart',
+                'phaseEnd', 'phaseMinutes', 'minutesToHorizon'}:
+        return f'round({decoded})'
+    return decoded
 
 
 def solar_events(parent, day, offset):

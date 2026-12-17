@@ -5,613 +5,606 @@
   <Metadata key="PREVIEW_TIME" value="10:09:00" />
   <Scene backgroundColor="#000000">
     <Group name="solarGeometry" x="0" y="0" width="450" height="450">
-      <PartDraw name="observingDay" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)" />
-        <Reference name="observingDay" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="utcMinute" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (floor([SECONDS_SINCE_EPOCH] / 60) - 1440 * (floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400))) * 0.0666666666667" />
+        <Reference name="utcMinute" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="utcMinute" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="floor([SECONDS_SINCE_EPOCH] / 60) - 1440 * [REFERENCE.observingDay]" />
-        <Reference name="utcMinute" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="meanLongitudePrevious" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + ((280.459 + 0.98564736 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + -0.17 - 10957.5)) % 360) * 0.5" />
+        <Reference name="meanLongitudePrevious" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="meanLongitudePrevious" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="(280.459 + 0.98564736 * ([REFERENCE.observingDay] + -0.17 - 10957.5)) % 360" />
-        <Reference name="meanLongitudePrevious" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="eclipticLongitudePrevious" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (rad((([REFERENCE.meanLongitudePrevious] - 20) / 0.5) + 1.915 * sin(rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + -0.17 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + -0.17 - 10957.5)) % 360)))) * 25" />
+        <Reference name="eclipticLongitudePrevious" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="eclipticLongitudePrevious" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="rad([REFERENCE.meanLongitudePrevious] + 1.915 * sin(rad((357.529 + 0.98560028 * ([REFERENCE.observingDay] + -0.17 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ([REFERENCE.observingDay] + -0.17 - 10957.5)) % 360)))" />
-        <Reference name="eclipticLongitudePrevious" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="declinationPrevious" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (asin(sin(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + -0.17 - 10957.5))) * sin((([REFERENCE.eclipticLongitudePrevious] - 20) / 25)))) * 180" />
+        <Reference name="declinationPrevious" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="declinationPrevious" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="asin(sin(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + -0.17 - 10957.5))) * sin([REFERENCE.eclipticLongitudePrevious]))" />
-        <Reference name="declinationPrevious" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="meanLongitudeToday" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + ((280.459 + 0.98564736 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5)) % 360) * 0.5" />
+        <Reference name="meanLongitudeToday" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="meanLongitudeToday" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="(280.459 + 0.98564736 * ([REFERENCE.observingDay] + 0.83 - 10957.5)) % 360" />
-        <Reference name="meanLongitudeToday" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="eclipticLongitudeToday" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (rad((([REFERENCE.meanLongitudeToday] - 20) / 0.5) + 1.915 * sin(rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5)) % 360)))) * 25" />
+        <Reference name="eclipticLongitudeToday" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="eclipticLongitudeToday" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="rad([REFERENCE.meanLongitudeToday] + 1.915 * sin(rad((357.529 + 0.98560028 * ([REFERENCE.observingDay] + 0.83 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ([REFERENCE.observingDay] + 0.83 - 10957.5)) % 360)))" />
-        <Reference name="eclipticLongitudeToday" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="declinationToday" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (asin(sin(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5))) * sin((([REFERENCE.eclipticLongitudeToday] - 20) / 25)))) * 180" />
+        <Reference name="declinationToday" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="declinationToday" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="asin(sin(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 0.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeToday]))" />
-        <Reference name="declinationToday" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="meanLongitudeTomorrow" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + ((280.459 + 0.98564736 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 1.83 - 10957.5)) % 360) * 0.5" />
+        <Reference name="meanLongitudeTomorrow" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="meanLongitudeTomorrow" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="(280.459 + 0.98564736 * ([REFERENCE.observingDay] + 1.83 - 10957.5)) % 360" />
-        <Reference name="meanLongitudeTomorrow" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="eclipticLongitudeTomorrow" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (rad((([REFERENCE.meanLongitudeTomorrow] - 20) / 0.5) + 1.915 * sin(rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 1.83 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 1.83 - 10957.5)) % 360)))) * 25" />
+        <Reference name="eclipticLongitudeTomorrow" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="eclipticLongitudeTomorrow" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="rad([REFERENCE.meanLongitudeTomorrow] + 1.915 * sin(rad((357.529 + 0.98560028 * ([REFERENCE.observingDay] + 1.83 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ([REFERENCE.observingDay] + 1.83 - 10957.5)) % 360)))" />
-        <Reference name="eclipticLongitudeTomorrow" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="declinationTomorrow" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (asin(sin(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 1.83 - 10957.5))) * sin((([REFERENCE.eclipticLongitudeTomorrow] - 20) / 25)))) * 180" />
+        <Reference name="declinationTomorrow" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="declinationTomorrow" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="asin(sin(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 1.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeTomorrow]))" />
-        <Reference name="declinationTomorrow" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="solarNoon" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + ((1208.9664 - 4 * (((([REFERENCE.meanLongitudeToday] - 20) / 0.5) - deg(atan2(cos(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5))) * sin((([REFERENCE.eclipticLongitudeToday] - 20) / 25)), cos((([REFERENCE.eclipticLongitudeToday] - 20) / 25)))) + 540) % 360 - 180) + 0)) * 0.0666666666667" />
+        <Reference name="solarNoon" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="solarNoon" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="(1208.9664 - 4 * (([REFERENCE.meanLongitudeToday] - deg(atan2(cos(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 0.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeToday]), cos([REFERENCE.eclipticLongitudeToday]))) + 540) % 360 - 180) + 0)" />
-        <Reference name="solarNoon" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="sunElevation" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (deg(asin(0.612427021 * sin((([REFERENCE.declinationToday] - 100) / 180)) + 0.790527131 * cos((([REFERENCE.declinationToday] - 100) / 180)) * cos(rad((round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) - (([REFERENCE.solarNoon] - 100) / 0.0666666666667)) / 4))))) * 1" />
+        <Reference name="sunElevation" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="sunElevation" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="deg(asin(0.612427021 * sin([REFERENCE.declinationToday]) + 0.790527131 * cos([REFERENCE.declinationToday]) * cos(rad(([REFERENCE.utcMinute] - [REFERENCE.solarNoon]) / 4))))" />
-        <Reference name="sunElevation" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="sunrise" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (round((([REFERENCE.solarNoon] - 100) / 0.0666666666667) - 4 * deg(acos((-0.014538081 - 0.612427021 * sin((([REFERENCE.declinationToday] - 100) / 180))) / (0.790527131 * cos((([REFERENCE.declinationToday] - 100) / 180))))))) * 0.0666666666667" />
+        <Reference name="sunrise" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="sunrise" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="round([REFERENCE.solarNoon] - 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationToday])) / (0.790527131 * cos([REFERENCE.declinationToday])))))" />
-        <Reference name="sunrise" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="sunset" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (round((([REFERENCE.solarNoon] - 100) / 0.0666666666667) + 4 * deg(acos((-0.014538081 - 0.612427021 * sin((([REFERENCE.declinationToday] - 100) / 180))) / (0.790527131 * cos((([REFERENCE.declinationToday] - 100) / 180))))))) * 0.0666666666667" />
+        <Reference name="sunset" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="sunset" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="round([REFERENCE.solarNoon] + 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationToday])) / (0.790527131 * cos([REFERENCE.declinationToday])))))" />
-        <Reference name="sunset" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="daylight" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) &gt;= round((([REFERENCE.sunrise] - 100) / 0.0666666666667)) &amp;&amp; round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) &lt; round((([REFERENCE.sunset] - 100) / 0.0666666666667)) ? 1 : 0) * 100" />
+        <Reference name="daylight" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="daylight" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="[REFERENCE.utcMinute] &gt;= [REFERENCE.sunrise] &amp;&amp; [REFERENCE.utcMinute] &lt; [REFERENCE.sunset] ? 1 : 0" />
-        <Reference name="daylight" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="phaseStart" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (round((([REFERENCE.daylight] - 50) / 100)) ? round((([REFERENCE.sunrise] - 100) / 0.0666666666667)) : (round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) &lt; round((([REFERENCE.sunrise] - 100) / 0.0666666666667)) ? round((1208.9664 - 4 * (((([REFERENCE.meanLongitudePrevious] - 20) / 0.5) - deg(atan2(cos(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + -0.17 - 10957.5))) * sin((([REFERENCE.eclipticLongitudePrevious] - 20) / 25)), cos((([REFERENCE.eclipticLongitudePrevious] - 20) / 25)))) + 540) % 360 - 180) + -1440) + 4 * deg(acos((-0.014538081 - 0.612427021 * sin((([REFERENCE.declinationPrevious] - 100) / 180))) / (0.790527131 * cos((([REFERENCE.declinationPrevious] - 100) / 180)))))) : round((([REFERENCE.sunset] - 100) / 0.0666666666667)))) * 0.0666666666667" />
+        <Reference name="phaseStart" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="phaseStart" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="[REFERENCE.daylight] ? [REFERENCE.sunrise] : ([REFERENCE.utcMinute] &lt; [REFERENCE.sunrise] ? round((1208.9664 - 4 * (([REFERENCE.meanLongitudePrevious] - deg(atan2(cos(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + -0.17 - 10957.5))) * sin([REFERENCE.eclipticLongitudePrevious]), cos([REFERENCE.eclipticLongitudePrevious]))) + 540) % 360 - 180) + -1440) + 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationPrevious])) / (0.790527131 * cos([REFERENCE.declinationPrevious]))))) : [REFERENCE.sunset])" />
-        <Reference name="phaseStart" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="phaseEnd" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (round((([REFERENCE.daylight] - 50) / 100)) ? round((([REFERENCE.sunset] - 100) / 0.0666666666667)) : (round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) &lt; round((([REFERENCE.sunrise] - 100) / 0.0666666666667)) ? round((([REFERENCE.sunrise] - 100) / 0.0666666666667)) : round((1208.9664 - 4 * (((([REFERENCE.meanLongitudeTomorrow] - 20) / 0.5) - deg(atan2(cos(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 1.83 - 10957.5))) * sin((([REFERENCE.eclipticLongitudeTomorrow] - 20) / 25)), cos((([REFERENCE.eclipticLongitudeTomorrow] - 20) / 25)))) + 540) % 360 - 180) + 1440) - 4 * deg(acos((-0.014538081 - 0.612427021 * sin((([REFERENCE.declinationTomorrow] - 100) / 180))) / (0.790527131 * cos((([REFERENCE.declinationTomorrow] - 100) / 180)))))))) * 0.0666666666667" />
+        <Reference name="phaseEnd" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="phaseEnd" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="[REFERENCE.daylight] ? [REFERENCE.sunset] : ([REFERENCE.utcMinute] &lt; [REFERENCE.sunrise] ? [REFERENCE.sunrise] : round((1208.9664 - 4 * (([REFERENCE.meanLongitudeTomorrow] - deg(atan2(cos(rad(23.439 - 0.00000036 * ([REFERENCE.observingDay] + 1.83 - 10957.5))) * sin([REFERENCE.eclipticLongitudeTomorrow]), cos([REFERENCE.eclipticLongitudeTomorrow]))) + 540) % 360 - 180) + 1440) - 4 * deg(acos((-0.014538081 - 0.612427021 * sin([REFERENCE.declinationTomorrow])) / (0.790527131 * cos([REFERENCE.declinationTomorrow]))))))" />
-        <Reference name="phaseEnd" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="phaseMinutes" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (round((([REFERENCE.phaseEnd] - 100) / 0.0666666666667)) - round((([REFERENCE.phaseStart] - 100) / 0.0666666666667))) * 0.0666666666667" />
+        <Reference name="phaseMinutes" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="phaseMinutes" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="[REFERENCE.phaseEnd] - [REFERENCE.phaseStart]" />
-        <Reference name="phaseMinutes" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="minutesToHorizon" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (round((([REFERENCE.phaseEnd] - 100) / 0.0666666666667)) - round((([REFERENCE.utcMinute] - 100) / 0.0666666666667))) * 0.0666666666667" />
+        <Reference name="minutesToHorizon" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="minutesToHorizon" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="[REFERENCE.phaseEnd] - [REFERENCE.utcMinute]" />
-        <Reference name="minutesToHorizon" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="perspective" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp((930 - round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) / 360, 0.24, 0.9)) * 100" />
+        <Reference name="perspective" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="perspective" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((930 - [REFERENCE.phaseMinutes]) / 360, 0.24, 0.9)" />
-        <Reference name="perspective" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="waterlineYRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="waterlineYRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="waterlineYRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp(([REFERENCE.minutesToHorizon]) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="waterlineYRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="waterlineY" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.waterlineYRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.waterlineYRatio] - 50) / 100) * (([REFERENCE.waterlineYRatio] - 50) / 100))) * 0.5" />
+        <Reference name="waterlineY" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="waterlineY" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.waterlineYRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.waterlineYRatio] * [REFERENCE.waterlineYRatio])" />
-        <Reference name="waterlineY" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="crossedHourYRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE]) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="crossedHourYRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="crossedHourYRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp(([REFERENCE.minutesToHorizon] + [MINUTE]) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="crossedHourYRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="crossedHourY" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.crossedHourYRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.crossedHourYRatio] - 50) / 100) * (([REFERENCE.crossedHourYRatio] - 50) / 100))) * 0.5" />
+        <Reference name="crossedHourY" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="crossedHourY" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.crossedHourYRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.crossedHourYRatio] * [REFERENCE.crossedHourYRatio])" />
-        <Reference name="crossedHourY" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="nextHourYRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - 60) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="nextHourYRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="nextHourYRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp(([REFERENCE.minutesToHorizon] + [MINUTE] - 60) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="nextHourYRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="nextHourY" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.nextHourYRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.nextHourYRatio] - 50) / 100) * (([REFERENCE.nextHourYRatio] - 50) / 100))) * 0.5" />
+        <Reference name="nextHourY" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="nextHourY" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.nextHourYRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.nextHourYRatio] * [REFERENCE.nextHourYRatio])" />
-        <Reference name="nextHourY" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour0YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-900))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour0YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour0YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-900))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour0YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour0Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour0YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour0YRatio] - 50) / 100) * (([REFERENCE.hour0YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour0Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour0Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour0YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour0YRatio] * [REFERENCE.hour0YRatio])" />
-        <Reference name="hour0Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour1YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-840))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour1YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour1YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-840))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour1YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour1Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour1YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour1YRatio] - 50) / 100) * (([REFERENCE.hour1YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour1Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour1Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour1YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour1YRatio] * [REFERENCE.hour1YRatio])" />
-        <Reference name="hour1Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour2YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-780))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour2YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour2YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-780))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour2YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour2Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour2YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour2YRatio] - 50) / 100) * (([REFERENCE.hour2YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour2Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour2Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour2YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour2YRatio] * [REFERENCE.hour2YRatio])" />
-        <Reference name="hour2Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour3YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-720))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour3YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour3YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-720))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour3YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour3Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour3YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour3YRatio] - 50) / 100) * (([REFERENCE.hour3YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour3Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour3Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour3YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour3YRatio] * [REFERENCE.hour3YRatio])" />
-        <Reference name="hour3Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour4YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-660))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour4YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour4YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-660))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour4YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour4Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour4YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour4YRatio] - 50) / 100) * (([REFERENCE.hour4YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour4Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour4Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour4YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour4YRatio] * [REFERENCE.hour4YRatio])" />
-        <Reference name="hour4Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour5YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-600))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour5YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour5YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-600))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour5YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour5Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour5YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour5YRatio] - 50) / 100) * (([REFERENCE.hour5YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour5Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour5Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour5YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour5YRatio] * [REFERENCE.hour5YRatio])" />
-        <Reference name="hour5Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour6YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-540))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour6YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour6YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-540))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour6YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour6Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour6YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour6YRatio] - 50) / 100) * (([REFERENCE.hour6YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour6Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour6Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour6YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour6YRatio] * [REFERENCE.hour6YRatio])" />
-        <Reference name="hour6Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour7YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-480))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour7YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour7YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-480))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour7YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour7Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour7YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour7YRatio] - 50) / 100) * (([REFERENCE.hour7YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour7Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour7Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour7YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour7YRatio] * [REFERENCE.hour7YRatio])" />
-        <Reference name="hour7Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour8YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-420))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour8YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour8YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-420))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour8YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour8Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour8YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour8YRatio] - 50) / 100) * (([REFERENCE.hour8YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour8Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour8Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour8YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour8YRatio] * [REFERENCE.hour8YRatio])" />
-        <Reference name="hour8Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour9YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-360))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour9YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour9YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-360))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour9YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour9Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour9YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour9YRatio] - 50) / 100) * (([REFERENCE.hour9YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour9Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour9Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour9YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour9YRatio] * [REFERENCE.hour9YRatio])" />
-        <Reference name="hour9Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour10YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-300))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour10YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour10YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-300))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour10YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour10Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour10YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour10YRatio] - 50) / 100) * (([REFERENCE.hour10YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour10Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour10Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour10YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour10YRatio] * [REFERENCE.hour10YRatio])" />
-        <Reference name="hour10Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour11YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-240))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour11YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour11YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-240))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour11YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour11Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour11YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour11YRatio] - 50) / 100) * (([REFERENCE.hour11YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour11Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour11Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour11YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour11YRatio] * [REFERENCE.hour11YRatio])" />
-        <Reference name="hour11Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour12YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-180))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour12YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour12YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-180))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour12YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour12Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour12YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour12YRatio] - 50) / 100) * (([REFERENCE.hour12YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour12Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour12Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour12YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour12YRatio] * [REFERENCE.hour12YRatio])" />
-        <Reference name="hour12Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour13YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-120))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour13YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour13YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-120))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour13YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour13Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour13YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour13YRatio] - 50) / 100) * (([REFERENCE.hour13YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour13Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour13Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour13YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour13YRatio] * [REFERENCE.hour13YRatio])" />
-        <Reference name="hour13Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour14YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-60))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour14YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour14YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (-60))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour14YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour14Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour14YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour14YRatio] - 50) / 100) * (([REFERENCE.hour14YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour14Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour14Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour14YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour14YRatio] * [REFERENCE.hour14YRatio])" />
-        <Reference name="hour14Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour16YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (60))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour16YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour16YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (60))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour16YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour16Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour16YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour16YRatio] - 50) / 100) * (([REFERENCE.hour16YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour16Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour16Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour16YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour16YRatio] * [REFERENCE.hour16YRatio])" />
-        <Reference name="hour16Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour17YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (120))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour17YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour17YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (120))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour17YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour17Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour17YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour17YRatio] - 50) / 100) * (([REFERENCE.hour17YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour17Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour17Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour17YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour17YRatio] * [REFERENCE.hour17YRatio])" />
-        <Reference name="hour17Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour18YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (180))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour18YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour18YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (180))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour18YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour18Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour18YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour18YRatio] - 50) / 100) * (([REFERENCE.hour18YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour18Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour18Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour18YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour18YRatio] * [REFERENCE.hour18YRatio])" />
-        <Reference name="hour18Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour19YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (240))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour19YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour19YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (240))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour19YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour19Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour19YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour19YRatio] - 50) / 100) * (([REFERENCE.hour19YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour19Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour19Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour19YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour19YRatio] * [REFERENCE.hour19YRatio])" />
-        <Reference name="hour19Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour20YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (300))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour20YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour20YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (300))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour20YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour20Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour20YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour20YRatio] - 50) / 100) * (([REFERENCE.hour20YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour20Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour20Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour20YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour20YRatio] * [REFERENCE.hour20YRatio])" />
-        <Reference name="hour20Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour21YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (360))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour21YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour21YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (360))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour21YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour21Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour21YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour21YRatio] - 50) / 100) * (([REFERENCE.hour21YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour21Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour21Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour21YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour21YRatio] * [REFERENCE.hour21YRatio])" />
-        <Reference name="hour21Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour22YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (420))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour22YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour22YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (420))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour22YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour22Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour22YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour22YRatio] - 50) / 100) * (([REFERENCE.hour22YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour22Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour22Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour22YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour22YRatio] * [REFERENCE.hour22YRatio])" />
-        <Reference name="hour22Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour23YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (480))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour23YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour23YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (480))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour23YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour23Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour23YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour23YRatio] - 50) / 100) * (([REFERENCE.hour23YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour23Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour23Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour23YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour23YRatio] * [REFERENCE.hour23YRatio])" />
-        <Reference name="hour23Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour24YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (540))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour24YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour24YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (540))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour24YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour24Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour24YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour24YRatio] - 50) / 100) * (([REFERENCE.hour24YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour24Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour24Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour24YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour24YRatio] * [REFERENCE.hour24YRatio])" />
-        <Reference name="hour24Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour25YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (600))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour25YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour25YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (600))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour25YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour25Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour25YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour25YRatio] - 50) / 100) * (([REFERENCE.hour25YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour25Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour25Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour25YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour25YRatio] * [REFERENCE.hour25YRatio])" />
-        <Reference name="hour25Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour26YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (660))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour26YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour26YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (660))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour26YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour26Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour26YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour26YRatio] - 50) / 100) * (([REFERENCE.hour26YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour26Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour26Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour26YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour26YRatio] * [REFERENCE.hour26YRatio])" />
-        <Reference name="hour26Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour27YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (720))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour27YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour27YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (720))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour27YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour27Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour27YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour27YRatio] - 50) / 100) * (([REFERENCE.hour27YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour27Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour27Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour27YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour27YRatio] * [REFERENCE.hour27YRatio])" />
-        <Reference name="hour27Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour28YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (780))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour28YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour28YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (780))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour28YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour28Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour28YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour28YRatio] - 50) / 100) * (([REFERENCE.hour28YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour28Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour28Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour28YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour28YRatio] * [REFERENCE.hour28YRatio])" />
-        <Reference name="hour28Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour29YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (840))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour29YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour29YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (840))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour29YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour29Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour29YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour29YRatio] - 50) / 100) * (([REFERENCE.hour29YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour29Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour29Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour29YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour29YRatio] * [REFERENCE.hour29YRatio])" />
-        <Reference name="hour29Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour30YRatio" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="50 + (clamp(((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (900))) / round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667)), 0, 1)) * 100" />
+        <Reference name="hour30YRatio" source="angle" defaultValue="50" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
-      <PartDraw name="hour30YRatio" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="clamp((([REFERENCE.minutesToHorizon] + [MINUTE] - (900))) / [REFERENCE.phaseMinutes], 0, 1)" />
-        <Reference name="hour30YRatio" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
-        </Ellipse>
-      </PartDraw>
-      <PartDraw name="hour30Y" x="0" y="0" width="1" height="1">
-        <Transform target="x" value="151 + 264 * [REFERENCE.hour30YRatio] * (1 - [REFERENCE.perspective] + [REFERENCE.perspective] * [REFERENCE.hour30YRatio] * [REFERENCE.hour30YRatio])" />
-        <Reference name="hour30Y" source="x" defaultValue="0" />
-        <Ellipse x="0.0" y="0.0" width="1" height="1">
-          <Fill color="#00000000" />
+      <PartDraw name="hour30Y" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (151 + 264 * (([REFERENCE.hour30YRatio] - 50) / 100) * (1 - (([REFERENCE.perspective] - 50) / 100) + (([REFERENCE.perspective] - 50) / 100) * (([REFERENCE.hour30YRatio] - 50) / 100) * (([REFERENCE.hour30YRatio] - 50) / 100))) * 0.5" />
+        <Reference name="hour30Y" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
         </Ellipse>
       </PartDraw>
     </Group>
@@ -621,11 +614,11 @@
         <Image resource="daymark_night" />
       </PartImage>
       <PartImage x="0" y="0" width="450" height="450">
-        <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] + 12) / 24, 0, 1)" />
+        <Transform target="alpha" value="255 * clamp(((([REFERENCE.sunElevation] - 100) / 1) + 12) / 24, 0, 1)" />
         <Image resource="daymark_sea" />
       </PartImage>
       <PartDraw x="0" y="0" width="450" height="450" name="blueHour">
-        <Transform target="alpha" value="235 * clamp(([REFERENCE.sunElevation] + 18) / 12, 0, 1)" />
+        <Transform target="alpha" value="235 * clamp(((([REFERENCE.sunElevation] - 100) / 1) + 18) / 12, 0, 1)" />
         <Rectangle x="0" y="0" width="450" height="151">
           <Fill color="#0D1733">
             <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#0D1733 #29385A #645172 #A66C78" positions="0 0.5 0.82 1" />
@@ -633,7 +626,7 @@
         </Rectangle>
       </PartDraw>
       <PartDraw x="0" y="0" width="450" height="450" name="dawnLight">
-        <Transform target="alpha" value="([REFERENCE.utcMinute] &lt; [REFERENCE.solarNoon]) ? 237 * clamp(([REFERENCE.sunElevation] + 8) / 8, 0, 1) : 0" />
+        <Transform target="alpha" value="(round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) &lt; (([REFERENCE.solarNoon] - 100) / 0.0666666666667)) ? 237 * clamp(((([REFERENCE.sunElevation] - 100) / 1) + 8) / 8, 0, 1) : 0" />
         <Rectangle x="0" y="0" width="450" height="151">
           <Fill color="#182947">
             <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#182947 #4F5978 #AF7981 #F7B874" positions="0 0.5 0.82 1" />
@@ -641,7 +634,7 @@
         </Rectangle>
       </PartDraw>
       <PartDraw x="0" y="0" width="450" height="450" name="duskLight">
-        <Transform target="alpha" value="([REFERENCE.utcMinute] &lt; [REFERENCE.solarNoon]) ? 0 : 237 * clamp(([REFERENCE.sunElevation] + 8) / 8, 0, 1)" />
+        <Transform target="alpha" value="(round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) &lt; (([REFERENCE.solarNoon] - 100) / 0.0666666666667)) ? 0 : 237 * clamp(((([REFERENCE.sunElevation] - 100) / 1) + 8) / 8, 0, 1)" />
         <Rectangle x="0" y="0" width="450" height="151">
           <Fill color="#19263F">
             <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#19263F #4D3F65 #A45265 #F39255" positions="0 0.5 0.82 1" />
@@ -649,7 +642,7 @@
         </Rectangle>
       </PartDraw>
       <PartDraw x="0" y="0" width="450" height="450" name="daylightBlue">
-        <Transform target="alpha" value="242 * clamp(([REFERENCE.sunElevation] - 2) / 24, 0, 1)" />
+        <Transform target="alpha" value="242 * clamp(((([REFERENCE.sunElevation] - 100) / 1) - 2) / 24, 0, 1)" />
         <Rectangle x="0" y="0" width="450" height="151">
           <Fill color="#153853">
             <LinearGradient startX="0" startY="24" endX="0" endY="151" colors="#153853 #245B88 #3A81A6 #6DA9BF" positions="0 0.5 0.82 1" />
@@ -658,21 +651,21 @@
       </PartDraw>
       <PartDraw x="0" y="0" width="450" height="450">
         <Rectangle x="0" y="151" width="450" height="299">
-          <Transform target="y" value="[REFERENCE.waterlineY]" />
-          <Transform target="height" value="450 - [REFERENCE.waterlineY]" />
+          <Transform target="y" value="(([REFERENCE.waterlineY] - 20) / 0.5)" />
+          <Transform target="height" value="450 - (([REFERENCE.waterlineY] - 20) / 0.5)" />
           <Fill color="#65030C18" />
         </Rectangle>
       </PartDraw>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour0Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-900)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-900)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour0Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour0Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-900)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-900)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour0Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour0Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour0Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-900)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-900)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour0Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour0Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour0Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-900)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-900)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour0Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 9) % 24" />
@@ -681,15 +674,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour1Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-840)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-840)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour1Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour1Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-840)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-840)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour1Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour1Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour1Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-840)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-840)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour1Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour1Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour1Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-840)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-840)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour1Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 10) % 24" />
@@ -698,15 +691,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour2Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-780)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-780)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour2Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour2Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-780)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-780)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour2Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour2Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour2Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-780)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-780)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour2Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour2Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour2Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-780)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-780)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour2Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 11) % 24" />
@@ -715,15 +708,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour3Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-720)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-720)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour3Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour3Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-720)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-720)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour3Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour3Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour3Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-720)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-720)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour3Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour3Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour3Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-720)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-720)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour3Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 12) % 24" />
@@ -732,15 +725,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour4Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-660)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-660)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour4Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour4Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-660)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-660)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour4Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour4Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour4Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-660)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-660)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour4Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour4Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour4Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-660)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-660)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour4Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 13) % 24" />
@@ -749,15 +742,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour5Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-600)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-600)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour5Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour5Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-600)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-600)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour5Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour5Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour5Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-600)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-600)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour5Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour5Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour5Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-600)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-600)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour5Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 14) % 24" />
@@ -766,15 +759,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour6Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-540)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-540)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour6Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour6Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-540)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-540)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour6Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour6Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour6Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-540)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-540)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour6Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour6Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour6Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-540)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-540)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour6Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 15) % 24" />
@@ -783,15 +776,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour7Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-480)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-480)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour7Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour7Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-480)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-480)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour7Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour7Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour7Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-480)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-480)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour7Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour7Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour7Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-480)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-480)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour7Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 16) % 24" />
@@ -800,15 +793,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour8Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-420)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-420)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour8Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour8Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-420)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-420)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour8Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour8Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour8Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-420)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-420)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour8Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour8Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour8Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-420)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-420)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour8Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 17) % 24" />
@@ -817,15 +810,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour9Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-360)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-360)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour9Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour9Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-360)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-360)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour9Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour9Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour9Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-360)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-360)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour9Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour9Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour9Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-360)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-360)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour9Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 18) % 24" />
@@ -834,15 +827,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour10Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-300)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-300)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour10Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour10Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-300)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-300)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour10Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour10Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour10Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-300)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-300)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour10Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour10Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour10Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-300)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-300)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour10Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 19) % 24" />
@@ -851,15 +844,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour11Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-240)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-240)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour11Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour11Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-240)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-240)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour11Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour11Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour11Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-240)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-240)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour11Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour11Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour11Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-240)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-240)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour11Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 20) % 24" />
@@ -868,15 +861,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour12Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-180)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-180)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour12Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour12Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-180)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-180)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour12Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour12Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour12Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-180)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-180)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour12Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour12Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour12Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-180)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-180)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour12Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 21) % 24" />
@@ -885,15 +878,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour13Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-120)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-120)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour13Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour13Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-120)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-120)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour13Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour13Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour13Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-120)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-120)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour13Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour13Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour13Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-120)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-120)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour13Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 22) % 24" />
@@ -902,15 +895,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour14Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-60)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-60)) &lt; [REFERENCE.phaseMinutes]) ? 61 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour14Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour14Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-60)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-60)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 61 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour14Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour14Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour14Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (-60)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (-60)) &lt; [REFERENCE.phaseMinutes]) ? 105 * clamp((([REFERENCE.hour14Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour14Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour14Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-60)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (-60)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 105 * clamp((((([REFERENCE.hour14Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 23) % 24" />
@@ -919,15 +912,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour16Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (60)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (60)) &lt; [REFERENCE.phaseMinutes]) ? 165 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour16Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour16Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (60)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (60)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 165 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour16Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour16Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour16Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (60)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (60)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour16Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour16Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour16Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (60)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (60)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour16Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 25) % 24" />
@@ -936,15 +929,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour17Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (120)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (120)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour17Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour17Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (120)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (120)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour17Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour17Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour17Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (120)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (120)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour17Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour17Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour17Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (120)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (120)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour17Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 26) % 24" />
@@ -953,15 +946,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour18Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (180)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (180)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour18Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour18Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (180)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (180)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour18Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour18Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour18Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (180)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (180)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour18Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour18Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour18Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (180)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (180)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour18Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 27) % 24" />
@@ -970,15 +963,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour19Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (240)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (240)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour19Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour19Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (240)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (240)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour19Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour19Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour19Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (240)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (240)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour19Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour19Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour19Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (240)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (240)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour19Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 28) % 24" />
@@ -987,15 +980,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour20Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (300)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (300)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour20Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour20Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (300)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (300)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour20Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour20Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour20Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (300)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (300)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour20Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour20Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour20Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (300)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (300)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour20Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 29) % 24" />
@@ -1004,15 +997,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour21Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (360)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (360)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour21Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour21Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (360)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (360)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour21Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour21Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour21Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (360)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (360)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour21Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour21Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour21Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (360)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (360)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour21Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 30) % 24" />
@@ -1021,15 +1014,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour22Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (420)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (420)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour22Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour22Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (420)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (420)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour22Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour22Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour22Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (420)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (420)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour22Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour22Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour22Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (420)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (420)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour22Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 31) % 24" />
@@ -1038,15 +1031,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour23Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (480)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (480)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour23Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour23Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (480)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (480)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour23Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour23Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour23Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (480)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (480)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour23Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour23Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour23Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (480)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (480)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour23Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 32) % 24" />
@@ -1055,15 +1048,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour24Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (540)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (540)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour24Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour24Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (540)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (540)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour24Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour24Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour24Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (540)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (540)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour24Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour24Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour24Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (540)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (540)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour24Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 33) % 24" />
@@ -1072,15 +1065,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour25Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (600)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (600)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour25Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour25Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (600)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (600)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour25Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour25Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour25Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (600)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (600)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour25Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour25Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour25Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (600)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (600)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour25Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 34) % 24" />
@@ -1089,15 +1082,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour26Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (660)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (660)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour26Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour26Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (660)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (660)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour26Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour26Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour26Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (660)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (660)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour26Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour26Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour26Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (660)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (660)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour26Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 35) % 24" />
@@ -1106,15 +1099,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour27Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (720)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (720)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour27Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour27Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (720)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (720)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour27Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour27Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour27Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (720)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (720)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour27Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour27Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour27Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (720)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (720)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour27Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 36) % 24" />
@@ -1123,15 +1116,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour28Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (780)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (780)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour28Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour28Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (780)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (780)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour28Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour28Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour28Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (780)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (780)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour28Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour28Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour28Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (780)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (780)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour28Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 37) % 24" />
@@ -1140,15 +1133,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour29Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (840)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (840)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour29Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour29Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (840)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (840)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour29Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour29Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour29Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (840)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (840)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour29Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour29Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour29Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (840)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (840)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour29Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 38) % 24" />
@@ -1157,15 +1150,15 @@
         </Text>
       </PartText>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.hour30Y] - 8" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (900)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (900)) &lt; [REFERENCE.phaseMinutes]) ? 123 : 0" />
-        <Transform target="scaleX" value="0.94 + ([REFERENCE.hour30Y] - 151) / 2400" />
+        <Transform target="y" value="(([REFERENCE.hour30Y] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (900)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (900)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 123 : 0" />
+        <Transform target="scaleX" value="0.94 + ((([REFERENCE.hour30Y] - 20) / 0.5) - 151) / 2400" />
         <Image resource="hour_contour" />
       </PartImage>
       <PartText x="0" y="0" width="25" height="19">
-        <Transform target="x" value="84 + clamp(([REFERENCE.hour30Y] - 319) * 0.9, 0, 85)" />
-        <Transform target="y" value="[REFERENCE.hour30Y] - 10" />
-        <Transform target="alpha" value="(([REFERENCE.minutesToHorizon] + [MINUTE] - (900)) &gt; 0 &amp;&amp; ([REFERENCE.minutesToHorizon] + [MINUTE] - (900)) &lt; [REFERENCE.phaseMinutes]) ? 190 * clamp((([REFERENCE.hour30Y] - 151) - 28) / 65, 0, 1) : 0" />
+        <Transform target="x" value="84 + clamp(((([REFERENCE.hour30Y] - 20) / 0.5) - 319) * 0.9, 0, 85)" />
+        <Transform target="y" value="(([REFERENCE.hour30Y] - 20) / 0.5) - 10" />
+        <Transform target="alpha" value="((round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (900)) &gt; 0 &amp;&amp; (round((([REFERENCE.minutesToHorizon] - 100) / 0.0666666666667)) + [MINUTE] - (900)) &lt; round((([REFERENCE.phaseMinutes] - 100) / 0.0666666666667))) ? 190 * clamp((((([REFERENCE.hour30Y] - 20) / 0.5) - 151) - 28) / 65, 0, 1) : 0" />
         <Text align="CENTER">
           <Font family="monospace" size="11" color="#ADCFD5" letterSpacing="0">
             <Template>%02d<Parameter expression="([HOUR_0_23] + 39) % 24" />
@@ -1193,13 +1186,13 @@
       </Ellipse>
     </PartDraw>
     <PartText x="170" y="122" width="110" height="20">
-      <Transform target="alpha" value="[REFERENCE.daylight] ? 255 : 0" />
+      <Transform target="alpha" value="round((([REFERENCE.daylight] - 50) / 100)) ? 255 : 0" />
       <Text align="CENTER">
         <Font family="monospace" size="12" color="#F2BA78" letterSpacing="0.25">SUNSET</Font>
       </Text>
     </PartText>
     <PartText x="170" y="122" width="110" height="20">
-      <Transform target="alpha" value="[REFERENCE.daylight] ? 0 : 255" />
+      <Transform target="alpha" value="round((([REFERENCE.daylight] - 50) / 100)) ? 0 : 255" />
       <Text align="CENTER">
         <Font family="monospace" size="12" color="#F2BA78" letterSpacing="0.25">SUNRISE</Font>
       </Text>
@@ -1208,36 +1201,36 @@
       <PartDraw x="0" y="0" width="450" height="450">
         <Line startX="225" startY="151" endX="225" endY="151">
           <Stroke color="#A68AE2DF" thickness="1.2" cap="ROUND" />
-          <Transform target="startY" value="[REFERENCE.nextHourY]" />
-          <Transform target="endY" value="[REFERENCE.crossedHourY]" />
+          <Transform target="startY" value="(([REFERENCE.nextHourY] - 20) / 0.5)" />
+          <Transform target="endY" value="(([REFERENCE.crossedHourY] - 20) / 0.5)" />
         </Line>
         <Line startX="220.0" startY="151" endX="230.0" endY="151">
           <Stroke color="#D49DD9D6" thickness="1.4" cap="ROUND" />
-          <Transform target="startY" value="[REFERENCE.nextHourY]" />
-          <Transform target="endY" value="[REFERENCE.nextHourY]" />
+          <Transform target="startY" value="(([REFERENCE.nextHourY] - 20) / 0.5)" />
+          <Transform target="endY" value="(([REFERENCE.nextHourY] - 20) / 0.5)" />
         </Line>
         <Line startX="213.0" startY="151" endX="237.0" endY="151">
           <Stroke color="#C09DE4DF" thickness="1.4" cap="ROUND" />
-          <Transform target="startY" value="[REFERENCE.crossedHourY]" />
-          <Transform target="endY" value="[REFERENCE.crossedHourY]" />
+          <Transform target="startY" value="(([REFERENCE.crossedHourY] - 20) / 0.5)" />
+          <Transform target="endY" value="(([REFERENCE.crossedHourY] - 20) / 0.5)" />
         </Line>
       </PartDraw>
       <PartImage x="0" y="0" width="450" height="16">
-        <Transform target="y" value="[REFERENCE.crossedHourY] - 8" />
-        <Transform target="alpha" value="[REFERENCE.utcMinute] - [MINUTE] &gt;= [REFERENCE.phaseStart] ? 166 : 0" />
+        <Transform target="y" value="(([REFERENCE.crossedHourY] - 20) / 0.5) - 8" />
+        <Transform target="alpha" value="round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) - [MINUTE] &gt;= round((([REFERENCE.phaseStart] - 100) / 0.0666666666667)) ? 166 : 0" />
         <Transform target="scaleX" value="0.98" />
         <Image resource="hour_contour" />
         <Variant mode="AMBIENT" target="alpha" value="0" />
       </PartImage>
       <PartImage x="0" y="0" width="450" height="28">
-        <Transform target="y" value="[REFERENCE.waterlineY] - 14" />
-        <Transform target="alpha" value="73 + 182 * clamp(([REFERENCE.waterlineY] - 151) / 12, 0, 1)" />
+        <Transform target="y" value="(([REFERENCE.waterlineY] - 20) / 0.5) - 14" />
+        <Transform target="alpha" value="73 + 182 * clamp(((([REFERENCE.waterlineY] - 20) / 0.5) - 151) / 12, 0, 1)" />
         <Transform target="scaleX" value="1.04" />
         <Image resource="waterline" />
         <Variant mode="AMBIENT" target="alpha" value="0" />
       </PartImage>
       <PartDraw x="0" y="0" width="450" height="18" name="minuteMarker">
-        <Transform target="y" value="[REFERENCE.waterlineY] - 9" />
+        <Transform target="y" value="(([REFERENCE.waterlineY] - 20) / 0.5) - 9" />
         <Line startX="208" startY="9" endX="242" endY="9">
           <Stroke color="#A9FFF4" thickness="1.4" cap="ROUND" />
         </Line>
@@ -1249,8 +1242,8 @@
         </Ellipse>
       </PartDraw>
       <PartText x="0" y="0" width="52" height="38">
-        <Transform target="x" value="123 + clamp(([REFERENCE.crossedHourY] - 330) * 0.58, 0, 50)" />
-        <Transform target="y" value="clamp([REFERENCE.crossedHourY] + 4, 0, 397)" />
+        <Transform target="x" value="123 + clamp(((([REFERENCE.crossedHourY] - 20) / 0.5) - 330) * 0.58, 0, 50)" />
+        <Transform target="y" value="clamp((([REFERENCE.crossedHourY] - 20) / 0.5) + 4, 0, 397)" />
         <Text align="CENTER">
           <Font family="monospace" size="30" color="#DCEBEA" letterSpacing="0">
             <Template>%02d<Parameter expression="[HOUR_0_23]" />
@@ -1259,8 +1252,8 @@
         </Text>
       </PartText>
       <PartText x="0" y="0" width="52" height="38">
-        <Transform target="x" value="275 - clamp(([REFERENCE.waterlineY] - 330) * 0.55, 0, 47)" />
-        <Transform target="y" value="[REFERENCE.waterlineY] - 37" />
+        <Transform target="x" value="275 - clamp(((([REFERENCE.waterlineY] - 20) / 0.5) - 330) * 0.55, 0, 47)" />
+        <Transform target="y" value="(([REFERENCE.waterlineY] - 20) / 0.5) - 37" />
         <Text align="CENTER">
           <Font family="monospace" size="30" color="#A9FFF4" letterSpacing="0">
             <Template>%02d<Parameter expression="[MINUTE]" />
