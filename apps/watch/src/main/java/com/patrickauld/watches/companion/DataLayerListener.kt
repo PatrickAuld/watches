@@ -1,16 +1,19 @@
 package com.patrickauld.watches.companion
 
-import com.google.android.gms.wearable.ChannelClient
+import android.content.Context
 import android.os.BatteryManager
+import android.util.Log
+import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
 import com.patrickauld.watches.shared.DataLayerPaths
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeout
@@ -21,32 +24,49 @@ import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 
 class DataLayerListener : WearableListenerService() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val installer by lazy { WatchFaceInstaller(applicationContext) }
-    private val transfers = ConcurrentHashMap<String, CompletableDeferred<File>>()
+    private val handler by lazy { WatchRequests(applicationContext) }
+
+    override fun onChannelOpened(channel: ChannelClient.Channel) = handler.receive(channel)
+    override fun onMessageReceived(event: MessageEvent) = handler.dispatch(event)
+}
+
+// Play services may unbind between the channel and the install message, or while
+// Watch Face Push is running. Keep the work and rendezvous independent of the service.
+private class WatchRequests(private val context: Context) {
+    private companion object {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val transfers = ConcurrentHashMap<String, CompletableDeferred<File>>()
+    }
+
+    private val installer = WatchFaceInstaller(context)
 
     private fun transfer(id: String): CompletableDeferred<File> =
         transfers.computeIfAbsent(id) { CompletableDeferred() }
 
-    override fun onChannelOpened(channel: ChannelClient.Channel) {
+    fun receive(channel: ChannelClient.Channel) {
         if (!channel.path.startsWith(DataLayerPaths.CHANNEL_WATCHFACE_APK)) return
         val id = channel.path.removePrefix(DataLayerPaths.CHANNEL_WATCHFACE_APK)
         if (!Regex("[0-9a-f-]{36}").matches(id)) return
+        val pending = transfer(id)
         scope.launch {
+            val file = File(context.filesDir, "watchfaces/$id.apk")
             try {
-                val directory = File(filesDir, "watchfaces").apply { mkdirs() }
-                val file = File(directory, "$id.apk")
-                Wearable.getChannelClient(applicationContext).getInputStream(channel).await().use { input ->
+                file.parentFile?.mkdirs()
+                Wearable.getChannelClient(context).getInputStream(channel).await().use { input ->
                     file.outputStream().use { output -> input.copyTo(output) }
                 }
-                transfer(id).complete(file)
+                if (!pending.complete(file)) file.delete()
             } catch (error: Exception) {
-                transfer(id).completeExceptionally(error)
+                file.delete()
+                pending.completeExceptionally(error)
             }
+            // The phone may disconnect before sending the install message.
+            delay(150_000)
+            if (transfers.remove(id, pending)) file.delete()
         }
     }
 
-    override fun onMessageReceived(event: MessageEvent) {
+    fun dispatch(event: MessageEvent) {
         when (event.path) {
             DataLayerPaths.MESSAGE_REQUEST_INSTALL -> scope.launch { install(event) }
             DataLayerPaths.MESSAGE_REQUEST_ACTIVATE -> scope.launch { activate(event) }
@@ -57,9 +77,11 @@ class DataLayerListener : WearableListenerService() {
     private suspend fun install(event: MessageEvent) {
         val request = JSONObject(String(event.data))
         val id = request.getString("id")
+        val pending = transfer(id)
         var file: File? = null
         try {
-            val apkFile = withTimeout(120_000) { transfer(id).await() }
+            val apkFile = withTimeout(120_000) { pending.await() }
+            check(transfers.remove(id, pending)) { "Watch face transfer expired" }
             file = apkFile
             val digest = MessageDigest.getInstance("SHA-256").digest(apkFile.readBytes())
                 .joinToString("") { "%02x".format(it) }
@@ -77,7 +99,8 @@ class DataLayerListener : WearableListenerService() {
         } catch (error: Exception) {
             respond(event.sourceNodeId, id, "install", "error", JSONObject().put("message", error.message ?: "Install failed"))
         } finally {
-            transfers.remove(id)
+            pending.cancel()
+            if (pending.isCancelled) transfers.remove(id, pending)
             file?.delete()
         }
     }
@@ -106,7 +129,7 @@ class DataLayerListener : WearableListenerService() {
                     put("isActive", face.isActive)
                 })
             }
-            val charging = (getSystemService(BATTERY_SERVICE) as BatteryManager).isCharging
+            val charging = (context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager).isCharging
             respond(event.sourceNodeId, id, "state", "success", JSONObject().put("faces", faces).put("charging", charging))
         } catch (error: Exception) {
             respond(event.sourceNodeId, id, "state", "error", JSONObject().put("message", error.message ?: "State unavailable"))
@@ -115,12 +138,14 @@ class DataLayerListener : WearableListenerService() {
 
     private suspend fun respond(nodeId: String, id: String, action: String, status: String, data: JSONObject) {
         val response = data.put("id", id).put("action", action).put("status", status)
-        Wearable.getMessageClient(applicationContext)
-            .sendMessage(nodeId, DataLayerPaths.MESSAGE_INSTALL_STATUS, response.toString().toByteArray()).await()
-    }
-
-    override fun onDestroy() {
-        scope.cancel()
-        super.onDestroy()
+        try {
+            Wearable.getMessageClient(context)
+                .sendMessage(nodeId, DataLayerPaths.MESSAGE_INSTALL_STATUS, response.toString().toByteArray()).await()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            // A lost connection cannot be reported over the same connection.
+            Log.w("AuldWatches", "Could not deliver $action result", error)
+        }
     }
 }
