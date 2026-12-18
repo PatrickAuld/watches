@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="10:09:00" />
+  <Scene backgroundColor="#000000">
+    <Condition>
+      <Expressions>
+        <Expression name="h0">[HOUR_0_11] == 0</Expression>
+        <Expression name="h1">[HOUR_0_11] == 1</Expression>
+        <Expression name="h2">[HOUR_0_11] == 2</Expression>
+        <Expression name="h3">[HOUR_0_11] == 3</Expression>
+        <Expression name="h4">[HOUR_0_11] == 4</Expression>
+        <Expression name="h5">[HOUR_0_11] == 5</Expression>
+        <Expression name="h6">[HOUR_0_11] == 6</Expression>
+        <Expression name="h7">[HOUR_0_11] == 7</Expression>
+        <Expression name="h8">[HOUR_0_11] == 8</Expression>
+        <Expression name="h9">[HOUR_0_11] == 9</Expression>
+        <Expression name="h10">[HOUR_0_11] == 10</Expression>
+        <Expression name="h11">[HOUR_0_11] == 11</Expression>
+      </Expressions>
+      <Compare expression="h0">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_0" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_0" />
+        </PartImage>
+        <Group name="holdout_0" x="205" y="189" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_0" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h1">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_1" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_1" />
+        </PartImage>
+        <Group name="holdout_1" x="217" y="211" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_1" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h2">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_2" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_2" />
+        </PartImage>
+        <Group name="holdout_2" x="199" y="207" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_2" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h3">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_3" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_3" />
+        </PartImage>
+        <Group name="holdout_3" x="235" y="153" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_3" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h4">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_4" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_4" />
+        </PartImage>
+        <Group name="holdout_4" x="185" y="186" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h5">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_5" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_5" />
+        </PartImage>
+        <Group name="holdout_5" x="185" y="186" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_5" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h6">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_6" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_6" />
+        </PartImage>
+        <Group name="holdout_6" x="164" y="158" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_6" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h7">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_7" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_7" />
+        </PartImage>
+        <Group name="holdout_7" x="164" y="158" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_7" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h8">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_8" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_8" />
+        </PartImage>
+        <Group name="holdout_8" x="164" y="158" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_8" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h9">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_9" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_9" />
+        </PartImage>
+        <Group name="holdout_9" x="164" y="158" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_9" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h10">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_10" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_10" />
+        </PartImage>
+        <Group name="holdout_10" x="221" y="184" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_10" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h11">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="copper_11" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="ember_11" />
+        </PartImage>
+        <Group name="holdout_11" x="221" y="184" width="112" height="112" pivotX="0.5" pivotY="0.5">
+          <Variant mode="AMBIENT" target="alpha" value="108" />
+          <Transform target="scaleX" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <Transform target="scaleY" value="[MINUTE] == 0 ? 0 : 1 - [MINUTE] * 0.015" />
+          <PartImage x="0" y="0" width="112" height="112">
+            <Image resource="gold_11" />
+          </PartImage>
+        </Group>
+      </Compare>
+    </Condition>
+  </Scene>
+</WatchFace>

@@ -1,0 +1,26 @@
+id: anneal
+name: Anneal
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: metallurgy
+  background: "#31140D"
+  accent: "#FFDA92"
+
+description: >
+  At midnight and noon, copper fractures into a fine mosaic. Each hour
+  the larger crystals consume their neighbors. Look for the pale gold grain
+  at a junction. It shrinks with every minute and disappears on the hour.
