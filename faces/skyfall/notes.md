@@ -1,6 +1,6 @@
 # Skyfall
 
-The clock travels in the gap between the moving banks. FallingSand draws one translucent shower, then SandLettering brightens those exact grains inside the digit stencil. Keep both auric transforms identical. Draw both banks last so deposited sediment can never light up as a digit. The shower fades before the inversion. Ambient uses a separate steady clock.
+The clock travels in the gap between the moving banks. FallingSand draws one translucent shower, then SandLettering brightens those exact grains inside the digit stencil. Keep both auric transforms identical. Draw both banks last so deposited sediment can never light up as a digit. The shower fades before the inversion. Ambient traces the same crests and gold seams on black. The banks and warm digits travel together once per minute over a shorter range to leave both edges visible.
 
 The two beds share a texture rotated half a turn. They travel equal distances in 59 minutes and 54 seconds. Four independently repeating curtains thin out as the glass turns through 180 degrees over the final six seconds. Check the seam at 59:59.99 and 00:00. The deposits become the next reservoir.
 

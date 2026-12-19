@@ -73,6 +73,15 @@ scatter=rng.random(Y.shape)
 coverage=clip((density-scatter)*3+.8)*(.68+.32*filaments)
 coverage*=clip((np.minimum(X,319-X)-4)/48)**2
 glint=.16+.2*np.sin(u/16+phase)+.38*rng.normal(size=Y.shape)
-gold=clip(glint+.55*np.exp(-abs(edge)/12))
-rgb=ramp(gold,'ffffff fff9dc ffdb7c eaa241')
+glints=clip(glint+.55*np.exp(-abs(edge)/12))
+rgb=ramp(glints,'ffffff fff9dc ffdb7c eaa241')
 save('auric',np.tile(np.roll(rgb,160,axis=0),(3,1,1))[:600],np.tile(np.roll(coverage,160,axis=0),(3,1))[:600])
+
+# Trace the active bed's own crest and gold strata on black.
+rim=np.exp(-(depth/1.55)**2)+.21*np.exp(-abs(depth)/7)
+drift=(dust>.958)*np.exp(-abs(depth)/13)
+silk=np.exp(-((z-19)/1.3)**2)+.5*np.exp(-((z-78)/1.6)**2)
+blue=(rim+.7*drift)[...,None]*bytes_rgb('60bedd')+silk[...,None]*bytes_rgb('214673')
+amber=(gold+.55*(dust>.986)*np.exp(-abs(z-40)/23))[...,None]*bytes_rgb('ffbe64')
+seams=(blue+amber)*clip(.82+.16*grain)[...,None]*clip(y/10)[...,None]
+Image.fromarray(seams[:208].clip(0,255).astype('uint8')).save('assets/seams.webp',lossless=True)

@@ -140,15 +140,30 @@
         </Group>
       </Group>
     </Group>
-    <PartText x="45" y="161" width="360" height="128" alpha="0">
-      <Variant mode="AMBIENT" target="alpha" value="155" />
-      <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="84" weight="NORMAL" color="#FFFFF2">
-          <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
-            <Parameter expression="[MINUTE_Z]" />
-          </Template>
-        </Font>
-      </Text>
-    </PartText>
+    <Group name="AmbientStrata" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+      <Group name="UpperStrata" x="0" y="0" width="450" height="450" angle="180">
+        <PartImage x="0" y="290" width="450" height="208">
+          <Transform target="y" value="247 + 86 * [MINUTE] / 59.0" />
+          <Image resource="seams" />
+        </PartImage>
+      </Group>
+      <Group name="LowerStrata" x="0" y="0" width="450" height="450" angle="0">
+        <PartImage x="0" y="290" width="450" height="208">
+          <Transform target="y" value="333 - 86 * [MINUTE] / 59.0" />
+          <Image resource="seams" />
+        </PartImage>
+      </Group>
+      <PartText x="45" y="161" width="360" height="128">
+        <Transform target="y" value="194 - 86 * [MINUTE] / 59.0" />
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="84" weight="NORMAL" color="#C9BC9E">
+            <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
+              <Parameter expression="[MINUTE_Z]" />
+            </Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
   </Scene>
 </WatchFace>
