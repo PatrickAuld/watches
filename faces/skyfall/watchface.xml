@@ -65,8 +65,8 @@
       <Variant mode="AMBIENT" target="angle" value="0" />
       <Transform target="angle" value="[MINUTE] == 59 ? 90 * (1 - cos(3.14159265 * clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1))) : 0" />
       <Group name="FallingSand" x="65" y="0" width="320" height="450">
-        <Variant mode="AMBIENT" target="alpha" value="145" />
-        <Transform target="alpha" value="255 * (0.55 - 0.45 * cos(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951)) * ([MINUTE] == 59 ? clamp((54 - ([SECOND] + [MILLISECOND] * 0.001)) / 5, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Variant mode="AMBIENT" target="alpha" value="165" />
+        <Transform target="alpha" value="255 * (0.79 - 0.21 * cos(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951)) * ([MINUTE] == 59 ? clamp((54 - ([SECOND] + [MILLISECOND] * 0.001)) / 5, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <PartImage x="0" y="-120" width="320" height="690">
           <Variant mode="AMBIENT" target="y" value="-120" />
           <Transform target="y" value="-240 + (([SECOND] + [MILLISECOND] * 0.001) % 30) * 8" />
@@ -75,7 +75,7 @@
         <PartText x="0" y="152" width="320" height="128" blendMode="DST_OUT">
           <Transform target="y" value="308 - 312 * [MINUTE] / 59.0" />
           <Text align="CENTER">
-            <Font family="SYNC_TO_DEVICE" size="58" weight="BOLD" color="#FFFFFF">
+            <Font family="SYNC_TO_DEVICE" size="64" weight="BOLD" color="#FFFFFF">
               <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
                 <Parameter expression="[MINUTE_Z]" />
               </Template>

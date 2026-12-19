@@ -9,3 +9,5 @@ The six solar references come from Daymark and use Alameda, California. Color tr
 Run `python grains.py` here to rebake the textures. The XML owns motion, time and color blending.
 
 Pixel Watch footage at 12:31 showed a low baseline, tight clearance and a hard wipe through the numerals. Allow extra vertical room for the device font. The beds now begin 15 units farther apart on each side, with feathered leading edges. Keep the motion slow and avoid any separate reveal around the clock. Check 12:00, 12:31 and 12:59 on hardware when changing the layout.
+
+Readability tuning uses 64-unit bold cutouts in both modes. Keep the sky under the falling sand shaded and the ordinary pulse at or above 58% opacity. The inversion still clears the fall. Check the dim phase at 12:00:30 and 12:59:30 as well as dusk.

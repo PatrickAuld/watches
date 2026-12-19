@@ -40,7 +40,8 @@ for name,sky,sand in [
     ('night','020519 090e29 152147 20416b 317c94','05081a 101337 2d2963 37549c 44a1b2 cdebe7')]:
     bg=ramp(light,sky)+grain[...,None]*2
     bg=mix(bg,bytes_rgb('ffe5ab'),(dust>.996)*rng.random(x.shape)*.68)
-    save(name,bg)
+    shade=clip((175-abs(x-225))/75)
+    save(name,bg*(1-.37*shade[...,None]**2*(3-2*shade[...,None])))
     b=ramp(t,sand)
     b=mix(b,ramp(.78+.12*n,sand),np.exp(-abs(depth)/12))
     b=mix(b,bytes_rgb('fffbea'),.75*np.exp(-abs(depth)/3))
@@ -53,10 +54,10 @@ Y,X=np.mgrid[:240,:320]
 phase=2*np.pi*Y/240
 u=X+6*np.sin(phase+X/33)+2.5*np.cos(2*phase-X/25)+1.3*np.sin(4*phase+X/12)
 ribbons=.5+.23*np.sin(u/7)+.15*np.cos(u/3)+.12*np.cos(u/18+phase)
-spread=clip((np.minimum(u,319-u)-3)/66)*clip(np.minimum(X,319-X)/18)
+spread=clip((np.minimum(u,319-u)-3)/46)*clip(np.minimum(X,319-X)/18)
 scatter=rng.random(Y.shape)
 grit=clip((scatter-.67+.22*ribbons)*3.5)
-opacity=spread**1.6*(.12+.24*ribbons+.59*grit)
+opacity=spread**1.35*(.26+.21*ribbons+.52*grit)
 tone=clip(.27+.25*np.cos(u/17+phase)+.39*rng.normal(size=Y.shape))
 rgb=ramp(tone,'fbffff fff4d6 ffc663 f09939')
 near=np.zeros_like(opacity)
