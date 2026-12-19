@@ -46,7 +46,7 @@ for name,sky,sand in [
     b=mix(b,bytes_rgb('fffbea'),.75*np.exp(-abs(depth)/3))
     b=mix(b,bytes_rgb('ffca65'),gold+.91*(dust>.989))
     b=b*(1+grain[...,None]*.167)+grain[...,None]*7
-    save(name+'_bed',b[:365],a[:365])
+    save(name+'_bed',b[:365],clip(a[:365])*clip(y[:365]/13)**2*(3-2*clip(y[:365]/13)))
 
 for i,(w,h) in enumerate([(108,160),(68,120)]):
     Y,X=np.mgrid[:h,:w]
@@ -57,20 +57,20 @@ for i,(w,h) in enumerate([(108,160),(68,120)]):
         line=q+rng.normal()*9+4*np.cos(p*2+j)+2*np.sin(3*p+j)
         fog+=np.exp(-(line/rng.uniform(.6,5))**2)*(.05+.04*np.sin(p+j*4))
     grit=rng.random(q.shape)
-    v=fog*.85+np.exp(-(q/16)**2)*(grit>.90)*rng.random(q.shape)
+    v=(fog*.74+np.exp(-(q/16)**2)*(grit>.90)*rng.random(q.shape))*clip(np.minimum(X,w-1-X)/9)
     rgb=ramp(.85*(grit>.98)+.1*rng.random(q.shape),'fffefa ffc04a')
     save('veil'+str(i),np.tile(rgb,(450//h+2,1,1)),np.tile(v,(450//h+2,1)))
 
-# A seamless 12-second fall. The same grains run through and around the letters.
+# A seamless 30-second fall. The same grains run through and around the letters.
 Y,X=np.mgrid[:280,:320]
 phase=2*np.pi*Y/280
 u=X+5*np.sin(phase*2+X/35)+2*np.sin(phase*3-X/14)
-warp=10*np.sin(u/27)+6*np.sin(u/12)+3*np.sin(u/4)
-edge=91-np.abs(Y-140+warp)
-density=clip(.5+edge/62)
+warp=16*np.sin(u/27)+9*np.sin(u/12)+5*np.sin(u/4)
+edge=95-np.abs((Y+warp)%280-140)
+density=.48+.52*clip(.5+edge/100)
 filaments=.5+.23*np.cos(u/6)+.17*np.sin(u/2.3)+.1*np.sin(u/14)
 scatter=rng.random(Y.shape)
-coverage=clip((density-scatter)*6+.5)*(.55+.45*filaments)
+coverage=clip((density-scatter)*3+.8)*(.68+.32*filaments)
 coverage*=clip((np.minimum(X,319-X)-4)/48)**2
 glint=.16+.2*np.sin(u/16+phase)+.38*rng.normal(size=Y.shape)
 gold=clip(glint+.55*np.exp(-abs(edge)/12))

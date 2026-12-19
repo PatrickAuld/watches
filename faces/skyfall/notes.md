@@ -7,3 +7,5 @@ The two beds share a texture rotated half a turn. They travel equal distances in
 The six solar references come from Daymark and use Alameda, California. Color transitions run from −10° to −1° solar elevation and from 3° to 18°. No location permission is needed.
 
 Run `python grains.py` here to rebake the textures. The XML owns motion, time and color blending.
+
+Pixel Watch footage at 12:31 showed a low baseline, tight clearance and a hard wipe through the numerals. Allow extra vertical room for the device font. The beds now begin 15 units farther apart on each side, with feathered leading edges. Keep a 30-second grain cycle, a shared eased dissolve and slow 4–8 unit/s veils. Check 12:00, 12:31 and 12:59 on hardware when changing the layout.

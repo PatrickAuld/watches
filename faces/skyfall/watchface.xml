@@ -65,40 +65,40 @@
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <Transform target="angle" value="[MINUTE] == 59 ? 90 * (1 - cos(3.14159265 * clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1))) : 0" />
       <PartImage x="72" y="0" width="108" height="640">
-        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 10) * 16.0 - 160" />
-        <Transform target="alpha" value="225 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 0)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 20) * 8.0 - 160" />
+        <Transform target="alpha" value="225 * (0.86 + 0.14 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951 + 0)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <Image resource="veil0" />
       </PartImage>
       <PartImage x="255" y="0" width="68" height="600">
-        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 6) * 20.0 - 120" />
-        <Transform target="alpha" value="165 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 2)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 15) * 8.0 - 120" />
+        <Transform target="alpha" value="165 * (0.86 + 0.14 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951 + 2)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <Image resource="veil1" />
       </PartImage>
       <PartImage x="313" y="0" width="68" height="600">
-        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 12) * 10.0 - 120" />
-        <Transform target="alpha" value="85 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 4)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 30) * 4.0 - 120" />
+        <Transform target="alpha" value="85 * (0.86 + 0.14 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951 + 4)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <Image resource="veil1" />
       </PartImage>
       <PartImage x="155" y="0" width="68" height="600">
-        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 5) * 24.0 - 120" />
-        <Transform target="alpha" value="100 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 6)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 20) * 6.0 - 120" />
+        <Transform target="alpha" value="100 * (0.86 + 0.14 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951 + 6)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <Image resource="veil1" />
       </PartImage>
       <Group name="FallingSand" x="65" y="65" width="320" height="320">
-        <Transform target="y" value="231 - 332 * clamp(([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) / 3594, 0, 1)" />
-        <Transform target="alpha" value="255 * clamp((3594 - [MINUTE] * 60 - [SECOND] - [MILLISECOND] * 0.001) / 3, 0, 1)" />
-        <PartImage x="0" y="-280" width="320" height="600" renderMode="SOURCE" alpha="42">
-          <Transform target="y" value="-280 + (([SECOND] % 12) + [MILLISECOND] * 0.001) * (280.0 / 12)" />
+        <Transform target="y" value="221 - 312 * clamp(([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) / 3594, 0, 1)" />
+        <Transform target="alpha" value="255 * clamp((3594 - [MINUTE] * 60 - [SECOND] - [MILLISECOND] * 0.001) / 6, 0, 1) * (0.5 - 0.5 * cos(3.14159265 * clamp((1 - cos(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951)) / 0.50, 0, 1)))" />
+        <PartImage x="0" y="-280" width="320" height="600" renderMode="SOURCE" alpha="32">
+          <Transform target="y" value="-280 + (([SECOND] % 30) + [MILLISECOND] * 0.001) * (280.0 / 30)" />
           <Image resource="auric" />
         </PartImage>
         <Group name="SandLettering" x="0" y="0" width="320" height="320">
           <PartImage x="0" y="-280" width="320" height="600" renderMode="SOURCE">
-            <Transform target="y" value="-280 + (([SECOND] % 12) + [MILLISECOND] * 0.001) * (280.0 / 12)" />
+            <Transform target="y" value="-280 + (([SECOND] % 30) + [MILLISECOND] * 0.001) * (280.0 / 30)" />
             <Image resource="auric" />
           </PartImage>
-          <PartText x="0" y="96" width="320" height="128" renderMode="MASK">
+          <PartText x="0" y="87" width="320" height="128" renderMode="MASK">
             <Text align="CENTER">
-              <Font family="SYNC_TO_DEVICE" size="64" weight="BOLD" color="#FFFFF2">
+              <Font family="SYNC_TO_DEVICE" size="58" weight="BOLD" color="#FFFFF2">
                 <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
                   <Parameter expression="[MINUTE_Z]" />
                 </Template>
@@ -109,7 +109,7 @@
       </Group>
       <Group name="Suspended" x="0" y="0" width="450" height="450" angle="180">
         <Group name="UpperBed" x="0" y="0" width="450" height="450">
-          <Transform target="y" value="85 + 365 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
+          <Transform target="y" value="100 + 350 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
           <PartImage x="0" y="0" width="450" height="365">
             <Image resource="night_bed" />
           </PartImage>
@@ -125,7 +125,7 @@
       </Group>
       <Group name="Deposited" x="0" y="0" width="450" height="450" angle="0">
         <Group name="LowerBed" x="0" y="0" width="450" height="450">
-          <Transform target="y" value="450 - 365 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
+          <Transform target="y" value="450 - 350 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
           <PartImage x="0" y="0" width="450" height="365">
             <Image resource="night_bed" />
           </PartImage>
