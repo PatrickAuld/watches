@@ -84,6 +84,29 @@
         <Transform target="alpha" value="100 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 6)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <Image resource="veil1" />
       </PartImage>
+      <Group name="FallingSand" x="65" y="65" width="320" height="320">
+        <Transform target="y" value="231 - 332 * clamp(([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) / 3594, 0, 1)" />
+        <Transform target="alpha" value="255 * clamp((3594 - [MINUTE] * 60 - [SECOND] - [MILLISECOND] * 0.001) / 3, 0, 1)" />
+        <PartImage x="0" y="-280" width="320" height="600" renderMode="SOURCE" alpha="42">
+          <Transform target="y" value="-280 + (([SECOND] % 12) + [MILLISECOND] * 0.001) * (280.0 / 12)" />
+          <Image resource="auric" />
+        </PartImage>
+        <Group name="SandLettering" x="0" y="0" width="320" height="320">
+          <PartImage x="0" y="-280" width="320" height="600" renderMode="SOURCE">
+            <Transform target="y" value="-280 + (([SECOND] % 12) + [MILLISECOND] * 0.001) * (280.0 / 12)" />
+            <Image resource="auric" />
+          </PartImage>
+          <PartText x="0" y="96" width="320" height="128" renderMode="MASK">
+            <Text align="CENTER">
+              <Font family="SYNC_TO_DEVICE" size="64" weight="BOLD" color="#FFFFF2">
+                <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
+                  <Parameter expression="[MINUTE_Z]" />
+                </Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Group>
+      </Group>
       <Group name="Suspended" x="0" y="0" width="450" height="450" angle="180">
         <Group name="UpperBed" x="0" y="0" width="450" height="450">
           <Transform target="y" value="85 + 365 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
@@ -116,22 +139,6 @@
           </PartImage>
         </Group>
       </Group>
-    </Group>
-    <Group name="SandLettering" x="45" y="161" width="360" height="128">
-      <Variant mode="AMBIENT" target="alpha" value="0" />
-      <PartImage x="0" y="-336" width="360" height="336" renderMode="SOURCE">
-        <Transform target="y" value="-336 + (([SECOND] % 12) + [MILLISECOND] * 0.001) * (464.0 / 12)" />
-        <Image resource="auric" />
-      </PartImage>
-      <PartText x="0" y="0" width="360" height="128" renderMode="MASK">
-        <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="84" weight="BOLD" color="#FFFFF2">
-            <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
-              <Parameter expression="[MINUTE_Z]" />
-            </Template>
-          </Font>
-        </Text>
-      </PartText>
     </Group>
     <PartText x="45" y="161" width="360" height="128" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="155" />

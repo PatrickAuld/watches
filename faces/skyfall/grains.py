@@ -61,13 +61,18 @@ for i,(w,h) in enumerate([(108,160),(68,120)]):
     rgb=ramp(.85*(grit>.98)+.1*rng.random(q.shape),'fffefa ffc04a')
     save('veil'+str(i),np.tile(rgb,(450//h+2,1,1)),np.tile(v,(450//h+2,1)))
 
-# Loose grains lead and trail a dense sheet inside the digit stencil.
-Y,X=np.mgrid[:336,:360]
-warp=11*np.sin(X/30)+6*np.sin(X/11)+3*np.sin(X/4)
-edge=np.minimum(Y-31+warp,304-Y+np.roll(warp,83,axis=1))
+# A seamless 12-second fall. The same grains run through and around the letters.
+Y,X=np.mgrid[:280,:320]
+phase=2*np.pi*Y/280
+u=X+5*np.sin(phase*2+X/35)+2*np.sin(phase*3-X/14)
+warp=10*np.sin(u/27)+6*np.sin(u/12)+3*np.sin(u/4)
+edge=91-np.abs(Y-140+warp)
+density=clip(.5+edge/62)
+filaments=.5+.23*np.cos(u/6)+.17*np.sin(u/2.3)+.1*np.sin(u/14)
 scatter=rng.random(Y.shape)
-density=clip(.5+edge/55)
-coverage=clip((density-scatter)*7+.5)*clip(np.minimum(Y,335-Y)/6)
-glint=.23+.16*np.sin(X/15+Y/34)+.12*np.sin(X/5)+.32*rng.normal(size=Y.shape)
-gold=clip(glint+.65*np.exp(-abs(edge)/14))
-save('auric',ramp(gold,'ffffff fff9dc ffdb7c eaa241'),coverage)
+coverage=clip((density-scatter)*6+.5)*(.55+.45*filaments)
+coverage*=clip((np.minimum(X,319-X)-4)/48)**2
+glint=.16+.2*np.sin(u/16+phase)+.38*rng.normal(size=Y.shape)
+gold=clip(glint+.55*np.exp(-abs(edge)/12))
+rgb=ramp(gold,'ffffff fff9dc ffdb7c eaa241')
+save('auric',np.tile(np.roll(rgb,160,axis=0),(3,1,1))[:600],np.tile(np.roll(coverage,160,axis=0),(3,1))[:600])
