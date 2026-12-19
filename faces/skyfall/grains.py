@@ -61,18 +61,18 @@ for i,(w,h) in enumerate([(108,160),(68,120)]):
     rgb=ramp(.85*(grit>.98)+.1*rng.random(q.shape),'fffefa ffc04a')
     save('veil'+str(i),np.tile(rgb,(450//h+2,1,1)),np.tile(v,(450//h+2,1)))
 
-# A seamless 30-second fall. The same grains run through and around the letters.
+# A seamless 30-second fall. Cut the time out of this shower in the compositor.
 Y,X=np.mgrid[:280,:320]
 phase=2*np.pi*Y/280
 u=X+5*np.sin(phase*2+X/35)+2*np.sin(phase*3-X/14)
 warp=16*np.sin(u/27)+9*np.sin(u/12)+5*np.sin(u/4)
 edge=95-np.abs((Y+warp)%280-140)
-density=.48+.52*clip(.5+edge/100)
+density=.12+.88*clip(.5+edge/92)
 filaments=.5+.23*np.cos(u/6)+.17*np.sin(u/2.3)+.1*np.sin(u/14)
 scatter=rng.random(Y.shape)
-coverage=clip((density-scatter)*3+.8)*(.68+.32*filaments)
+coverage=clip((density-scatter)*3+.8)*(.52+.48*filaments)
 coverage*=clip((np.minimum(X,319-X)-4)/48)**2
-glint=.16+.2*np.sin(u/16+phase)+.38*rng.normal(size=Y.shape)
+glint=.31+.2*np.sin(u/16+phase)+.38*rng.normal(size=Y.shape)
 glints=clip(glint+.55*np.exp(-abs(edge)/12))
 rgb=ramp(glints,'ffffff fff9dc ffdb7c eaa241')
 save('auric',np.tile(np.roll(rgb,160,axis=0),(3,1,1))[:600],np.tile(np.roll(coverage,160,axis=0),(3,1))[:600])
@@ -84,4 +84,15 @@ silk=np.exp(-((z-19)/1.3)**2)+.5*np.exp(-((z-78)/1.6)**2)
 blue=(rim+.7*drift)[...,None]*bytes_rgb('60bedd')+silk[...,None]*bytes_rgb('214673')
 amber=(gold+.55*(dust>.986)*np.exp(-abs(z-40)/23))[...,None]*bytes_rgb('ffbe64')
 seams=(blue+amber)*clip(.82+.16*grain)[...,None]*clip(y/10)[...,None]
-Image.fromarray(seams[:208].clip(0,255).astype('uint8')).save('assets/seams.webp',lossless=True)
+luma=seams[:350].max(axis=2)
+ink=seams[:350]*255/np.maximum(luma[...,None],1)
+Image.fromarray(np.dstack([ink,luma]).clip(0,255).astype('uint8')).save('assets/seams.webp',lossless=True)
+
+# Feather the shower where its plumes diffuse into clear water.
+Y,X=np.mgrid[:320,:320]
+wave=6*np.sin(X/19)+4*np.cos(X/9)+2*np.sin(X/3)
+extent=43+wave+7*np.cos(X/30)
+dist=abs(Y-156)
+envelope=clip(.5+(extent-dist)/46)
+mist=clip(envelope+.52*(rng.random(X.shape)>.86)*np.exp(-abs(dist-extent)/16))
+save('mist',np.full((*X.shape,3),255),mist*clip((110-dist)/34))

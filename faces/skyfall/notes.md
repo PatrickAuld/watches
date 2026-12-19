@@ -1,8 +1,8 @@
 # Skyfall
 
-The clock travels in the gap between the moving banks. FallingSand draws one translucent shower, then SandLettering brightens those exact grains inside the digit stencil. Keep both auric transforms identical. Draw both banks last so deposited sediment can never light up as a digit. The shower fades before the inversion. Ambient traces the same crests and gold seams on black. The banks and warm digits travel together once per minute over a shorter range to leave both edges visible.
+Use negative space. DST_OUT removes grains inside the single time stencil. The feather mask keeps the cutout local to the shower. Without sand, no digit is painted. Ambient holds the same texture at its 15-second phase and dims it against black. Both modes use the same font, baseline and bed transforms. Keep ambient seams transparent outside the strokes.
 
-The two beds share a texture rotated half a turn. They travel equal distances in 59 minutes and 54 seconds. Four independently repeating curtains thin out as the glass turns through 180 degrees over the final six seconds. Check the seam at 59:59.99 and 00:00. The deposits become the next reservoir.
+Both beds travel 350 units in minute steps and share a texture rotated half a turn. Four slow curtains thin out before the six-second active inversion. Ambient holds the final minute still. Check the seam at 59:59.99 and 00:00.
 
 The six solar references come from Daymark and use Alameda, California. Color transitions run from −10° to −1° solar elevation and from 3° to 18°. No location permission is needed.
 
