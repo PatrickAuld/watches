@@ -41,7 +41,7 @@ for name,sky,sand in [
     bg=ramp(light,sky)+grain[...,None]*2
     bg=mix(bg,bytes_rgb('ffe5ab'),(dust>.996)*rng.random(x.shape)*.68)
     shade=clip((175-abs(x-225))/75)
-    save(name,bg*(1-.37*shade[...,None]**2*(3-2*shade[...,None])))
+    save(name,bg*(1-.48*shade[...,None]**2*(3-2*shade[...,None])))
     b=ramp(t,sand)
     b=mix(b,ramp(.78+.12*n,sand),np.exp(-abs(depth)/12))
     b=mix(b,bytes_rgb('fffbea'),.75*np.exp(-abs(depth)/3))
@@ -57,7 +57,7 @@ ribbons=.5+.23*np.sin(u/7)+.15*np.cos(u/3)+.12*np.cos(u/18+phase)
 spread=clip((np.minimum(u,319-u)-3)/46)*clip(np.minimum(X,319-X)/18)
 scatter=rng.random(Y.shape)
 grit=clip((scatter-.67+.22*ribbons)*3.5)
-opacity=spread**1.35*(.26+.21*ribbons+.52*grit)
+opacity=spread**1.35*(.097+.080*ribbons+.20*grit)
 tone=clip(.27+.25*np.cos(u/17+phase)+.39*rng.normal(size=Y.shape))
 rgb=ramp(tone,'fbffff fff4d6 ffc663 f09939')
 near=np.zeros_like(opacity)
@@ -81,3 +81,22 @@ seams=(blue+amber)*clip(.82+.16*grain)[...,None]*clip(y/10)[...,None]
 luma=np.maximum(seams[:350].max(axis=2),255*clip(.5+depth[:350]/14)*clip(y[:350]/10))
 ink=seams[:350]*255/np.maximum(luma[...,None],1)
 Image.fromarray(np.dstack([ink,luma]).clip(0,255).astype('uint8')).save('assets/seams.webp',lossless=True)
+
+# Each rivulet has a periodic spine, a fork that rejoins, and loose edge grains.
+Y,X=np.mgrid[:240,:112]
+p=2*np.pi*Y/240
+for i in range(5):
+    a,b,c,d=rng.uniform(0,2*np.pi,4)
+    spine=55+15*np.sin(p+a)+7*np.sin(2*p+b)+3*np.sin(4*p+c)
+    fork=(-1)**i*19*clip(np.cos(p+d)+.14)**2
+    width=2.6+1.5*np.cos(2*p+c)
+    flow=.16+.84*clip(.55+.58*np.sin(p+c)+.31*np.sin(3*p+d))
+    density=np.zeros_like(spine)
+    for line,weight in [(spine,1),(spine+fork,.62)]:
+        delta=X-line
+        density+=weight*(.67*np.exp(-(delta/width)**2)+.45*np.exp(-(delta/10)**2))
+    density*=flow*clip(np.minimum(X,111-X)/8)
+    grit=rng.random(X.shape)
+    alpha=clip(.34*density+(.48+.52*rng.random(X.shape))*(grit<.53*density))
+    hue=clip(.3+.26*np.sin(p+b)+.38*rng.normal(size=X.shape))
+    save('rill'+str(i),repeat(ramp(hue,'f4fcff fff9df ffcb64')),repeat(alpha))

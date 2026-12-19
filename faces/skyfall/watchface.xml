@@ -64,15 +64,60 @@
     <Group name="Glass" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="angle" value="0" />
       <Transform target="angle" value="[MINUTE] == 59 ? 90 * (1 - cos(3.14159265 * clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1))) : 0" />
-      <Group name="FallingSand" x="65" y="0" width="320" height="450">
-        <Variant mode="AMBIENT" target="alpha" value="165" />
-        <Transform target="alpha" value="255 * (0.79 - 0.21 * cos(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951)) * ([MINUTE] == 59 ? clamp((54 - ([SECOND] + [MILLISECOND] * 0.001)) / 5, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
-        <PartImage x="0" y="-120" width="320" height="690">
+      <Group name="FallingSand" x="0" y="0" width="450" height="450">
+        <Variant mode="AMBIENT" target="alpha" value="212" />
+        <Transform target="alpha" value="255 * (0.92 - 0.08 * cos(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951)) * ([MINUTE] == 59 ? clamp((54 - ([SECOND] + [MILLISECOND] * 0.001)) / 5, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <PartImage x="65" y="-120" width="320" height="690">
           <Variant mode="AMBIENT" target="y" value="-120" />
           <Transform target="y" value="-240 + (([SECOND] + [MILLISECOND] * 0.001) % 30) * 8" />
           <Image resource="auric" />
         </PartImage>
-        <PartText x="0" y="152" width="320" height="128" blendMode="DST_OUT">
+        <PartImage x="17" y="-120" width="112" height="690">
+          <Variant mode="AMBIENT" target="x" value="17" />
+          <Transform target="x" value="17 + 26 * sin((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 75) * 0.0837758041 + 0.00)" />
+          <Variant mode="AMBIENT" target="y" value="-37" />
+          <Transform target="y" value="-240 + ((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) + 0) % 36) * (240.0 / 36)" />
+          <Variant mode="AMBIENT" target="alpha" value="134" />
+          <Transform target="alpha" value="140 + 112 * cos((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 45) * 0.1396263402 + 0.00)" />
+          <Image resource="rill0" />
+        </PartImage>
+        <PartImage x="93" y="-120" width="112" height="690">
+          <Variant mode="AMBIENT" target="x" value="93" />
+          <Transform target="x" value="93 + 26 * sin((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 60) * 0.1047197551 + 2.10)" />
+          <Variant mode="AMBIENT" target="y" value="-76" />
+          <Transform target="y" value="-240 + ((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) + 7) % 30) * (240.0 / 30)" />
+          <Variant mode="AMBIENT" target="alpha" value="134" />
+          <Transform target="alpha" value="140 + 112 * cos((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 40) * 0.1570796327 + 2.40)" />
+          <Image resource="rill1" />
+        </PartImage>
+        <PartImage x="168" y="-120" width="112" height="690">
+          <Variant mode="AMBIENT" target="x" value="168" />
+          <Transform target="x" value="168 + 26 * sin((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 90) * 0.0698131701 + 4.20)" />
+          <Variant mode="AMBIENT" target="y" value="-115" />
+          <Transform target="y" value="-240 + ((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) + 14) % 45) * (240.0 / 45)" />
+          <Variant mode="AMBIENT" target="alpha" value="134" />
+          <Transform target="alpha" value="140 + 112 * cos((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 60) * 0.1047197551 + 4.80)" />
+          <Image resource="rill2" />
+        </PartImage>
+        <PartImage x="240" y="-120" width="112" height="690">
+          <Variant mode="AMBIENT" target="x" value="240" />
+          <Transform target="x" value="240 + 26 * sin((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 80) * 0.0785398163 + 6.30)" />
+          <Variant mode="AMBIENT" target="y" value="-154" />
+          <Transform target="y" value="-240 + ((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) + 21) % 40) * (240.0 / 40)" />
+          <Variant mode="AMBIENT" target="alpha" value="134" />
+          <Transform target="alpha" value="140 + 112 * cos((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 50) * 0.1256637061 + 7.20)" />
+          <Image resource="rill3" />
+        </PartImage>
+        <PartImage x="321" y="-120" width="112" height="690">
+          <Variant mode="AMBIENT" target="x" value="321" />
+          <Transform target="x" value="321 + 26 * sin((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 72) * 0.0872664626 + 8.40)" />
+          <Variant mode="AMBIENT" target="y" value="-193" />
+          <Transform target="y" value="-240 + ((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) + 28) % 48) * (240.0 / 48)" />
+          <Variant mode="AMBIENT" target="alpha" value="134" />
+          <Transform target="alpha" value="140 + 112 * cos((([MINUTE] * 60 + [SECOND] + [MILLISECOND] * 0.001) % 36) * 0.1745329252 + 9.60)" />
+          <Image resource="rill4" />
+        </PartImage>
+        <PartText x="65" y="152" width="320" height="128" blendMode="DST_OUT">
           <Transform target="y" value="308 - 312 * [MINUTE] / 59.0" />
           <Text align="CENTER">
             <Font family="SYNC_TO_DEVICE" size="64" weight="BOLD" color="#FFFFFF">
@@ -82,13 +127,13 @@
             </Font>
           </Text>
         </PartText>
-        <PartImage x="0" y="-120" width="320" height="690">
+        <PartImage x="65" y="-120" width="320" height="690">
           <Variant mode="AMBIENT" target="y" value="-120" />
           <Transform target="y" value="-240 + (([SECOND] + [MILLISECOND] * 0.001) % 30) * 8" />
           <Image resource="spark" />
         </PartImage>
-        <PartDraw x="0" y="0" width="320" height="450" renderMode="MASK">
-          <Rectangle x="0" y="0" width="320" height="450">
+        <PartDraw x="0" y="0" width="450" height="450" renderMode="MASK">
+          <Rectangle x="0" y="0" width="450" height="450">
             <Fill color="#FFFFFF" />
           </Rectangle>
         </PartDraw>
