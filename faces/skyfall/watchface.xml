@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="12:32:00" />
+  <Scene backgroundColor="#000000">
+    <Group name="solarGeometry" x="0" y="0" width="450" height="450">
+      <PartDraw name="utcMinute" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (floor([SECONDS_SINCE_EPOCH] / 60) - 1440 * (floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400))) * 0.0666666666667" />
+        <Reference name="utcMinute" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw name="meanLongitudeToday" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + ((280.459 + 0.98564736 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5)) % 360) * 0.5" />
+        <Reference name="meanLongitudeToday" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw name="eclipticLongitudeToday" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="20 + (rad((([REFERENCE.meanLongitudeToday] - 20) / 0.5) + 1.915 * sin(rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5)) % 360)) + 0.020 * sin(2 * rad((357.529 + 0.98560028 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5)) % 360)))) * 25" />
+        <Reference name="eclipticLongitudeToday" source="angle" defaultValue="20" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw name="declinationToday" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (asin(sin(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5))) * sin((([REFERENCE.eclipticLongitudeToday] - 20) / 25)))) * 180" />
+        <Reference name="declinationToday" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw name="solarNoon" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + ((1208.9664 - 4 * (((([REFERENCE.meanLongitudeToday] - 20) / 0.5) - deg(atan2(cos(rad(23.439 - 0.00000036 * ((floor(([SECONDS_SINCE_EPOCH] - 28800) / 86400)) + 0.83 - 10957.5))) * sin((([REFERENCE.eclipticLongitudeToday] - 20) / 25)), cos((([REFERENCE.eclipticLongitudeToday] - 20) / 25)))) + 540) % 360 - 180) + 0)) * 0.0666666666667" />
+        <Reference name="solarNoon" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw name="sunElevation" x="224" y="224" width="2" height="2">
+        <Transform target="angle" value="100 + (deg(asin(0.612427021 * sin((([REFERENCE.declinationToday] - 100) / 180)) + 0.790527131 * cos((([REFERENCE.declinationToday] - 100) / 180)) * cos(rad((round((([REFERENCE.utcMinute] - 100) / 0.0666666666667)) - (([REFERENCE.solarNoon] - 100) / 0.0666666666667)) / 4))))) * 1" />
+        <Reference name="sunElevation" source="angle" defaultValue="100" />
+        <Ellipse x="0.5" y="0.5" width="1" height="1">
+          <Fill color="#000000" />
+        </Ellipse>
+      </PartDraw>
+    </Group>
+    <Group name="Sky" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="night" />
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] - 90) / 9, 0, 1)" />
+        <Image resource="dusk" />
+      </PartImage>
+      <PartImage x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] - 103) / 15, 0, 1)" />
+        <Image resource="day" />
+      </PartImage>
+    </Group>
+    <PartText x="45" y="161" width="360" height="128">
+      <Transform target="y" value="161 + 65 * cos(3.14159265 * ([MINUTE] * 60 + [SECOND]) / 3600)" />
+      <Variant mode="AMBIENT" target="y" value="161" />
+      <Variant mode="AMBIENT" target="alpha" value="155" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="84" weight="NORMAL" color="#FFFFF2">
+          <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
+            <Parameter expression="[MINUTE_Z]" />
+          </Template>
+        </Font>
+      </Text>
+    </PartText>
+    <Group name="Glass" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="angle" value="[MINUTE] == 59 ? 90 * (1 - cos(3.14159265 * clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1))) : 0" />
+      <PartImage x="72" y="0" width="108" height="640">
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 10) * 16.0 - 160" />
+        <Transform target="alpha" value="225 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 0)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Image resource="veil0" />
+      </PartImage>
+      <PartImage x="255" y="0" width="68" height="600">
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 6) * 20.0 - 120" />
+        <Transform target="alpha" value="165 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 2)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Image resource="veil1" />
+      </PartImage>
+      <PartImage x="313" y="0" width="68" height="600">
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 12) * 10.0 - 120" />
+        <Transform target="alpha" value="85 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 4)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Image resource="veil1" />
+      </PartImage>
+      <PartImage x="155" y="0" width="68" height="600">
+        <Transform target="y" value="(([SECOND] + [MILLISECOND] * 0.001) % 5) * 24.0 - 120" />
+        <Transform target="alpha" value="100 * (0.77 + 0.23 * sin(([SECOND] + [MILLISECOND] * 0.001) * 0.62831853 + 6)) * ([MINUTE] == 59 ? 1 - clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
+        <Image resource="veil1" />
+      </PartImage>
+      <Group name="Suspended" x="0" y="0" width="450" height="450" angle="180">
+        <Group name="UpperBed" x="0" y="0" width="450" height="450">
+          <Transform target="y" value="85 + 365 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
+          <PartImage x="0" y="0" width="450" height="365">
+            <Image resource="night_bed" />
+          </PartImage>
+          <PartImage x="0" y="0" width="450" height="365">
+            <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] - 90) / 9, 0, 1)" />
+            <Image resource="dusk_bed" />
+          </PartImage>
+          <PartImage x="0" y="0" width="450" height="365">
+            <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] - 103) / 15, 0, 1)" />
+            <Image resource="day_bed" />
+          </PartImage>
+        </Group>
+      </Group>
+      <Group name="Deposited" x="0" y="0" width="450" height="450" angle="0">
+        <Group name="LowerBed" x="0" y="0" width="450" height="450">
+          <Transform target="y" value="450 - 365 * clamp(([MINUTE] * 60 + [SECOND]) / 3594, 0, 1)" />
+          <PartImage x="0" y="0" width="450" height="365">
+            <Image resource="night_bed" />
+          </PartImage>
+          <PartImage x="0" y="0" width="450" height="365">
+            <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] - 90) / 9, 0, 1)" />
+            <Image resource="dusk_bed" />
+          </PartImage>
+          <PartImage x="0" y="0" width="450" height="365">
+            <Transform target="alpha" value="255 * clamp(([REFERENCE.sunElevation] - 103) / 15, 0, 1)" />
+            <Image resource="day_bed" />
+          </PartImage>
+        </Group>
+      </Group>
+    </Group>
+  </Scene>
+</WatchFace>

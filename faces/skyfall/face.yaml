@@ -1,0 +1,26 @@
+id: skyfall
+name: Skyfall
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: sediment
+  background: "#041531"
+  accent: "#FFCA65"
+
+description: >
+  A pocket sky in a turning glass. Gold seams drift apart as the upper
+  bank empties, leaving the time suspended between two shores. The glass
+  turns once an hour. Its colors follow the sun over Alameda.
