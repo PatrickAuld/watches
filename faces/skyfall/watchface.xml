@@ -65,7 +65,7 @@
       <Variant mode="AMBIENT" target="angle" value="0" />
       <Transform target="angle" value="[MINUTE] == 59 ? 90 * (1 - cos(3.14159265 * clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1))) : 0" />
       <Group name="FallingSand" x="0" y="0" width="450" height="450">
-        <Variant mode="AMBIENT" target="alpha" value="212" />
+        <Variant mode="AMBIENT" target="alpha" value="0" />
         <Transform target="alpha" value="255 * (0.92 - 0.08 * cos(([SECOND] + [MILLISECOND] * 0.001) * 0.20943951)) * ([MINUTE] == 59 ? clamp((54 - ([SECOND] + [MILLISECOND] * 0.001)) / 5, 0, 1) : ([MINUTE] == 0 ? clamp(([SECOND] + [MILLISECOND] * 0.001) / 5, 0, 1) : 1))" />
         <PartImage x="65" y="-120" width="320" height="690">
           <Variant mode="AMBIENT" target="y" value="-120" />
@@ -138,6 +138,17 @@
           </Rectangle>
         </PartDraw>
       </Group>
+      <PartText x="65" y="152" width="320" height="128" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255" />
+        <Transform target="y" value="308 - 312 * [MINUTE] / 59.0" />
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="64" weight="BOLD" color="#FFF1CE">
+            <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
+              <Parameter expression="[MINUTE_Z]" />
+            </Template>
+          </Font>
+        </Text>
+      </PartText>
       <Group name="Suspended" x="0" y="0" width="450" height="450" angle="180">
         <Group name="UpperBed" x="0" y="0" width="450" height="450">
           <Transform target="y" value="100 + 350 * [MINUTE] / 59.0" />
