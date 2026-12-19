@@ -48,34 +48,27 @@ for name,sky,sand in [
     b=b*(1+grain[...,None]*.167)+grain[...,None]*7
     save(name+'_bed',b[:365],clip(a[:365])*clip(y[:365]/13)**2*(3-2*clip(y[:365]/13)))
 
-for i,(w,h) in enumerate([(108,160),(68,120)]):
-    Y,X=np.mgrid[:h,:w]
-    p=Y*2*np.pi/h
-    q=X-w*.5+6*np.sin(p+i)+3*np.sin(2*p)+1.3*np.cos(5*p)
-    fog=0
-    for j in range(16):
-        line=q+rng.normal()*9+4*np.cos(p*2+j)+2*np.sin(3*p+j)
-        fog+=np.exp(-(line/rng.uniform(.6,5))**2)*(.05+.04*np.sin(p+j*4))
-    grit=rng.random(q.shape)
-    v=(fog*.74+np.exp(-(q/16)**2)*(grit>.90)*rng.random(q.shape))*clip(np.minimum(X,w-1-X)/9)
-    rgb=ramp(.85*(grit>.98)+.1*rng.random(q.shape),'fffefa ffc04a')
-    save('veil'+str(i),np.tile(rgb,(450//h+2,1,1)),np.tile(v,(450//h+2,1)))
-
-# A seamless 30-second fall. Cut the time out of this shower in the compositor.
-Y,X=np.mgrid[:280,:320]
-phase=2*np.pi*Y/280
-u=X+5*np.sin(phase*2+X/35)+2*np.sin(phase*3-X/14)
-warp=16*np.sin(u/27)+9*np.sin(u/12)+5*np.sin(u/4)
-edge=95-np.abs((Y+warp)%280-140)
-density=.12+.88*clip(.5+edge/92)
-filaments=.5+.23*np.cos(u/6)+.17*np.sin(u/2.3)+.1*np.sin(u/14)
+# One continuous fall. Split a few larger grains out before compositing the stencil.
+Y,X=np.mgrid[:240,:320]
+phase=2*np.pi*Y/240
+u=X+6*np.sin(phase+X/33)+2.5*np.cos(2*phase-X/25)+1.3*np.sin(4*phase+X/12)
+ribbons=.5+.23*np.sin(u/7)+.15*np.cos(u/3)+.12*np.cos(u/18+phase)
+spread=clip((np.minimum(u,319-u)-3)/66)*clip(np.minimum(X,319-X)/18)
 scatter=rng.random(Y.shape)
-coverage=clip((density-scatter)*3+.8)*(.52+.48*filaments)
-coverage*=clip((np.minimum(X,319-X)-4)/48)**2
-glint=.31+.2*np.sin(u/16+phase)+.38*rng.normal(size=Y.shape)
-glints=clip(glint+.55*np.exp(-abs(edge)/12))
-rgb=ramp(glints,'ffffff fff9dc ffdb7c eaa241')
-save('auric',np.tile(np.roll(rgb,160,axis=0),(3,1,1))[:600],np.tile(np.roll(coverage,160,axis=0),(3,1))[:600])
+grit=clip((scatter-.67+.22*ribbons)*3.5)
+opacity=spread**1.6*(.12+.24*ribbons+.59*grit)
+tone=clip(.27+.25*np.cos(u/17+phase)+.39*rng.normal(size=Y.shape))
+rgb=ramp(tone,'fbffff fff4d6 ffc663 f09939')
+near=np.zeros_like(opacity)
+for cx,cy in zip(rng.integers(40,280,84),rng.integers(240,size=84)):
+    dy=(Y-cy+120)%240-120
+    d=(X-cx)**2+dy**2
+    near=np.maximum(near,np.exp(-d/rng.uniform(1.0,2.2)))
+near*=spread
+def repeat(a):
+    return np.concatenate([a,a,a])[:690]
+save('auric',repeat(rgb),repeat(opacity*(1-near)))
+save('spark',repeat(ramp(clip(.55+.42*np.sin(X/9)),'fffef3 ffce77')),repeat(near))
 
 # Trace the active bed's own crest and gold strata on black.
 rim=np.exp(-(depth/1.55)**2)+.21*np.exp(-abs(depth)/7)
@@ -84,15 +77,6 @@ silk=np.exp(-((z-19)/1.3)**2)+.5*np.exp(-((z-78)/1.6)**2)
 blue=(rim+.7*drift)[...,None]*bytes_rgb('60bedd')+silk[...,None]*bytes_rgb('214673')
 amber=(gold+.55*(dust>.986)*np.exp(-abs(z-40)/23))[...,None]*bytes_rgb('ffbe64')
 seams=(blue+amber)*clip(.82+.16*grain)[...,None]*clip(y/10)[...,None]
-luma=seams[:350].max(axis=2)
+luma=np.maximum(seams[:350].max(axis=2),255*clip(.5+depth[:350]/14)*clip(y[:350]/10))
 ink=seams[:350]*255/np.maximum(luma[...,None],1)
 Image.fromarray(np.dstack([ink,luma]).clip(0,255).astype('uint8')).save('assets/seams.webp',lossless=True)
-
-# Feather the shower where its plumes diffuse into clear water.
-Y,X=np.mgrid[:320,:320]
-wave=6*np.sin(X/19)+4*np.cos(X/9)+2*np.sin(X/3)
-extent=43+wave+7*np.cos(X/30)
-dist=abs(Y-156)
-envelope=clip(.5+(extent-dist)/46)
-mist=clip(envelope+.52*(rng.random(X.shape)>.86)*np.exp(-abs(dist-extent)/16))
-save('mist',np.full((*X.shape,3),255),mist*clip((110-dist)/34))
