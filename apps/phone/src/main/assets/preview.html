@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { margin:0; background:#121618; color:#f4f5ef; font:14px system-ui;
+    height:100vh; display:grid; place-content:center; justify-items:center;
+    user-select:none; overflow:hidden; -webkit-user-select:none }
+  [hidden] { display:none!important }
+  canvas { width:min(244px,72vw); height:auto; border-radius:50%;
+    background:black; box-shadow:0 0 0 3px #303639,0 6px 18px #0008 }
+  section { width:min(94vw,420px); text-align:center }
+  header { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:7px }
+  time { font:500 17px monospace }
+  button { font:600 14px system-ui; color:#a8efd9; background:transparent; border:0;
+    padding:0 13px; min-height:48px; border-radius:24px }
+  button:enabled { background:#23423b }
+  #wheel { height:56px; touch-action:pan-y; cursor:ew-resize; position:relative;
+    background:linear-gradient(90deg,#121618,transparent 30% 70%,#121618),
+      repeating-linear-gradient(90deg,#bccacb 0 2px,transparent 2px 60px) center / 100% 30px no-repeat,
+      repeating-linear-gradient(90deg,#798487 0 1px,transparent 1px 10px) center / 100% 16px no-repeat }
+  #wheel::after { content:''; position:absolute; inset:6px calc(50% - 1.5px); background:#a8efd9; border-radius:2px }
+  small { color:#bccacb; font-size:13px }
+</style>
+<div id="status" role="status">Loading preview…</div>
+<canvas width="450" height="450" hidden aria-label="Latest face preview"></canvas>
+<section hidden>
+  <header><time></time><button id="live" disabled>● Live</button></header>
+  <div id="wheel" role="slider" tabindex="0" aria-label="Preview time"
+       aria-valuemin="0" aria-valuemax="86399" aria-valuenow="0"></div>
+  <small>Drag for seconds · Swipe faster for hours</small>
+</section>
+<script type="module">
+const canvas = document.querySelector('canvas');
+const status = document.querySelector('#status');
+const wheel = document.querySelector('#wheel');
+const clock = document.querySelector('time');
+const live = document.querySelector('#live');
+let selected = null;
+let position = 0;
+let drag;
+
+function select(ms) {
+  selected = ms;
+  live.disabled = ms === null;
+  live.textContent = live.disabled ? '● Live' : 'Go live';
+  if (live.disabled) position = 0;
+  wheel.style.backgroundPositionX = '0, ' + position + 'px, ' + position + 'px';
+}
+
+live.onclick = () => select(null);
+wheel.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  wheel.setPointerCapture(e.pointerId);
+  drag = { id:e.pointerId, x:e.clientX, t:e.timeStamp, speed:0 };
+};
+wheel.onlostpointercapture = () => { drag = null; };
+wheel.onpointermove = e => {
+  if (drag?.id !== e.pointerId) return;
+  const dx = e.clientX - drag.x;
+  const dt = Math.max(1, e.timeStamp - drag.t);
+  // Smooth event jitter, but drop momentum on reversal or after a pause.
+  const speed = dx / dt;
+  if (dt > 100 || speed * drag.speed < 0) drag.speed = 0;
+  drag.speed += (speed - drag.speed) * (1 - Math.exp(-dt / 35));
+  drag.x = e.clientX;
+  drag.t = e.timeStamp;
+  if (!dx) return;
+  const gain = Math.min(1, Math.max(0, (Math.abs(drag.speed) - .14) / 1.35));
+  const msPerPixel = 100 + 108000 * gain ** 3;
+  position = (position + dx) % 60;
+  select((selected ?? Date.now()) + dx * msPerPixel);
+};
+wheel.onkeydown = e => {
+  const step = { ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  select((selected ?? Date.now()) + step * (e.shiftKey ? 60000 : 1000));
+};
+
+function fail() {
+  status.hidden = false;
+  status.textContent = 'Preview unavailable';
+  canvas.hidden = document.querySelector('section').hidden = true;
+}
+async function start() {
+  const [{ loadCatalog, loadFace, prepare }, { renderWatchFaceFrame }] = await Promise.all([
+    import('./render.js'), import('./render-frame.js')
+  ]);
+  const entry = (await loadCatalog('./')).find(f => f.slug === decodeURIComponent("__FACE__"));
+  if (!entry?.xml) return fail();
+  const input = await prepare(await loadFace('./', entry));
+  const started = performance.now();
+  let last;
+  async function paint() {
+    const time = new Date(selected ?? Date.now());
+    const second = Math.floor(time.getTime() / 1000);
+    if (second !== last) {
+      clock.textContent = time.toLocaleDateString(undefined, { month:'short', day:'numeric' }) +
+        ' · ' + time.toTimeString().slice(0, 8);
+      wheel.setAttribute('aria-valuenow', time.getHours()*3600 + time.getMinutes()*60 + time.getSeconds());
+      wheel.setAttribute('aria-valuetext', clock.textContent);
+    }
+    if (input.updatesWithinSecond || second !== last) {
+      await renderWatchFaceFrame(canvas, { ...input, width:450, height:450 }, performance.now() - started, time);
+      if (last === undefined) {
+        status.hidden = true;
+        canvas.hidden = document.querySelector('section').hidden = false;
+      }
+      last = second;
+    }
+    requestAnimationFrame(() => paint().catch(fail));
+  }
+  await paint();
+}
+start().catch(fail);
+</script>
