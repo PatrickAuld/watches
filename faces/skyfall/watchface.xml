@@ -61,18 +61,6 @@
         <Image resource="day" />
       </PartImage>
     </Group>
-    <PartText x="45" y="161" width="360" height="128">
-      <Transform target="y" value="161 + 65 * cos(3.14159265 * ([MINUTE] * 60 + [SECOND]) / 3600)" />
-      <Variant mode="AMBIENT" target="y" value="161" />
-      <Variant mode="AMBIENT" target="alpha" value="155" />
-      <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="84" weight="NORMAL" color="#FFFFF2">
-          <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
-            <Parameter expression="[MINUTE_Z]" />
-          </Template>
-        </Font>
-      </Text>
-    </PartText>
     <Group name="Glass" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <Transform target="angle" value="[MINUTE] == 59 ? 90 * (1 - cos(3.14159265 * clamp((([SECOND] + [MILLISECOND] * 0.001) - 54) / 6, 0, 1))) : 0" />
@@ -129,5 +117,31 @@
         </Group>
       </Group>
     </Group>
+    <Group name="SandLettering" x="45" y="161" width="360" height="128">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartImage x="0" y="-336" width="360" height="336" renderMode="SOURCE">
+        <Transform target="y" value="-336 + (([SECOND] % 12) + [MILLISECOND] * 0.001) * (464.0 / 12)" />
+        <Image resource="auric" />
+      </PartImage>
+      <PartText x="0" y="0" width="360" height="128" renderMode="MASK">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="84" weight="BOLD" color="#FFFFF2">
+            <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
+              <Parameter expression="[MINUTE_Z]" />
+            </Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <PartText x="45" y="161" width="360" height="128" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="155" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="84" weight="NORMAL" color="#FFFFF2">
+          <Template>%s:%s<Parameter expression="[HOUR_1_12]" />
+            <Parameter expression="[MINUTE_Z]" />
+          </Template>
+        </Font>
+      </Text>
+    </PartText>
   </Scene>
 </WatchFace>
