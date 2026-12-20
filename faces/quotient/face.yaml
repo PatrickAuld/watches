@@ -16,10 +16,11 @@ features:
   complications: []
 
 style:
-  family: orbit
-  background: "#030711"
-  accent: "#FFBC78"
+  family: horizon
+  background: "#0A1722"
+  accent: "#F4CE91"
 
 description: >
-  Each day you have lived adds one point of light. Today burns above
-  the percentage it makes up of your life. The horizon falls to midnight.
+  One day as a percentage of your life so far. A single point of gold
+  follows the horizon from the top of the dial at midnight to the bottom
+  as the day runs out.
