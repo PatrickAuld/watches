@@ -27,26 +27,26 @@ n=noise(6,6)*.55+noise(14,15)*.28+noise(33,35)*.14+noise(77,70)*.07
 r=np.hypot(x-225,y-225)/225
 dust=rng.random(x.shape)
 light=.28+.53*(1-y/450)+.09*n-.28*r**3+.12*np.sin(x/90)
-crest=72-43*np.exp(-((x-128)/69)**2)-24*np.exp(-((x-290)/36)**2)+9*np.sin(x/31)+5*np.sin(x/16)+2*np.sin(x/8)
-depth=y-crest-6*n
-z=depth+np.minimum(np.maximum(depth,0)*.37,32)*(np.sin(x/68+y/55)+.21*np.sin(x/14-y/23)) + n*9
-t=.39+.24*np.cos(z/14)+.11*np.cos(z/5)+.06*np.sin(z/1.9)+.16*n-.00055*y
-gold=np.exp(-((z-40)/1.35)**2)+np.exp(-((z-116)/2.4)**2)+.8*np.exp(-((z-123)/.8)**2)+np.exp(-((z-207)/1.7)**2)
+crest=60-29*np.exp(-((x-128)/82)**2)+14*np.sin(x/79+2.3)+9*np.sin(x/47+2)
+depth=y-crest-1.6*n
+z=depth+7*np.sin(x/77+depth/46)+.7*n
+t=.12+.56*np.exp(-np.maximum(depth,0)/85)+.055*np.sin(z/25)+.035*n
+gold=np.exp(-((z-28)/1.05)**2)
 grain=rng.normal(size=x.shape)
-a=clip(.6+depth/4)+.48*np.exp(-abs(depth)/12)+1.4*(dust>.89)*np.exp(-abs(depth)/19)
+a=clip(.6+depth/4)+.48*np.exp(-abs(depth)/12)+.88*(dust>.94)*np.exp(-abs(depth)/19)
 for name,sky,sand in [
-    ('day','010f2a 002453 034c88 128ecc 80e7ff','020d35 07266a 0c53ae 1999df 72ddff ffffff'),
-    ('dusk','160f32 341939 873749 e47951 ffd591','200e32 582043 a63648 ea6146 ffaa68 fff4d5'),
-    ('night','020519 090e29 152147 20416b 317c94','05081a 101337 2d2963 37549c 44a1b2 cdebe7')]:
+    ('day','010f2a 002453 034c88 128ecc 80e7ff','020d35 07266a 0c53ae 277bb1 89cce5 ffffff'),
+    ('dusk','160f32 341939 873749 e47951 ffd591','200e32 582043 90405b d77559 ffaa68 fff4d5'),
+    ('night','020519 090e29 152147 20416b 317c94','05081a 101337 2d2963 2d4570 739eb1 cdebe7')]:
     bg=ramp(light,sky)+grain[...,None]*2
-    bg=mix(bg,bytes_rgb('ffe5ab'),(dust>.996)*rng.random(x.shape)*.68)
+    bg=mix(bg,bytes_rgb('ffe5ab'),(dust>.9998)*rng.random(x.shape)*.68)
     shade=clip((175-abs(x-225))/75)
-    save(name,bg*(1-.60*shade[...,None]**2*(3-2*shade[...,None])))
+    save(name,bg*(1-.70*shade[...,None]**2*(3-2*shade[...,None])))
     b=ramp(t,sand)
     b=mix(b,ramp(.78+.12*n,sand),np.exp(-abs(depth)/12))
-    b=mix(b,bytes_rgb('fffbea'),.75*np.exp(-abs(depth)/3))
-    b=mix(b,bytes_rgb('ffca65'),gold+.91*(dust>.989))
-    b=b*(1+grain[...,None]*.167)+grain[...,None]*7
+    b=mix(b,bytes_rgb('fffbea'),.36*np.exp(-abs(depth)/2))
+    b=mix(b,bytes_rgb('ffca65'),gold+.45*(dust>.999))
+    b=b*(1+grain[...,None]*.046)+grain[...,None]*2
     save(name+'_bed',b[:365],clip(a[:365])*clip(y[:365]/13)**2*(3-2*clip(y[:365]/13)))
 
 # One continuous fall. Split a few larger grains out before compositing the stencil.
@@ -57,15 +57,15 @@ ribbons=.5+.23*np.sin(u/7)+.15*np.cos(u/3)+.12*np.cos(u/18+phase)
 spread=clip((np.minimum(u,319-u)-3)/46)*clip(np.minimum(X,319-X)/18)
 scatter=rng.random(Y.shape)
 grit=clip((scatter-.67+.22*ribbons)*3.5)
-opacity=spread**1.35*(.145+.085*ribbons+.215*grit)
-tone=clip(.27+.25*np.cos(u/17+phase)+.39*rng.normal(size=Y.shape))
-rgb=ramp(tone,'fbffff fff4d6 ffc663 f09939')
+opacity=spread**1.35*(.212+.060*ribbons+.105*grit)
+tone=clip(.27+.25*np.cos(u/17+phase)+.19*rng.normal(size=Y.shape))
+rgb=ramp(tone,'fbffff fff4d6 e5cb99 c99b55')
 near=np.zeros_like(opacity)
 for cx,cy in zip(rng.integers(40,280,84),rng.integers(240,size=84)):
     dy=(Y-cy+120)%240-120
     d=(X-cx)**2+dy**2
     near=np.maximum(near,np.exp(-d/rng.uniform(1.0,2.2)))
-near*=spread
+near*=spread*.5
 def repeat(a):
     return np.concatenate([a,a,a])[:690]
 save('auric',repeat(rgb),repeat(opacity*(1-near)))
@@ -74,10 +74,10 @@ save('spark',repeat(ramp(clip(.55+.42*np.sin(X/9)),'fffef3 ffce77')),repeat(near
 # Trace the active bed's own crest and gold strata on black.
 rim=np.exp(-(depth/1.55)**2)+.21*np.exp(-abs(depth)/7)
 drift=(dust>.958)*np.exp(-abs(depth)/13)
-silk=np.exp(-((z-19)/1.3)**2)+.5*np.exp(-((z-78)/1.6)**2)
-blue=(rim+.7*drift)[...,None]*bytes_rgb('60bedd')+silk[...,None]*bytes_rgb('214673')
-amber=(gold+.55*(dust>.986)*np.exp(-abs(z-40)/23))[...,None]*bytes_rgb('ffbe64')
-seams=(blue+amber)*clip(.82+.16*grain)[...,None]*clip(y/10)[...,None]
+silk=np.exp(-abs(depth)/7)
+blue=(.48*rim+.2*drift)[...,None]*bytes_rgb('60bedd')+silk[...,None]*bytes_rgb('214673')
+amber=(gold+.24*(dust>.997)*np.exp(-abs(z-40)/23))[...,None]*bytes_rgb('ffbe64')
+seams=(blue+amber)*clip(.82+.08*grain)[...,None]*clip(y/10)[...,None]
 luma=np.maximum(seams[:350].max(axis=2),255*clip(.5+depth[:350]/14)*clip(y[:350]/10))
 ink=seams[:350]*255/np.maximum(luma[...,None],1)
 Image.fromarray(np.dstack([ink,luma]).clip(0,255).astype('uint8')).save('assets/seams.webp',lossless=True)

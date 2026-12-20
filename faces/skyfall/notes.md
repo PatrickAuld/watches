@@ -1,6 +1,6 @@
 # Skyfall
 
-Five trickles meander, divide and rejoin. Each follows a separate 30–48 second descent cycle with slower lateral drift and independent pulses. Keep the central dust light. All streams pass behind the single DST_OUT time stencil. Only sparse sparks cross in front. Ambient hides the fall and paints solid ivory digits on black. Keep the font, position, minute transform and template identical to the awake stencil.
+Two trickles carry the motion. Three quieter paths add occasional grains. Keep one thin gold seam on each broad ridge and leave space around the clock. Each follows a separate 30–48 second descent cycle with slower lateral drift and independent pulses. Keep the central dust light. All streams pass behind the single DST_OUT time stencil. Only sparse sparks cross in front. Ambient hides the fall and paints solid ivory digits on black. Keep the font, position, minute transform and template identical to the awake stencil.
 
 Both beds travel 350 units in minute steps and share a texture rotated half a turn. Ambient retains the gold and blue seams. The flow fades before the six-second active inversion. Ambient holds the final minute still.
 
