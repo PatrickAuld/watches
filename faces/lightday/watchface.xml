@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="17:15:00" />
+  <Scene backgroundColor="#000000">
+    <!-- Active obsidian astronomical plate, glowing wavefronts & engraved labels -->
+    <Group name="active_scene" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="plate" />
+      </PartImage>
+
+      <!-- Live Voyager 1 orbit (drifting outward with [SECONDS_SINCE_EPOCH]) -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow((clamp(86400 + ([SECONDS_SINCE_EPOCH] - 1794700800) * 0.00005629, 60000, 100000)) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow((clamp(86400 + ([SECONDS_SINCE_EPOCH] - 1794700800) * 0.00005629, 60000, 100000)) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow((clamp(86400 + ([SECONDS_SINCE_EPOCH] - 1794700800) * 0.00005629, 60000, 100000)) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow((clamp(86400 + ([SECONDS_SINCE_EPOCH] - 1794700800) * 0.00005629, 60000, 100000)) / 86400, 0.32)))" />
+          <Stroke color="#80D6B06C" thickness="1.1" />
+        </Ellipse>
+      </PartDraw>
+
+      <!-- Subtle resonant shimmer when light crosses a landmark orbit -->
+      <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+        <Transform target="alpha" value="round(clamp((pow(clamp(1 - abs((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) - 48.592) / 6.0, 0, 1), 2) * 185 + pow(clamp(1 - abs((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) - 48.592) / 5.0, 0, 1), 2) * 145), 0, 205))" />
+        <Ellipse x="176.408" y="176.408" width="97.185" height="97.185">
+          <Stroke color="#FFE8B8" thickness="2.0" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+        <Transform target="alpha" value="round(clamp((pow(clamp(1 - abs((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) - 72.629) / 6.0, 0, 1), 2) * 185 + pow(clamp(1 - abs((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) - 72.629) / 5.0, 0, 1), 2) * 145), 0, 205))" />
+        <Ellipse x="152.371" y="152.371" width="145.258" height="145.258">
+          <Stroke color="#FFE8B8" thickness="2.0" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+        <Transform target="alpha" value="round(clamp(pow(clamp(1 - abs((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) - 126.173) / 6.0, 0, 1), 2) * 185, 0, 195))" />
+        <Ellipse x="98.827" y="98.827" width="252.346" height="252.346">
+          <Stroke color="#FFE4A6" thickness="2.0" />
+        </Ellipse>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+        <Transform target="alpha" value="round(clamp(pow(clamp(1 - abs((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) - 174.073) / 6.0, 0, 1), 2) * 185, 0, 195))" />
+        <Ellipse x="50.927" y="50.927" width="348.146" height="348.146">
+          <Stroke color="#FFE4A6" thickness="2.0" />
+        </Ellipse>
+      </PartDraw>
+
+      <!-- Day wavefront: warm burnished gold, midnight to 1 light-day -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="round(255 * clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60) / 20, 0.25, 1))" />
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-7), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-7), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-7), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-7), 2, 212))" />
+          <Stroke color="#09D88A28" thickness="18" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-5), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-5), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-5), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-5), 2, 212))" />
+          <Stroke color="#0FE09230" thickness="14" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-3.2), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-3.2), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-3.2), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-3.2), 2, 212))" />
+          <Stroke color="#16E89C38" thickness="10.5" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-1.6), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-1.6), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-1.6), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-1.6), 2, 212))" />
+          <Stroke color="#24F0AA46" thickness="7.2" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-0.4), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-0.4), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-0.4), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) + (-0.4), 2, 212))" />
+          <Stroke color="#40F6BE5C" thickness="4.6" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Stroke color="#78FAD07A" thickness="2.8" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Stroke color="#ECFFDF9A" thickness="1.6" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Stroke color="#FFFFF8E6" thickness="0.75" />
+        </Ellipse>
+      </PartDraw>
+
+      <!-- Hour wavefront: starlight silver, :00 to 1 light-hour -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Transform target="alpha" value="round(255 * clamp(([MINUTE_SECOND] * 60) / 8, 0.20, 1) * clamp((3600 - ([MINUTE_SECOND] * 60)) / 2.5, 0.25, 1))" />
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-4.8), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-4.8), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-4.8), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-4.8), 2, 212))" />
+          <Stroke color="#0A9CC0EA" thickness="14" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-3), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-3), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-3), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-3), 2, 212))" />
+          <Stroke color="#13ACCFF4" thickness="10" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-1.4), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-1.4), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-1.4), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-1.4), 2, 212))" />
+          <Stroke color="#22C0DEFA" thickness="6.5" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-0.2), 2, 212))" />
+          <Transform target="y" value="225 - (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-0.2), 2, 212))" />
+          <Transform target="width" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-0.2), 2, 212))" />
+          <Transform target="height" value="2 * (clamp((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) + (-0.2), 2, 212))" />
+          <Stroke color="#4AD6EAFF" thickness="3.6" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Stroke color="#D8EEF7FF" thickness="1.7" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Stroke color="#FFFFFFFF" thickness="0.75" />
+        </Ellipse>
+      </PartDraw>
+
+      <!-- Engraved meridian labels above wavefronts so light parts cleanly around them -->
+      <PartImage x="145" y="15" width="160" height="210">
+        <Image resource="labels" />
+      </PartImage>
+      <PartImage x="178" y="23" width="94" height="16">
+        <Transform target="y" value="225 - (14 + 180 * pow((clamp(86400 + ([SECONDS_SINCE_EPOCH] - 1794700800) * 0.00005629, 60000, 100000)) / 86400, 0.32)) - 8" />
+        <Image resource="voyager_label" />
+      </PartImage>
+
+      <!-- Earth at the center -->
+      <PartImage x="207" y="207" width="36" height="36">
+        <Image resource="earth" />
+      </PartImage>
+    </Group>
+
+    <!-- Ambient pure-black minimal frame & hairline wavefronts -->
+    <Group name="ambient_scene" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+
+      <PartImage x="0" y="0" width="450" height="450">
+        <Image resource="ambient_frame" />
+      </PartImage>
+
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)))" />
+          <Stroke color="#BCE4B86C" thickness="1.4" />
+        </Ellipse>
+        <Ellipse x="125" y="125" width="200" height="200">
+          <Transform target="x" value="225 - ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="y" value="225 - ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="width" value="2 * ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Transform target="height" value="2 * ((14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)))" />
+          <Stroke color="#A8C6D8EC" thickness="1.2" />
+        </Ellipse>
+      </PartDraw>
+    </Group>
+
+    <!-- Hour azimuth diamond riding the gold day wavefront (12-hour analog angle) -->
+    <Group name="day_diamond_dim" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="185" />
+      <Group name="day_diamond_rot" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+        <Transform target="angle" value="(([HOUR_0_23] % 12) * 30 + [MINUTE_SECOND] * 0.5)" />
+        <PartImage x="207" y="207" width="36" height="36">
+          <Transform target="y" value="225 - (14 + 180 * pow(clamp(([HOUR_0_23] * 3600 + [MINUTE_SECOND] * 60), 1, 86400) / 86400, 0.32)) - 18" />
+          <Image resource="day_diamond" />
+        </PartImage>
+      </Group>
+    </Group>
+
+    <!-- Minute azimuth bead riding the silver hour wavefront (60-minute angle) -->
+    <Group name="hour_bead_dim" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="170" />
+      <Group name="hour_bead_rot" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+        <Transform target="angle" value="([MINUTE_SECOND] * 6)" />
+        <PartImage x="211" y="211" width="28" height="28">
+          <Transform target="y" value="225 - (14 + 180 * pow(clamp(([MINUTE_SECOND] * 60), 0.5, 3600) / 86400, 0.32)) - 14" />
+          <Image resource="hour_bead" />
+        </PartImage>
+      </Group>
+    </Group>
+  </Scene>
+</WatchFace>
