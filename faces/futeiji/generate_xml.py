@@ -158,8 +158,9 @@ def edo_day(parent):
 def text(parent, label, *, x, y, width, size, color, align='CENTER', family='serif',
          parameters=(), opacity=None, spacing=0, weight=None):
     height = size + 8
-    part = element(parent, 'PartText', x=0 if isinstance(x, str) else x,
-                   y=0 if isinstance(y, str) else y - height / 2, width=width, height=height)
+    # WFF wants whole numbers for part geometry and font sizes.
+    part = element(parent, 'PartText', x=0 if isinstance(x, str) else round(x),
+                   y=0 if isinstance(y, str) else round(y - height / 2), width=width, height=height)
     if isinstance(x, str):
         transform(part, 'x', x)
     if isinstance(y, str):
@@ -230,18 +231,18 @@ def build():
 
         # Where each plate begins, by the clock.
         local = f'((round({edo["bounds"][i]}) + {edo["offset"]} + 2880) % 1440)'
-        start = text(pillar, '%02d:%02d', x=X1 + 7, y=f'{top} + 6', width=40, size=7.5,
+        start = text(pillar, '%02d:%02d', x=X1 + 7, y=f'{top} + 6', width=40, size=8,
                      color='#6E665E', align='START', family='monospace',
                      parameters=(f'floor({local} / 60)', f'{local} % 60'))
         ambient(start, 0)
 
     captions = group(scene, 'captions')
     ambient(captions, 0)
-    text(captions, 'SUNRISE · DAY HOUR %d MIN', x=105, y=28, width=240, size=7.5,
+    text(captions, 'SUNRISE · DAY HOUR %d MIN', x=105, y=28, width=240, size=8,
          color='#AA9678', spacing=0.12, parameters=(f'round({edo["day_hour"]})',))
-    text(captions, 'SUNSET', x=X1 + 7, y=f'{ys[6]} + 15', width=50, size=6.5,
+    text(captions, 'SUNSET', x=X1 + 7, y=f'{ys[6]} + 15', width=50, size=7,
          color='#8A7E70', align='START', family='monospace', spacing=0.1)
-    text(captions, 'NIGHT HOUR %d MIN', x=105, y=422, width=240, size=7.5,
+    text(captions, 'NIGHT HOUR %d MIN', x=105, y=422, width=240, size=8,
          color='#7A7EA0', spacing=0.12, parameters=(f'round({edo["night_hour"]})',))
 
     # The pointer, and the clock time beside it.
@@ -268,7 +269,7 @@ def build():
          parameters=(hours, '[MINUTE]'))
     # AM or PM sits above the digits, the Edo hour below them.
     for label, state in (('AM', 0), ('PM', 1)):
-        period = text(hand, label, x=X1 + 50, y=f'{label_y} - 25', width=30, size=7.5,
+        period = text(hand, label, x=X1 + 50, y=f'{label_y} - 25', width=30, size=8,
                       color='#BEB09C', align='START', spacing=0.12)
         transform(period, 'alpha', f'[IS_24_HOUR_MODE] == 0 && [AMPM_STATE] == {state} ? 255 : 0')
     for i, name in enumerate(NAMES):

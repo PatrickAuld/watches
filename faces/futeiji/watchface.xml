@@ -325,10 +325,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 0 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate0Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate0Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 0 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 0 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -368,10 +368,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 1 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate1Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate1Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 1 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 1 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -411,10 +411,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 2 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate2Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate2Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 2 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 2 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -454,10 +454,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 3 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate3Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate3Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 3 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 3 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -497,10 +497,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 4 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate4Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate4Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 4 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 4 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -540,10 +540,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 5 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate5Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate5Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 5 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 5 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -583,10 +583,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 6 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate6Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate6Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 6 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dawn] - 100) / 0.0666666666667) + 6 * (([REFERENCE.dayHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -626,10 +626,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 7 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate7Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate7Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 1 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 1 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -669,10 +669,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 8 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate8Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate8Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 2 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 2 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -712,10 +712,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 9 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate9Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate9Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 3 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 3 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -755,10 +755,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 10 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate10Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate10Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 4 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 4 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -798,10 +798,10 @@
         </Text>
         <Transform target="alpha" value="round((([REFERENCE.edoHour] - 50) / 10)) == 11 ? 255 : 0" />
       </PartText>
-      <PartText x="261" y="0" width="40" height="15.5">
-        <Transform target="y" value="(([REFERENCE.plate11Y] - 20) / 0.5) + 6 - 7.75" />
+      <PartText x="261" y="0" width="40" height="16">
+        <Transform target="y" value="(([REFERENCE.plate11Y] - 20) / 0.5) + 6 - 8" />
         <Text align="START">
-          <Font family="monospace" size="7.5" color="#6E665E" letterSpacing="0">
+          <Font family="monospace" size="8" color="#6E665E" letterSpacing="0">
             <Template>%02d:%02d<Parameter expression="floor(((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 5 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) / 60)" />
               <Parameter expression="((round((([REFERENCE.dusk] - 100) / 0.0666666666667) + 5 * (([REFERENCE.nightHour] - 100) / 0.0666666666667)) + (([REFERENCE.utcOffset] - 100) / 0.0666666666667) + 2880) % 1440) % 60" />
             </Template>
@@ -911,23 +911,23 @@
     </Group>
     <Group name="captions" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <PartText x="105" y="20.25" width="240" height="15.5">
+      <PartText x="105" y="20" width="240" height="16">
         <Text align="CENTER">
-          <Font family="serif" size="7.5" color="#AA9678" letterSpacing="0.12">
+          <Font family="serif" size="8" color="#AA9678" letterSpacing="0.12">
             <Template>SUNRISE · DAY HOUR %d MIN<Parameter expression="round((([REFERENCE.dayHour] - 100) / 0.0666666666667))" />
             </Template>
           </Font>
         </Text>
       </PartText>
-      <PartText x="261" y="0" width="50" height="14.5">
-        <Transform target="y" value="(([REFERENCE.plate6Y] - 20) / 0.5) + 15 - 7.25" />
+      <PartText x="261" y="0" width="50" height="15">
+        <Transform target="y" value="(([REFERENCE.plate6Y] - 20) / 0.5) + 15 - 7.5" />
         <Text align="START">
-          <Font family="monospace" size="6.5" color="#8A7E70" letterSpacing="0.1">SUNSET</Font>
+          <Font family="monospace" size="7" color="#8A7E70" letterSpacing="0.1">SUNSET</Font>
         </Text>
       </PartText>
-      <PartText x="105" y="414.25" width="240" height="15.5">
+      <PartText x="105" y="414" width="240" height="16">
         <Text align="CENTER">
-          <Font family="serif" size="7.5" color="#7A7EA0" letterSpacing="0.12">
+          <Font family="serif" size="8" color="#7A7EA0" letterSpacing="0.12">
             <Template>NIGHT HOUR %d MIN<Parameter expression="round((([REFERENCE.nightHour] - 100) / 0.0666666666667))" />
             </Template>
           </Font>
@@ -965,17 +965,17 @@
           </Font>
         </Text>
       </PartText>
-      <PartText x="304" y="0" width="30" height="15.5">
-        <Transform target="y" value="clamp((([REFERENCE.pointerY] - 20) / 0.5), 120, 334) - 25 - 7.75" />
+      <PartText x="304" y="0" width="30" height="16">
+        <Transform target="y" value="clamp((([REFERENCE.pointerY] - 20) / 0.5), 120, 334) - 25 - 8" />
         <Text align="START">
-          <Font family="serif" size="7.5" color="#BEB09C" letterSpacing="0.12">AM</Font>
+          <Font family="serif" size="8" color="#BEB09C" letterSpacing="0.12">AM</Font>
         </Text>
         <Transform target="alpha" value="[IS_24_HOUR_MODE] == 0 &amp;&amp; [AMPM_STATE] == 0 ? 255 : 0" />
       </PartText>
-      <PartText x="304" y="0" width="30" height="15.5">
-        <Transform target="y" value="clamp((([REFERENCE.pointerY] - 20) / 0.5), 120, 334) - 25 - 7.75" />
+      <PartText x="304" y="0" width="30" height="16">
+        <Transform target="y" value="clamp((([REFERENCE.pointerY] - 20) / 0.5), 120, 334) - 25 - 8" />
         <Text align="START">
-          <Font family="serif" size="7.5" color="#BEB09C" letterSpacing="0.12">PM</Font>
+          <Font family="serif" size="8" color="#BEB09C" letterSpacing="0.12">PM</Font>
         </Text>
         <Transform target="alpha" value="[IS_24_HOUR_MODE] == 0 &amp;&amp; [AMPM_STATE] == 1 ? 255 : 0" />
       </PartText>
