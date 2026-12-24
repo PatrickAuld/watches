@@ -1,0 +1,26 @@
+id: anastomosis
+name: Anastomosis
+platformTarget: pixel-watch
+
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+
+wff:
+  version: 4
+  xmlOnly: true
+
+features:
+  ambient: true
+  complications: []
+
+style:
+  family: mycology
+  background: "#100A07"
+  accent: "#FFAE42"
+
+description: >
+  The brightest amber node marks the hour. Follow the pale fringe as it
+  reaches for the next node, or read the minute from the lone spore at
+  the rim. At noon and midnight the colony starts again.

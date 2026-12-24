@@ -1,0 +1,426 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="10:09:00" />
+  <Scene backgroundColor="#000000">
+    <Condition>
+      <Expressions>
+        <Expression name="h0">[HOUR_0_11] == 0</Expression>
+        <Expression name="h1">[HOUR_0_11] == 1</Expression>
+        <Expression name="h2">[HOUR_0_11] == 2</Expression>
+        <Expression name="h3">[HOUR_0_11] == 3</Expression>
+        <Expression name="h4">[HOUR_0_11] == 4</Expression>
+        <Expression name="h5">[HOUR_0_11] == 5</Expression>
+        <Expression name="h6">[HOUR_0_11] == 6</Expression>
+        <Expression name="h7">[HOUR_0_11] == 7</Expression>
+        <Expression name="h8">[HOUR_0_11] == 8</Expression>
+        <Expression name="h9">[HOUR_0_11] == 9</Expression>
+        <Expression name="h10">[HOUR_0_11] == 10</Expression>
+        <Expression name="h11">[HOUR_0_11] == 11</Expression>
+      </Expressions>
+      <Compare expression="h0">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_0" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_0" />
+        </PartImage>
+        <Group name="fringe_0" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="247" y="84" width="37" height="35" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_0_0" />
+          </PartImage>
+          <PartImage x="258" y="77" width="43" height="38" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_0_1" />
+          </PartImage>
+          <PartImage x="275" y="75" width="37" height="33" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_0_2" />
+          </PartImage>
+          <PartImage x="280" y="61" width="37" height="47" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_0_3" />
+          </PartImage>
+          <PartImage x="293" y="48" width="41" height="44" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_0_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h1">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_1" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_1" />
+        </PartImage>
+        <Group name="fringe_1" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="304" y="144" width="35" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_1_0" />
+          </PartImage>
+          <PartImage x="319" y="139" width="38" height="35" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_1_1" />
+          </PartImage>
+          <PartImage x="328" y="128" width="45" height="39" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_1_2" />
+          </PartImage>
+          <PartImage x="348" y="122" width="40" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_1_3" />
+          </PartImage>
+          <PartImage x="365" y="116" width="38" height="35" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_1_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h2">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_2" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_2" />
+        </PartImage>
+        <Group name="fringe_2" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="290" y="161" width="36" height="43" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_2_0" />
+          </PartImage>
+          <PartImage x="295" y="186" width="42" height="52" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_2_1" />
+          </PartImage>
+          <PartImage x="305" y="213" width="52" height="36" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_2_2" />
+          </PartImage>
+          <PartImage x="325" y="201" width="52" height="39" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_2_3" />
+          </PartImage>
+          <PartImage x="350" y="201" width="54" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_2_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h3">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_3" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_3" />
+        </PartImage>
+        <Group name="fringe_3" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="194" y="207" width="49" height="65" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_3_0" />
+          </PartImage>
+          <PartImage x="222" y="246" width="60" height="44" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_3_1" />
+          </PartImage>
+          <PartImage x="262" y="253" width="56" height="51" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_3_2" />
+          </PartImage>
+          <PartImage x="295" y="287" width="64" height="34" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_3_3" />
+          </PartImage>
+          <PartImage x="338" y="290" width="59" height="39" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_3_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h4">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_4" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_4" />
+        </PartImage>
+        <Group name="fringe_4" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="281" y="289" width="35" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_4_0" />
+          </PartImage>
+          <PartImage x="287" y="309" width="39" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_4_1" />
+          </PartImage>
+          <PartImage x="296" y="326" width="35" height="39" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_4_2" />
+          </PartImage>
+          <PartImage x="300" y="343" width="37" height="40" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_4_3" />
+          </PartImage>
+          <PartImage x="303" y="360" width="34" height="36" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_4_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h5">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_5" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_5" />
+        </PartImage>
+        <Group name="fringe_5" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="224" y="263" width="42" height="41" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_5_0" />
+          </PartImage>
+          <PartImage x="221" y="285" width="36" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_5_1" />
+          </PartImage>
+          <PartImage x="218" y="308" width="35" height="46" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_5_2" />
+          </PartImage>
+          <PartImage x="215" y="331" width="38" height="49" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_5_3" />
+          </PartImage>
+          <PartImage x="207" y="358" width="35" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_5_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h6">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_6" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_6" />
+        </PartImage>
+        <Group name="fringe_6" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="167" y="206" width="47" height="55" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_6_0" />
+          </PartImage>
+          <PartImage x="154" y="243" width="46" height="59" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_6_1" />
+          </PartImage>
+          <PartImage x="126" y="279" width="58" height="52" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_6_2" />
+          </PartImage>
+          <PartImage x="115" y="314" width="35" height="63" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_6_3" />
+          </PartImage>
+          <PartImage x="104" y="353" width="49" height="63" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_6_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h7">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_7" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_7" />
+        </PartImage>
+        <Group name="fringe_7" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="111" y="308" width="31" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_7_0" />
+          </PartImage>
+          <PartImage x="93" y="303" width="37" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_7_1" />
+          </PartImage>
+          <PartImage x="79" y="291" width="39" height="40" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_7_2" />
+          </PartImage>
+          <PartImage x="70" y="292" width="36" height="34" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_7_3" />
+          </PartImage>
+          <PartImage x="55" y="289" width="37" height="41" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_7_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h8">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_8" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_8" />
+        </PartImage>
+        <Group name="fringe_8" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="135" y="228" width="55" height="36" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_8_0" />
+          </PartImage>
+          <PartImage x="113" y="220" width="48" height="40" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_8_1" />
+          </PartImage>
+          <PartImage x="87" y="211" width="46" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_8_2" />
+          </PartImage>
+          <PartImage x="56" y="206" width="49" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_8_3" />
+          </PartImage>
+          <PartImage x="30" y="208" width="45" height="36" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_8_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h9">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_9" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_9" />
+        </PartImage>
+        <Group name="fringe_9" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="162" y="178" width="58" height="43" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_9_0" />
+          </PartImage>
+          <PartImage x="143" y="164" width="43" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_9_1" />
+          </PartImage>
+          <PartImage x="114" y="134" width="47" height="52" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_9_2" />
+          </PartImage>
+          <PartImage x="80" y="123" width="57" height="40" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_9_3" />
+          </PartImage>
+          <PartImage x="45" y="115" width="58" height="38" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_9_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h10">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_10" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_10" />
+        </PartImage>
+        <Group name="fringe_10" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="135" y="136" width="38" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_10_0" />
+          </PartImage>
+          <PartImage x="134" y="116" width="38" height="39" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_10_1" />
+          </PartImage>
+          <PartImage x="131" y="98" width="38" height="42" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_10_2" />
+          </PartImage>
+          <PartImage x="124" y="87" width="41" height="39" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_10_3" />
+          </PartImage>
+          <PartImage x="125" y="69" width="40" height="41" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_10_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+      <Compare expression="h11">
+        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="colony_11" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450" alpha="0">
+          <Variant mode="AMBIENT" target="alpha" value="255" />
+          <Image resource="dusk_11" />
+        </PartImage>
+        <Group name="fringe_11" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartImage x="217" y="82" width="40" height="38" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 12 ? 255 : 51 + [MINUTE] * 17" />
+            <Image resource="tip_11_0" />
+          </PartImage>
+          <PartImage x="208" y="75" width="34" height="41" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 24 ? 255 : ([MINUTE] &lt;= 12 ? 0 : ([MINUTE] - 12) * 22)" />
+            <Image resource="tip_11_1" />
+          </PartImage>
+          <PartImage x="205" y="60" width="31" height="37" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 36 ? 255 : ([MINUTE] &lt;= 24 ? 0 : ([MINUTE] - 24) * 22)" />
+            <Image resource="tip_11_2" />
+          </PartImage>
+          <PartImage x="186" y="17" width="76" height="74" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 48 ? 255 : ([MINUTE] &lt;= 36 ? 0 : ([MINUTE] - 36) * 22)" />
+            <Image resource="tip_11_3" />
+          </PartImage>
+          <PartImage x="169" y="0" width="109" height="106" alpha="255">
+            <Transform target="alpha" value="[MINUTE] &gt;= 60 ? 255 : ([MINUTE] &lt;= 48 ? 0 : ([MINUTE] - 48) * 22)" />
+            <Image resource="tip_11_4" />
+          </PartImage>
+        </Group>
+      </Compare>
+    </Condition>
+    <Group name="minute" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <Transform target="angle" value="[MINUTE] * 6" />
+      <PartImage x="213" y="0" width="24" height="24" alpha="255">
+        <Variant mode="AMBIENT" target="alpha" value="205" />
+        <Image resource="spore" />
+      </PartImage>
+    </Group>
+  </Scene>
+</WatchFace>
