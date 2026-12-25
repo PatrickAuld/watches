@@ -1,8 +1,8 @@
 # Quotient
 
-Choose four Gregorian birth dates in the watch editor, in order from top to bottom. The dates in the public version are examples. Row 1 reuses the original date settings. Check the calendar date if the previous UTC conversion shifted it by a day.
+Choose four Gregorian birth dates in the watch editor, by position. The dates in the public version are examples. The center reuses the original date settings. Check the calendar date if the previous UTC conversion shifted it by a day.
 
-The upper and lower pairs have equal visual weight. The gap between them groups the rows without labels. Keep seven decimal places so adult values can visibly change each day.
+The primary percentage sits at the center, with the second adult slightly smaller above it. Keep seven decimal places for both. Below them the two children share a line, oldest on the left. Use %.2g for two significant digits, including trailing zeros. Keep the dial unlabeled in active and ambient modes.
 
 Each reading is 100 divided by the number of calendar days since birth. It changes at local midnight. Both dates are counted from March 1, 1928. The birth month and day settings are zero-based. The current year uses completed years through December 31 plus the one-based day of year, correcting for non-leap centuries. Birth years run from 1928 through 2025.
 
