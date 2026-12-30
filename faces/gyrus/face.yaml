@@ -1,0 +1,20 @@
+id: gyrus
+name: Gyrus
+platformTarget: pixel-watch
+display:
+  shape: round
+  baseResolution: 450
+  safeInset: 24
+wff:
+  version: 4
+  xmlOnly: true
+features:
+  ambient: true
+  complications: []
+style:
+  family: organic
+  background: "#101332"
+  accent: "#E7A449"
+description: >
+  A sheet of ivory folds into itself twice a day. Read the hour in the
+  density of the folds and the minute in the depth of the newest crease.

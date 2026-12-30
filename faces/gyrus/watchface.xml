@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="10:09:00" />
+  <Scene backgroundColor="#000000">
+    <Condition>
+      <Expressions>
+        <Expression name="stage0">[HOUR_0_11] == 0</Expression>
+        <Expression name="stage1">[HOUR_0_11] == 1</Expression>
+        <Expression name="stage2">[HOUR_0_11] == 2</Expression>
+        <Expression name="stage3">[HOUR_0_11] == 3</Expression>
+        <Expression name="stage4">[HOUR_0_11] == 4</Expression>
+        <Expression name="stage5">[HOUR_0_11] == 5</Expression>
+        <Expression name="stage6">[HOUR_0_11] == 6</Expression>
+        <Expression name="stage7">[HOUR_0_11] == 7</Expression>
+        <Expression name="stage8">[HOUR_0_11] == 8</Expression>
+        <Expression name="stage9">[HOUR_0_11] == 9</Expression>
+        <Expression name="stage10">[HOUR_0_11] == 10</Expression>
+        <Expression name="stage11">[HOUR_0_11] == 11</Expression>
+      </Expressions>
+      <Compare expression="stage0">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_0" />
+        </PartImage>
+        <PartImage x="160" y="73" width="128" height="281">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_1" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_2" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage1">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_2" />
+        </PartImage>
+        <PartImage x="91" y="169" width="262" height="103">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_3" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_4" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage2">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_4" />
+        </PartImage>
+        <PartImage x="83" y="34" width="118" height="170">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_5" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_6" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage3">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_6" />
+        </PartImage>
+        <PartImage x="59" y="231" width="150" height="183">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_7" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_8" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage4">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_8" />
+        </PartImage>
+        <PartImage x="272" y="241" width="118" height="155">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_9" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_10" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage5">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_10" />
+        </PartImage>
+        <PartImage x="153" y="16" width="178" height="83">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_11" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_12" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage6">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_12" />
+        </PartImage>
+        <PartImage x="19" y="104" width="64" height="167">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_13" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_14" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage7">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_14" />
+        </PartImage>
+        <PartImage x="86" y="368" width="210" height="72">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_15" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_16" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage8">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_16" />
+        </PartImage>
+        <PartImage x="310" y="172" width="129" height="145">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_17" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_18" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage9">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_18" />
+        </PartImage>
+        <PartImage x="61" y="143" width="86" height="147">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_19" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_20" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage10">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_20" />
+        </PartImage>
+        <PartImage x="235" y="49" width="160" height="149">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_21" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_22" />
+        </PartImage>
+      </Compare>
+      <Compare expression="stage11">
+        <PartImage x="0" y="0" width="450" height="450">
+          <Image resource="relief_22" />
+        </PartImage>
+        <PartImage x="178" y="315" width="142" height="80">
+          <Transform target="alpha" value="[MINUTE] > 34 ? 255 : [MINUTE] * 7.5" />
+          <Image resource="relief_23" />
+        </PartImage>
+        <PartImage x="0" y="0" width="450" height="450">
+          <Transform target="alpha" value="[MINUTE] > 24 ? ([MINUTE] - 24) * 255.0 / 35 : 0" />
+          <Image resource="relief_24" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <PartDraw x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="224" />
+      <Rectangle x="0" y="0" width="450" height="450">
+        <Fill color="#000000" />
+      </Rectangle>
+    </PartDraw>
+  </Scene>
+</WatchFace>
